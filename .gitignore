@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+shots/
+.playwright-cli/
+.taste-skill/
+.DS_Store
+tsconfig.tsbuildinfo
+__pycache__/
