@@ -1,69 +1,63 @@
 import { url } from "@/lib/base";
-// The single source for the shop. Add a line here (plus its photos) and the nav,
-// the home network, the line page and the product pages all pick it up.
-export type Photo = { src: string; w: number; h: number; alt: string; subject: string; pos?: string };
-export type Product = { slug: string; name: string; fit: string; detail: string; sizes: string[];
-  /** Set when a 3D model of the piece exists at public/models/<slug>.glb: where it is worn and how tall it is in metres. */
-  model?: { kind: "bottom" | "top" | "outer"; height: number } };
-export type Line = {
-  id: string; letter: string; name: string; singular: string;
-  color: string; ink: string; blurb: string; photos: Photo[]; products: Product[];
+// The single source for the shop. Add a category or a piece here (plus its pictures in
+// public/pieces and its model in public/models) and the nav, home, shop, product pages,
+// look builder and bag all pick it up. Nothing may depend on how many there are.
+export type Side = { w: number; h: number };
+export type Product = {
+  slug: string; name: string; fit: string; detail: string; sizes: string[];
+  /** Trimmed cut-outs of the piece's own photographs: public/pieces/<slug>-front.webp and -back.webp. */
+  front: Side; back: Side;
+  /** The chapter on the home page: what follows the category name in its title, two lines, and what the back photograph shows (its alt text). */
+  close: { title: string; alt: string; text: string };
+  /** The 3D model at public/models/<slug>.glb: where it is worn and how tall it is in metres. */
+  model: { kind: "bottom" | "top" | "outer"; height: number };
 };
+export type Category = { id: string; name: string; singular: string; products: Product[] };
 
 const waist = ["28", "30", "31", "32", "33", "34", "36", "38"];
 const tops = ["S", "M", "L", "XL", "XXL"];
-const img = (id: string, size: "500" | "960", w: number, h: number, alt: string, subject: string): Photo =>
-  ({ src: url(`/assets/img/photo-${id}-${size}.jpg`), w, h, alt, subject });
 
-export const lines: Line[] = [
+export const categories: Category[] = [
   {
-    id: "jeans", letter: "J", name: "Jeans", singular: "jean", color: "#1846C8", ink: "#F2F3EE",
-    blurb: "Three cuts in dark denim, from a straight leg to a wide carpenter.",
-    photos: [
-      img("f79388517", "960", 960, 718, "Dark indigo jeans laid flat, showing the waistband, rivets and front pockets", "jeans"),
-      img("f27105553", "500", 500, 750, "Dark jeans with turned-up cuffs worn over black lace-up boots", "jeans worn"),
-      img("f15185510", "960", 960, 640, "The turned-up hem of a pair of jeans showing the woven selvedge edge", "denim hem"),
-      img("f19950820", "500", 500, 750, "One leg of well-worn blue jeans with creased fade lines behind the knee", "denim fades"),
-    ],
-    products: [
-      { slug: "straight-jean", name: "Straight Jean", fit: "Straight leg, mid rise", detail: "The one to start with. Straight from hip to hem, five pockets, button fly.", sizes: waist },
-      { model: { kind: "bottom", height: 1.04 }, slug: "loose-jean", name: "Loose Jean", fit: "Wide leg, low rise", detail: "Cut wide through the thigh and left long, so it stacks over a shoe.", sizes: waist },
-      { slug: "carpenter-jean", name: "Carpenter Jean", fit: "Relaxed leg, hammer loop", detail: "A relaxed leg with a hammer loop and a rule pocket on the right side.", sizes: waist },
-    ],
+    id: "jeans", name: "Jeans", singular: "jean",
+    products: [{
+      slug: "loose-jean", name: "Loose Jean", fit: "Wide leg, low rise",
+      detail: "Dark indigo denim, cut wide through the thigh and left long so it stacks over a shoe. Five pockets, button and zip.",
+      sizes: waist, front: { w: 598, h: 915 }, back: { w: 601, h: 915 },
+      close: { title: "dark denim, wide leg", alt: "The Loose Jean from behind: two patch pockets and a wide leg in dark indigo denim", text: "The leg runs wide from the hip and stays that width to the hem. Two patch pockets sit low at the back." },
+      model: { kind: "bottom", height: 1.04 },
+    }],
   },
   {
-    id: "hoodies", letter: "H", name: "Hoodies", singular: "hoodie", color: "#E8401C", ink: "#101112", blurb: "Three shapes of hooded sweatshirt: pullover, zip and a short boxy cut.",
-    photos: [
-      img("f202119467", "500", 500, 749, "A person seen from behind in a pale grey hoodie with the hood up, sitting outdoors", "hoodie worn"),
-    ],
-    products: [
-      { model: { kind: "outer", height: 0.7 }, slug: "pullover-hoodie", name: "Pullover Hoodie", fit: "Regular fit, kangaroo pocket", detail: "A pullover with a double-layer hood and one pocket across the front.", sizes: tops },
-      { slug: "zip-hoodie", name: "Zip Hoodie", fit: "Regular fit, full zip", detail: "The pullover opened down the front with a two-way zip.", sizes: tops },
-      { slug: "boxy-hoodie", name: "Boxy Hoodie", fit: "Short and wide, dropped shoulder", detail: "Cropped at the waist and wide across the shoulder, made to sit over a tee.", sizes: tops },
-    ],
+    id: "hoodies", name: "Hoodies", singular: "hoodie",
+    products: [{
+      slug: "pullover-hoodie", name: "Pullover Hoodie", fit: "Roomy fit, dropped shoulder",
+      detail: "A cream pullover with a lined hood, a pocket across the front and a red varsity print on the chest.",
+      sizes: tops, front: { w: 800, h: 916 }, back: { w: 783, h: 916 },
+      close: { title: "cream fleece, lined hood", alt: "The Pullover Hoodie from behind: a plain cream back under a lined hood", text: "A roomy body with a dropped shoulder and a lined hood. The back is left plain; the red print is on the chest." },
+      model: { kind: "outer", height: 0.7 },
+    }],
   },
   {
-    id: "tees", letter: "T", name: "Tees", singular: "tee", color: "#F2C200", ink: "#101112",
-    blurb: "Three t-shirts: a boxy short sleeve, a long sleeve and a pocket tee.",
-    photos: [
-      { ...img("f58804308", "960", 960, 1280, "T-shirts in several colours hanging on wooden hangers along a metal rail", "t-shirts on a rail"), pos: "50% 100%" },
-    ],
-    products: [
-      { model: { kind: "top", height: 0.72 }, slug: "box-tee", name: "Box Tee", fit: "Boxy fit, short sleeve", detail: "Wide in the body with a sleeve that ends just above the elbow.", sizes: tops },
-      { slug: "long-sleeve-tee", name: "Long Sleeve Tee", fit: "Regular fit, ribbed cuff", detail: "The box tee's body with a full sleeve and a ribbed cuff.", sizes: tops },
-      { slug: "pocket-tee", name: "Pocket Tee", fit: "Regular fit, chest pocket", detail: "A regular tee with one patch pocket on the left chest.", sizes: tops },
-    ],
+    id: "tees", name: "Tees", singular: "tee",
+    products: [{
+      slug: "box-tee", name: "Box Tee", fit: "Boxy fit, striped sleeve",
+      detail: "A white tee, wide in the body, with a black chest print and two stripes round each sleeve.",
+      sizes: tops, front: { w: 768, h: 916 }, back: { w: 768, h: 916 },
+      close: { title: "white jersey, striped sleeve", alt: "The Box Tee from behind: a plain white back with two black stripes round each sleeve", text: "Cut wide in the body with a short sleeve. Two black stripes ring each sleeve just above the hem." },
+      model: { kind: "top", height: 0.72 },
+    }],
   },
 ];
 
-export const pieceCount = lines.reduce((n, l) => n + l.products.length, 0);
-export const findLine = (id: string) => lines.find((l) => l.id === id);
+export const products = categories.flatMap((c) => c.products);
+export const pic = (p: Product, view: "front" | "back" | "thumb") => url(`/pieces/${p.slug}${view === "thumb" ? "" : `-${view}`}.webp`);
 export const findProduct = (slug: string) => {
-  for (const line of lines) {
-    const i = line.products.findIndex((p) => p.slug === slug);
-    if (i >= 0) return { line, product: line.products[i], index: i };
+  for (const category of categories) {
+    const product = category.products.find((p) => p.slug === slug);
+    if (product) return { category, product };
   }
 };
-const numberWords = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-export const word = (n: number) => numberWords[n] ?? String(n);
 export const listNames = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+/** "jeans, hoodies and tees", from whatever the catalogue holds. */
+export const range = listNames(categories.map((c) => c.name.toLowerCase()));

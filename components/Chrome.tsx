@@ -1,7 +1,12 @@
-import { lines } from "@/lib/catalogue";
+import { categories, range } from "@/lib/catalogue";
 import { BagButton } from "./Bag";
-import { Arrow, Bullet, lineVars } from "./Bits";
 import { url } from "@/lib/base";
+
+const links = [
+  { href: "/shop/", label: "Shop", id: "shop" },
+  { href: "/#build", label: "Build a look", id: "build" },
+  { href: "/#about", label: "About", id: "about" },
+];
 
 export function Nav({ current }: { current?: string }) {
   return (
@@ -9,12 +14,10 @@ export function Nav({ current }: { current?: string }) {
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Skip to content</a>
         <a className="nav__logo" href={url("/")}>Voskel</a>
-        <nav className="nav__links" aria-label="Lines">
-          {lines.map((l) => (
+        <nav className="nav__links" aria-label="Main">
+          {links.map((l) => (
             <div className="nav__item" key={l.id}>
-              <a className="nav__link" href={url(`/${l.id}/`)} aria-current={current === l.id ? "page" : undefined}>
-                <Bullet line={l} />{l.name}
-              </a>
+              <a className="nav__link" href={url(l.href)} aria-current={current === l.id ? "page" : undefined} data-build-link={l.id === "build" ? "" : undefined}>{l.label}</a>
             </div>
           ))}
         </nav>
@@ -27,50 +30,29 @@ export function Nav({ current }: { current?: string }) {
   );
 }
 
-export function Footer({ photo, current }: { photo?: { src: string; alt: string; subject: string }; current?: string }) {
-  const first = lines.find((l) => l.id !== current) ?? lines[0];
+export function Footer({ shop = true }: { shop?: boolean }) {
   return (
-    <footer className={`footer closing ${photo ? "" : "vk-short"}`} id="contact" aria-labelledby="close-h">
+    <footer className="footer closing vk-close" id="contact" aria-labelledby="close-h">
       <div className="wrap">
-        <div className={`closing__cta ${photo ? "close--photo" : "close--type"}`}>
-          <div className="section-head--split">
-            <div>
-              <h2 id="close-h">{current ? "Change to" : "Start on"} the {first.name.toLowerCase()} line</h2>
-              <p className="t-lead">{first.blurb}</p>
-            </div>
-            <a className="btn btn--primary" href={url(`/${first.id}/`)}>Shop {first.name.toLowerCase()}<span className="vk-sr"> line</span></a>
+        <div className="vk-close__call">
+          <h2 id="close-h">{shop ? "Shop the first drop" : "Wear the drop together"}</h2>
+          <div className="vk-close__side">
+            <p>{shop ? `The first drop is ${range}. More pieces are on the way.` : "Put the pieces on one outfit, turn it round and buy it as a look."}</p>
+            <a className={`btn ${shop ? "btn--secondary" : "btn--primary"}`} href={url(shop ? "/shop/" : "/#build")}>{shop ? "Shop the drop" : "Build a look"}</a>
           </div>
-          {photo && (
-            <div className="close__media">
-              <img src={photo.src} alt={photo.alt} loading="lazy" data-source="stand-in" data-subject={photo.subject} />
-            </div>
-          )}
         </div>
-        <div className="closing__links">
-          <div className="grid">
-            <div className="span-6 stack-4">
-              <a className="nav__logo" href={url("/")}>Voskel</a>
-              <p className="footer__lede">Streetwear, one line at a time.</p>
-            </div>
-            <div className="span-3 footer__col">
-              <h3>Lines</h3>
-              <ul>{lines.map((l) => <li key={l.id}><a href={url(`/${l.id}/`)}><span className="vk-bullet" style={lineVars(l)} aria-hidden="true">{l.letter}</span>{l.name}</a></li>)}</ul>
-            </div>
-            <div className="span-3 footer__col">
-              <h3>Shop</h3>
-              <ul>
-                <li><a href={url("/#lines")}>All lines</a></li>
-                <li><a href={url("/credits/")}>Photo credits</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="footer__legal">
-            <span>&copy; 2026 Voskel</span>
-            <a className="credits" href={url("/credits/")}>Photographs via Wikimedia Commons</a>
-          </div>
+        <div className="vk-close__foot">
+          <nav className="vk-close__links" aria-label="Footer">
+            <ul>
+              <li><a href={url("/shop/")}>Shop all</a></li>
+              {categories.map((c) => <li key={c.id}><a href={url(`/shop/#${c.id}`)}>{c.name}</a></li>)}
+              <li><a href={url("/#build")}>Build a look</a></li>
+              <li><a href={url("/#about")}>About Voskel</a></li>
+            </ul>
+          </nav>
+          <p className="vk-close__legal">&copy; 2026 Voskel, a clothing brand. Prices and checkout open at launch.</p>
         </div>
       </div>
     </footer>
   );
 }
-export { Arrow };

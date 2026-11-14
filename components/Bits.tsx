@@ -1,12 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
-import type { Line, Photo } from "@/lib/catalogue";
-
-export const lineVars = (line: Pick<Line, "color" | "ink">) =>
-  ({ "--line": line.color, "--line-ink": line.ink } as CSSProperties);
-
-export function Bullet({ line }: { line: Line }) {
-  return <span className="vk-bullet" style={lineVars(line)} aria-hidden="true">{line.letter}</span>;
-}
+import { pic, type Category, type Product } from "@/lib/catalogue";
+import { url } from "@/lib/base";
 
 export function Arrow() {
   return (
@@ -14,14 +7,21 @@ export function Arrow() {
   );
 }
 
-export function Pic({ photo, className, eager, sizes }: { photo: Photo; className?: string; eager?: boolean; sizes?: string }) {
+/** A piece as it is shown everywhere it can be picked: its own photograph large, front turning to back
+ *  under the pointer, its name and fit sewn under it. */
+export function PieceCard({ product, category, eager, flip = true }: { product: Product; category: Category; eager?: boolean; flip?: boolean }) {
   return (
-    <figure className={`vk-photo ${className ?? ""}`} style={photo.pos ? ({ "--pos": photo.pos } as CSSProperties) : undefined} data-parallax>
-      <img src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} sizes={sizes}
-        loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : undefined}
-        data-source="stand-in" data-subject={photo.subject} />
-    </figure>
+    <a className="vk-card" href={url(`/product/${product.slug}/`)} data-flip={flip ? "" : undefined}>
+      <span className="vk-card__pic">
+        <span className="vk-tag">{category.name}</span>
+        <img className="vk-card__front" src={pic(product, "front")} width={product.front.w} height={product.front.h}
+          alt={`${product.name}, front`} loading={eager ? "eager" : "lazy"} decoding="async" />
+        {flip && <img className="vk-card__back" src={pic(product, "back")} width={product.back.w} height={product.back.h} alt="" loading="lazy" decoding="async" />}
+      </span>
+      <span className="vk-card__text">
+        <span className="vk-card__name">{product.name}</span>
+        <span className="vk-card__fit">{product.fit}</span>
+      </span>
+    </a>
   );
 }
-
-export function Wrap({ children }: { children: ReactNode }) { return <div className="wrap">{children}</div>; }

@@ -4,169 +4,470 @@
   "title": "Design System: Voskel",
   "extensions": {
     "colorMeta": {
-      "enamel-white": { "role": "primary", "displayName": "Enamel White", "canonical": "#f2f3ee", "tonalRamp": ["oklch(15% 0.004 110)", "oklch(27% 0.005 110)", "oklch(39% 0.006 110)", "oklch(51% 0.006 110)", "oklch(63% 0.006 110)", "oklch(75% 0.006 110)", "oklch(87% 0.006 110)", "oklch(96% 0.006 110)"] },
-      "sign-black": { "role": "primary", "displayName": "Sign Black", "canonical": "#101112", "tonalRamp": ["oklch(17% 0.003 260)", "oklch(28% 0.003 260)", "oklch(39% 0.003 260)", "oklch(50% 0.003 260)", "oklch(62% 0.003 260)", "oklch(74% 0.003 260)", "oklch(85% 0.002 260)", "oklch(95% 0.002 260)"] },
-      "line-cobalt": { "role": "secondary", "displayName": "Cobalt (Jeans line)", "canonical": "#1846C8", "tonalRamp": ["oklch(15% 0.07 264)", "oklch(27% 0.13 264)", "oklch(36% 0.18 264)", "oklch(43% 0.2 264)", "oklch(56% 0.17 264)", "oklch(69% 0.12 264)", "oklch(83% 0.07 264)", "oklch(95% 0.02 264)"] },
-      "line-vermilion": { "role": "secondary", "displayName": "Vermilion (Hoodies line)", "canonical": "#E8401C", "tonalRamp": ["oklch(15% 0.05 33)", "oklch(28% 0.1 33)", "oklch(41% 0.15 33)", "oklch(52% 0.19 33)", "oklch(62% 0.21 33)", "oklch(74% 0.14 33)", "oklch(86% 0.07 33)", "oklch(95% 0.02 33)"] },
-      "line-signal-yellow": { "role": "secondary", "displayName": "Signal Yellow (Tees line)", "canonical": "#F2C200", "tonalRamp": ["oklch(15% 0.03 90)", "oklch(28% 0.06 90)", "oklch(42% 0.09 90)", "oklch(56% 0.12 90)", "oklch(70% 0.15 90)", "oklch(84% 0.17 90)", "oklch(91% 0.1 90)", "oklch(96% 0.04 90)"] },
-      "enamel-shade": { "role": "neutral", "displayName": "Enamel Shade", "canonical": "#e5e6e1", "tonalRamp": ["oklch(15% 0.004 110)", "oklch(26% 0.005 110)", "oklch(37% 0.006 110)", "oklch(48% 0.006 110)", "oklch(59% 0.006 110)", "oklch(70% 0.006 110)", "oklch(81% 0.006 110)", "oklch(92% 0.006 110)"] },
-      "plate-black-raised": { "role": "neutral", "displayName": "Plate Black Raised", "canonical": "#1c1d1e", "tonalRamp": ["oklch(15% 0.003 250)", "oklch(23% 0.003 250)", "oklch(35% 0.003 250)", "oklch(47% 0.003 250)", "oklch(59% 0.003 250)", "oklch(71% 0.003 250)", "oklch(83% 0.002 250)", "oklch(95% 0.002 250)"] },
-      "muted-ink": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#5b5c5b", "tonalRamp": ["oklch(15% 0.002 150)", "oklch(26% 0.002 150)", "oklch(37% 0.002 150)", "oklch(47% 0.002 150)", "oklch(59% 0.002 150)", "oklch(71% 0.002 150)", "oklch(83% 0.002 150)", "oklch(95% 0.002 150)"] },
-      "muted-ink-inverse": { "role": "neutral", "displayName": "Muted Ink Inverse", "canonical": "#a3a4a1", "tonalRamp": ["oklch(15% 0.004 110)", "oklch(27% 0.004 110)", "oklch(38% 0.004 110)", "oklch(49% 0.004 110)", "oklch(60% 0.004 110)", "oklch(71% 0.004 110)", "oklch(83% 0.004 110)", "oklch(95% 0.003 110)"] }
+      "cloth": {
+        "role": "primary",
+        "displayName": "Denim Cloth",
+        "canonical": "#2f4c94",
+        "tonalRamp": [
+          "oklch(15% 0.059 265)",
+          "oklch(27% 0.104 265)",
+          "oklch(39% 0.13 265)",
+          "oklch(51% 0.13 265)",
+          "oklch(63% 0.117 265)",
+          "oklch(75% 0.091 265)",
+          "oklch(87% 0.052 265)",
+          "oklch(95% 0.026 265)"
+        ]
+      },
+      "thread": {
+        "role": "primary",
+        "displayName": "Copper Thread",
+        "canonical": "#d6843a",
+        "tonalRamp": [
+          "oklch(15% 0.063 60)",
+          "oklch(27% 0.112 60)",
+          "oklch(39% 0.14 60)",
+          "oklch(51% 0.14 60)",
+          "oklch(63% 0.126 60)",
+          "oklch(75% 0.098 60)",
+          "oklch(87% 0.056 60)",
+          "oklch(95% 0.028 60)"
+        ]
+      },
+      "patch": {
+        "role": "secondary",
+        "displayName": "Waistband Patch",
+        "canonical": "#c0935f",
+        "tonalRamp": [
+          "oklch(15% 0.041 70)",
+          "oklch(27% 0.072 70)",
+          "oklch(39% 0.09 70)",
+          "oklch(51% 0.09 70)",
+          "oklch(63% 0.081 70)",
+          "oklch(75% 0.063 70)",
+          "oklch(87% 0.036 70)",
+          "oklch(95% 0.018 70)"
+        ]
+      },
+      "ecru": {
+        "role": "neutral",
+        "displayName": "Ecru Lining",
+        "canonical": "#e9e2d0",
+        "tonalRamp": [
+          "oklch(15% 0.013 90)",
+          "oklch(27% 0.024 90)",
+          "oklch(39% 0.03 90)",
+          "oklch(51% 0.03 90)",
+          "oklch(63% 0.027 90)",
+          "oklch(75% 0.021 90)",
+          "oklch(87% 0.012 90)",
+          "oklch(95% 0.006 90)"
+        ]
+      },
+      "ecru-deep": {
+        "role": "neutral",
+        "displayName": "Ecru Deep",
+        "canonical": "#dcd3bc",
+        "tonalRamp": [
+          "oklch(15% 0.016 90)",
+          "oklch(27% 0.028 90)",
+          "oklch(39% 0.035 90)",
+          "oklch(51% 0.035 90)",
+          "oklch(63% 0.032 90)",
+          "oklch(75% 0.025 90)",
+          "oklch(87% 0.014 90)",
+          "oklch(95% 0.007 90)"
+        ]
+      },
+      "raw-indigo": {
+        "role": "neutral",
+        "displayName": "Raw Indigo",
+        "canonical": "#161d36",
+        "tonalRamp": [
+          "oklch(15% 0.023 270)",
+          "oklch(27% 0.04 270)",
+          "oklch(39% 0.05 270)",
+          "oklch(51% 0.05 270)",
+          "oklch(63% 0.045 270)",
+          "oklch(75% 0.035 270)",
+          "oklch(87% 0.02 270)",
+          "oklch(95% 0.01 270)"
+        ]
+      },
+      "raw-indigo-raised": {
+        "role": "neutral",
+        "displayName": "Raw Indigo Raised",
+        "canonical": "#1f2848",
+        "tonalRamp": [
+          "oklch(15% 0.027 270)",
+          "oklch(27% 0.048 270)",
+          "oklch(39% 0.06 270)",
+          "oklch(51% 0.06 270)",
+          "oklch(63% 0.054 270)",
+          "oklch(75% 0.042 270)",
+          "oklch(87% 0.024 270)",
+          "oklch(95% 0.012 270)"
+        ]
+      },
+      "cloth-deep": {
+        "role": "neutral",
+        "displayName": "Denim Deep",
+        "canonical": "#26407f",
+        "tonalRamp": [
+          "oklch(15% 0.054 265)",
+          "oklch(27% 0.096 265)",
+          "oklch(39% 0.12 265)",
+          "oklch(51% 0.12 265)",
+          "oklch(63% 0.108 265)",
+          "oklch(75% 0.084 265)",
+          "oklch(87% 0.048 265)",
+          "oklch(95% 0.024 265)"
+        ]
+      },
+      "muted-on-cloth": {
+        "role": "neutral",
+        "displayName": "Muted on Cloth",
+        "canonical": "#c9cde0",
+        "tonalRamp": [
+          "oklch(15% 0.013 275)",
+          "oklch(27% 0.024 275)",
+          "oklch(39% 0.03 275)",
+          "oklch(51% 0.03 275)",
+          "oklch(63% 0.027 275)",
+          "oklch(75% 0.021 275)",
+          "oklch(87% 0.012 275)",
+          "oklch(95% 0.006 275)"
+        ]
+      },
+      "muted-on-raw": {
+        "role": "neutral",
+        "displayName": "Muted on Raw",
+        "canonical": "#b4b9cf",
+        "tonalRamp": [
+          "oklch(15% 0.016 275)",
+          "oklch(27% 0.028 275)",
+          "oklch(39% 0.035 275)",
+          "oklch(51% 0.035 275)",
+          "oklch(63% 0.032 275)",
+          "oklch(75% 0.025 275)",
+          "oklch(87% 0.014 275)",
+          "oklch(95% 0.007 275)"
+        ]
+      },
+      "muted-on-ecru": {
+        "role": "neutral",
+        "displayName": "Muted on Ecru",
+        "canonical": "#4a5068",
+        "tonalRamp": [
+          "oklch(15% 0.018 275)",
+          "oklch(27% 0.032 275)",
+          "oklch(39% 0.04 275)",
+          "oklch(51% 0.04 275)",
+          "oklch(63% 0.036 275)",
+          "oklch(75% 0.028 275)",
+          "oklch(87% 0.016 275)",
+          "oklch(95% 0.008 275)"
+        ]
+      },
+      "drawer-shadow": {
+        "role": "neutral",
+        "displayName": "Drawer Shadow",
+        "canonical": "rgba(10, 14, 30, .6)"
+      },
+      "drawer-backdrop": {
+        "role": "neutral",
+        "displayName": "Drawer Backdrop",
+        "canonical": "rgba(22, 29, 54, .6)"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The brand name in the home hero only. Uppercase, width 118%." },
-      "line-title": { "displayName": "Line title", "purpose": "The line name on a line page, beside its bullet. Uppercase, width 118%." },
-      "sign-title": { "displayName": "Sign title", "purpose": "The product name on a product page. Uppercase, width 116%." },
-      "stop-title": { "displayName": "Stop title", "purpose": "The line name heading each panel of the ride. Mixed case, width 116%." },
-      "headline": { "displayName": "Headline", "purpose": "Section headings and the closing call. Width 112%." },
-      "title": { "displayName": "Title", "purpose": "The name on a station plate. Width 112%." },
-      "station-name": { "displayName": "Station name", "purpose": "Product names in station lists. Width 108%." },
-      "lead": { "displayName": "Lead", "purpose": "One or two sentences under a title, 34 to 44ch. 20px from 1024px." },
-      "body": { "displayName": "Body", "purpose": "Supporting copy, notes, bag meta. 16px is the floor." },
-      "label": { "displayName": "Label", "purpose": "Breadcrumb, 'Change here for', line links. Sentence case, never uppercase." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "The brand name in the home hero. Uppercase."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "The shop page h1. Uppercase."
+      },
+      "product-title": {
+        "displayName": "Product title",
+        "purpose": "The product name on its page. Uppercase."
+      },
+      "closing": {
+        "displayName": "Closing",
+        "purpose": "The call in the footer, max 12ch. Sentence case."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings. Sentence case."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Up-close panel headings; builder and shelf headings a step smaller."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A piece's name on its card; the patch name."
+      },
+      "small-title": {
+        "displayName": "Small title",
+        "purpose": "Builder category headings, 'Wear it with', bag heading, nav wordmark (20 to 28px)."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One or two sentences under a heading, 34 to 46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Fit notes, bag meta, status text. 16px is the floor."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Arrow links, footer links, large buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tags and the 'On' marker; size cells at 17px. Sentence case."
+      }
     },
     "shadows": [
-      { "name": "drawer-edge", "value": "-24px 0 60px -30px rgba(16, 17, 18, .45)", "purpose": "The bag drawer only; the one cast shadow in the system." },
-      { "name": "train-halo", "value": "0 0 0 3px #f2f3ee", "purpose": "Solid ring around the ride's progress marker. An outline, not a cast shadow." }
+      {
+        "name": "drawer-edge",
+        "value": "-24px 0 60px -30px rgba(10, 14, 30, .6)",
+        "purpose": "The bag drawer only; the one CSS shadow. Backdrop behind it: rgba(22, 29, 54, .6)."
+      },
+      {
+        "name": "outfit-shadow",
+        "value": "three.js ShadowMaterial, opacity 0.42 (home hero) / 0.2 (product page)",
+        "purpose": "The garments' cast shadow on the transparent stage floor. Not CSS."
+      }
     ],
     "motion": [
-      { "name": "vk-ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "CSS easing for Voskel state changes (plate hover, dot fill, arrow nudge, bag drawer)." },
-      { "name": "state-swap", "value": "150ms", "purpose": "Duration of hover and selection colour swaps in the Voskel layer (kit buttons use 180ms)." },
-      { "name": "gsap-default", "value": "expo.out, 0.8s", "purpose": "Default for entrances and scroll reveals." },
-      { "name": "line-draw", "value": "power3.inOut, 1.1s to 1.25s, 0.12s stagger", "purpose": "Bands drawing in the hero (DrawSVG) and scaling in from the left on inner pages." },
-      { "name": "title-rise", "value": "yPercent 108 to 0, 0.9s to 0.95s, 0.03s to 0.045s per character", "purpose": "Display and page titles rising per character (SplitText)." },
-      { "name": "scroll-reveal", "value": "y 28px, 0.8s, 0.08s stagger, once at top 84%", "purpose": "Groups arriving once in reading order." },
-      { "name": "photo-drift", "value": "yPercent -4 to 4, scrub 0.6", "purpose": "Photographs moving slower than the page inside their frames." },
-      { "name": "ride-scrub", "value": "pin, scrub 0.8, from 900px", "purpose": "Line panels travelling sideways while the page is held; the train marker crosses the rail." },
-      { "name": "bag-fly", "value": "power3.inOut, 0.7s (GSAP Flip)", "purpose": "A dot in the line colour flying from Add to bag to the Bag button." },
-      { "name": "bag-in", "value": "320ms cubic-bezier(.16, 1, .3, 1), translateX 40px + fade", "purpose": "Bag drawer opening; backdrop fades in 240ms." },
-      { "name": "lenis", "value": "lerp 0.11, wheelMultiplier 0.95", "purpose": "Smooth scroll, driven by the GSAP ticker; off under reduced motion." }
+      {
+        "name": "vk-ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "CSS easing for state changes, 120 to 220ms; picture scale 500 to 600ms."
+      },
+      {
+        "name": "gsap-default",
+        "value": "expo.out, 0.8s",
+        "purpose": "Default for entrances."
+      },
+      {
+        "name": "lenis",
+        "value": "lerp 0.11, wheelMultiplier 0.95",
+        "purpose": "Smooth scroll on the GSAP ticker; stopped while the bag is open or the hero swaps."
+      },
+      {
+        "name": "name-rise",
+        "value": "yPercent 108 to 0; hero 1.05s, 0.055s stagger; inner titles 0.9s, 0.03s stagger",
+        "purpose": "Names rising from behind a mask per character (SplitText)."
+      },
+      {
+        "name": "seam-sew",
+        "value": "clip-path inset from the right, 1.2s, power3.inOut",
+        "purpose": "Seams wiping in from the left on load."
+      },
+      {
+        "name": "hero-parts",
+        "value": "autoAlpha 0, y 16, 0.7s, 0.12s stagger, at 0.55s",
+        "purpose": "Hero patch and actions arriving after the name."
+      },
+      {
+        "name": "picture-open",
+        "value": "clip-path inset from the top, 0.9s, 0.08s stagger, 0.2s delay",
+        "purpose": "Shop card pictures and the product frame opening."
+      },
+      {
+        "name": "page-thread",
+        "value": "--sewn 0 to 1, linear, scrub 0.6",
+        "purpose": "The stitched row down the left edge of main, revealed with the scroll."
+      },
+      {
+        "name": "sideways-travel",
+        "value": "pin, x to -(track width - viewport), scrub 1; thread scaleX 0.04 to 1",
+        "purpose": "Up-close panels at 900px and wider."
+      },
+      {
+        "name": "builder-open",
+        "value": "out: name 0.3s power3.in (0.014s stagger), parts 0.2s power2.in; in: heading 0.6s expo.out (0.022s stagger), picker 0.55s (0.05s stagger)",
+        "purpose": "Swapping the hero's words for the look builder; the outfit stays."
+      },
+      {
+        "name": "builder-close",
+        "value": "out: 0.16s linear; in: name 0.8s (0.035s stagger), parts 0.5s (0.07s stagger)",
+        "purpose": "Returning to the hero."
+      },
+      {
+        "name": "tile-fly",
+        "value": "Flip 0.38s power3.inOut; fade 0.14s after 0.24s; piece lands after 0.2s",
+        "purpose": "A tile's photograph travelling to the outfit."
+      },
+      {
+        "name": "piece-arrive",
+        "value": "y 0.45s expo.out, opacity 0.2s linear; leave 0.2s power2.in",
+        "purpose": "A 3D piece landing on or leaving the outfit."
+      },
+      {
+        "name": "bag-fly",
+        "value": "Flip 0.7s power3.inOut",
+        "purpose": "The patch-coloured marker travelling to the bag button."
+      },
+      {
+        "name": "bag-drawer",
+        "value": "320ms vk-ease from translateX(40px); backdrop 240ms ease-out",
+        "purpose": "The bag drawer opening."
+      }
     ],
     "breakpoints": [
-      { "name": "voskel-desktop", "value": "900px" },
-      { "name": "kit-phone-max", "value": "639px" },
-      { "name": "kit-tablet", "value": "640px" },
-      { "name": "kit-desktop", "value": "1024px" },
-      { "name": "kit-container", "value": "1280px" }
+      {
+        "name": "desktop",
+        "value": "900px"
+      },
+      {
+        "name": "short-laptop",
+        "value": "min-width 900px and max-height 800px"
+      },
+      {
+        "name": "kit-sm",
+        "value": "640px"
+      },
+      {
+        "name": "kit-lg",
+        "value": "1024px"
+      }
     ]
   },
   "components": [
     {
-      "name": "Line Bullet",
-      "kind": "custom",
-      "refersTo": "line-bullet",
-      "description": "A line's identity: a circle in the line colour with its letter in the line's ink. One per catalogue line, at any size.",
-      "html": "<span class=\"ds-bullets\"><span class=\"ds-bullet\" style=\"--line:#1846C8;--line-ink:#F2F3EE\">J</span><span class=\"ds-bullet\" style=\"--line:#E8401C;--line-ink:#101112\">H</span><span class=\"ds-bullet\" style=\"--line:#F2C200;--line-ink:#101112\">T</span></span>",
-      "css": ".ds-bullets { display: inline-flex; gap: 12px; } .ds-bullet { display: inline-grid; place-items: center; flex: none; width: var(--b, 44px); height: var(--b, 44px); border-radius: 50%; background: var(--line); color: var(--line-ink); font: 800 calc(var(--b, 44px) * .5)/1 Archivo, system-ui, sans-serif; font-stretch: 100%; }"
-    },
-    {
-      "name": "Band",
-      "kind": "custom",
-      "description": "A solid bar of the line colour. One per line; page band under the nav, thin rail in the ride.",
-      "html": "<div class=\"ds-rail\"><span class=\"ds-band\" style=\"--line:#1846C8\"></span><span class=\"ds-band\" style=\"--line:#E8401C\"></span><span class=\"ds-band\" style=\"--line:#F2C200\"></span></div>",
-      "css": ".ds-rail { display: grid; gap: 6px; width: 320px; } .ds-band { display: block; height: 10px; background: var(--line); }"
-    },
-    {
-      "name": "Station Plate",
-      "kind": "custom",
-      "refersTo": "station-plate",
-      "description": "The primary action for a line: black plate, bullet, name, 'Shop' with an arrow. Fills with the line colour on hover.",
-      "html": "<a class=\"ds-plate\" href=\"#\" style=\"--line:#1846C8;--line-ink:#F2F3EE\"><span class=\"ds-plate-bullet\">J</span><span class=\"ds-plate-name\">Jeans</span><span class=\"ds-plate-go\">Shop jeans <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M1 7h11M7.5 2.5 12 7l-4.5 4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a>",
-      "css": ".ds-plate { display: flex; align-items: center; gap: 16px; padding: 0 20px; height: 96px; width: 420px; max-width: 100%; background: var(--p-ink, #101112); color: var(--p-bg, #f2f3ee); text-decoration: none; border-radius: 4px; font-family: Archivo, system-ui, sans-serif; transition: background-color 150ms cubic-bezier(.16, 1, .3, 1), color 150ms cubic-bezier(.16, 1, .3, 1); } .ds-plate-bullet { display: inline-grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--line); color: var(--line-ink); font: 800 28px/1 Archivo, system-ui, sans-serif; } .ds-plate-name { font: 800 clamp(26px, 2.6vw, 40px)/1 Archivo, system-ui, sans-serif; font-stretch: 112%; letter-spacing: -0.02em; } .ds-plate-go { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; white-space: nowrap; } .ds-plate-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform 150ms cubic-bezier(.16, 1, .3, 1); } .ds-plate:hover { background: var(--line); color: var(--line-ink); } .ds-plate:hover .ds-plate-bullet { background: var(--p-ink, #101112); color: var(--p-bg, #f2f3ee); } .ds-plate:hover .ds-plate-go svg { transform: translateX(4px); } .ds-plate:focus-visible { outline: 3px solid var(--p-ink, #101112); outline-offset: 3px; } .ds-plate:active { transform: scale(.985); }"
-    },
-    {
-      "name": "Station List",
-      "kind": "custom",
-      "description": "Products on a line as stations: ringed dot, name, fit. Shown on the dark ride section.",
-      "html": "<ol class=\"ds-stations\" style=\"--line:#E8401C\"><li><a class=\"ds-station\" href=\"#\"><span class=\"ds-station-dot\"></span><span class=\"ds-station-name\">Pullover Hoodie</span><span class=\"ds-station-fit\">Regular fit, kangaroo pocket</span></a></li><li><a class=\"ds-station\" href=\"#\"><span class=\"ds-station-dot\"></span><span class=\"ds-station-name\">Zip Hoodie</span><span class=\"ds-station-fit\">Regular fit, full zip</span></a></li></ol>",
-      "css": ".ds-stations { list-style: none; margin: 0; padding: 16px 24px; display: grid; width: 520px; max-width: 100%; background: var(--p-ink, #101112); color: var(--p-bg, #f2f3ee); font-family: Archivo, system-ui, sans-serif; } .ds-stations li { border-top: 1px solid color-mix(in oklab, currentColor 28%, transparent); } .ds-stations li:last-child { border-bottom: 1px solid color-mix(in oklab, currentColor 28%, transparent); } .ds-station { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 10px 0; color: inherit; text-decoration: none; } .ds-station-dot { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--p-bg, #f2f3ee); border: 5px solid var(--line); transition: background-color 150ms cubic-bezier(.16, 1, .3, 1); } .ds-station-name { font: 700 clamp(20px, 1.7vw, 24px)/1.15 Archivo, system-ui, sans-serif; font-stretch: 108%; } .ds-station-fit { margin-left: auto; font-size: 16px; text-align: right; } .ds-station:hover .ds-station-dot { background: var(--line); } .ds-station:hover .ds-station-name { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; } .ds-station:focus-visible { outline: 3px solid var(--p-bg, #f2f3ee); outline-offset: 3px; }"
-    },
-    {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The kit's solid button in sign black, 4px corners. One per view: Add to bag, Shop jeans.",
-      "html": "<button class=\"ds-btn-primary\" type=\"button\">Add to bag<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M4.5 2.5 8 6l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; min-width: 220px; padding: 0 24px; border-radius: 4px; border: 1px solid transparent; background: var(--p-action, #101112); color: var(--p-action-ink, #f2f3ee); font: 500 16px/1 Archivo, system-ui, sans-serif; white-space: nowrap; cursor: pointer; } .ds-btn-primary svg { width: 12px; height: 12px; transition: transform 180ms cubic-bezier(.2, .8, .2, 1); } .ds-btn-primary:hover svg { transform: translateX(3px); } .ds-btn-primary:focus-visible { outline: 3px solid var(--p-ink, #101112); outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(1px) scale(.985); }"
+      "description": "The main action on cloth or raw indigo: copper, sewn with an inner dashed row.",
+      "html": "<div class=\"ds-ground-cloth\"><button class=\"ds-btn-primary\" type=\"button\">Build a look</button></div>",
+      "css": ".ds-ground-cloth { padding: 24px; background: var(--vk-cloth, #2f4c94); } .ds-btn-primary { height: 56px; padding: 0 26px; border: 1px solid transparent; border-radius: 4px; background: var(--vk-thread, #d6843a); color: var(--vk-ink, #161d36); font: 600 18px/1 Archivo, system-ui, sans-serif; cursor: pointer; outline: 2px dashed color-mix(in oklab, var(--vk-ink, #161d36) 50%, transparent); outline-offset: -7px; transition: background-color 150ms cubic-bezier(.16, 1, .3, 1), transform 120ms cubic-bezier(.16, 1, .3, 1); } .ds-btn-primary:hover { background: color-mix(in oklab, var(--vk-thread, #d6843a) 86%, var(--vk-ecru, #e9e2d0)); } .ds-btn-primary:active { transform: translateY(1px) scale(.985); } .ds-btn-primary:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; }"
     },
     {
-      "name": "Secondary Button (Bag)",
+      "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "The kit's outlined secondary button, 4px corners, used for the Bag button in the nav.",
-      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Bag <span>(0)</span></button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 4px; border: 1px solid transparent; background: color-mix(in oklab, var(--p-ink, #101112) 8%, var(--p-bg, #f2f3ee)); color: var(--p-ink, #101112); font: 500 15px/1 Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color 180ms cubic-bezier(.2, .8, .2, 1); } .ds-btn-secondary:hover { background: color-mix(in oklab, var(--p-ink, #101112) 14%, var(--p-bg, #f2f3ee)); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--p-ink, #101112); outline-offset: 3px; } .ds-btn-secondary:active { transform: translateY(1px) scale(.985); }"
+      "description": "The second action: transparent with a stitched copper border.",
+      "html": "<div class=\"ds-ground-cloth2\"><a class=\"ds-btn-secondary\" href=\"#\">Shop the drop</a></div>",
+      "css": ".ds-ground-cloth2 { padding: 24px; background: var(--vk-cloth, #2f4c94); } .ds-btn-secondary { display: inline-flex; align-items: center; height: 56px; padding: 0 26px; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 4px; background: transparent; color: var(--vk-ecru, #e9e2d0); font: 600 18px/1 Archivo, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms cubic-bezier(.16, 1, .3, 1), transform 120ms cubic-bezier(.16, 1, .3, 1); } .ds-btn-secondary:hover { background: color-mix(in oklab, var(--vk-ecru, #e9e2d0) 10%, transparent); } .ds-btn-secondary:active { transform: translateY(1px) scale(.985); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; }"
     },
     {
-      "name": "Size Board",
-      "kind": "input",
-      "refersTo": "size-chip",
-      "description": "Radio inputs drawn as 56px chips. Selected is solid sign black.",
-      "html": "<fieldset class=\"ds-sizes\"><legend>Waist size</legend><div class=\"ds-sizes-row\"><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\" value=\"30\"><span>30</span></label><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\" value=\"31\"><span>31</span></label><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\" value=\"32\" checked><span>32</span></label><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\" value=\"33\"><span>33</span></label></div></fieldset>",
-      "css": ".ds-sizes { border: 0; padding: 0; margin: 0; min-width: 0; font-family: Archivo, system-ui, sans-serif; color: var(--p-ink, #101112); } .ds-sizes legend { padding: 0; font-weight: 600; font-size: 16px; margin-bottom: 12px; } .ds-sizes-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-size { position: relative; } .ds-size input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .ds-size span { display: grid; place-items: center; min-width: 56px; height: 56px; padding: 0 12px; border-radius: 4px; border: 2px solid color-mix(in oklab, var(--p-ink, #101112) 30%, transparent); background: transparent; color: var(--p-ink, #101112); font: 700 18px/1 Archivo, system-ui, sans-serif; font-stretch: 104%; font-variant-numeric: tabular-nums; } .ds-size input:hover + span { border-color: var(--p-ink, #101112); } .ds-size input:checked + span { background: var(--p-ink, #101112); color: var(--p-bg, #f2f3ee); border-color: var(--p-ink, #101112); } .ds-size input:focus-visible + span { outline: 3px solid var(--p-ink, #101112); outline-offset: 3px; }"
-    },
-    {
-      "name": "Line Link",
+      "name": "Patch",
       "kind": "custom",
-      "description": "An inline link that travels along a line: underline in the line colour, arrow that nudges on hover.",
-      "html": "<a class=\"ds-golink\" href=\"#\" style=\"--line:#F2C200\">See the tees line <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M1 7h11M7.5 2.5 12 7l-4.5 4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
-      "css": ".ds-golink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 600 18px/1.3 Archivo, system-ui, sans-serif; color: var(--p-ink, #101112); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--line); } .ds-golink svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform 150ms cubic-bezier(.16, 1, .3, 1); } .ds-golink:hover svg { transform: translateX(4px); } .ds-golink:focus-visible { outline: 3px solid var(--p-ink, #101112); outline-offset: 3px; }"
+      "refersTo": "patch",
+      "description": "The label component: a tan waistband patch with an inner stitch row, naming a thing.",
+      "html": "<div class=\"ds-patch\"><p class=\"ds-patch-name\">Clothing brand</p><p>First drop: jeans, hoodies and tees.</p></div>",
+      "css": ".ds-patch { position: relative; display: inline-block; padding: 22px 26px; border-radius: 4px; background: var(--vk-patch, #c0935f); color: var(--vk-ink, #161d36); font-family: Archivo, system-ui, sans-serif; } .ds-patch::before { content: \"\"; position: absolute; inset: 7px; border: 2px dashed color-mix(in oklab, var(--vk-ink, #161d36) 70%, transparent); border-radius: 2px; pointer-events: none; } .ds-patch p { margin: 8px 0 0; font-size: 18px; font-weight: 600; line-height: 1.3; } .ds-patch .ds-patch-name { margin: 0; font: 400 clamp(24px, 2.3vw, 34px)/1 \"Alfa Slab One\", Rockwell, \"Roboto Slab\", serif; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "The small patch: names a category on a card or product page.",
+      "html": "<a class=\"ds-tag\" href=\"#\">Jeans</a>",
+      "css": ".ds-tag { display: inline-block; padding: 5px 10px; border-radius: 2px; background: var(--vk-patch, #c0935f); color: var(--vk-ink, #161d36); font: 700 16px/1 Archivo, system-ui, sans-serif; text-decoration: none; } .ds-tag:hover { text-decoration: underline; } .ds-tag:focus-visible { outline: 3px solid var(--vk-ink, #161d36); outline-offset: 3px; }"
+    },
+    {
+      "name": "Size Run",
+      "kind": "input",
+      "refersTo": "size-cell",
+      "description": "Sizes as one strip of fixed cells, one radio per size in the catalogue.",
+      "html": "<fieldset class=\"ds-sizes\"><legend>Size</legend><div class=\"ds-sizes-row\" style=\"--n:5\"><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\"><span>S</span></label><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\" checked><span>M</span></label><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\"><span>L</span></label><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\"><span>XL</span></label><label class=\"ds-size\"><input type=\"radio\" name=\"ds-size\"><span>XXL</span></label></div></fieldset>",
+      "css": ".ds-sizes { border: 0; padding: 16px; margin: 0; background: var(--vk-ecru, #e9e2d0); color: var(--vk-ink, #161d36); font-family: Archivo, system-ui, sans-serif; } .ds-sizes legend { padding: 0; margin-bottom: 12px; font-weight: 700; font-size: 16px; } .ds-sizes-row { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); max-width: calc(var(--n, 5) * 64px); border: 2px solid var(--vk-ink, #161d36); border-radius: 4px; overflow: clip; } .ds-size { position: relative; } .ds-size + .ds-size { border-left: 2px solid var(--vk-ink, #161d36); } .ds-size input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .ds-size span { display: grid; place-items: center; height: 52px; font: 700 17px/1 Archivo, system-ui, sans-serif; transition: background-color 120ms cubic-bezier(.16, 1, .3, 1), color 120ms cubic-bezier(.16, 1, .3, 1); } .ds-size input:hover + span { background: color-mix(in oklab, var(--vk-ink, #161d36) 12%, transparent); } .ds-size input:checked + span { background: var(--vk-ink, #161d36); color: var(--vk-ecru, #e9e2d0); } .ds-size input:focus-visible + span { outline: 3px solid var(--vk-thread, #d6843a); outline-offset: -5px; }"
+    },
+    {
+      "name": "Piece Card",
+      "kind": "card",
+      "description": "A piece wherever it can be picked: its photograph in a stitched 4:5 frame, then tag, name and fit.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-pic\"></span><span class=\"ds-card-text\"><span class=\"ds-card-tag\">Jeans</span><span class=\"ds-card-name\">Loose Jean</span><span class=\"ds-card-fit\">Wide leg, low rise</span></span></a>",
+      "css": ".ds-card { display: grid; gap: 16px; width: 280px; padding: 16px; background: var(--vk-ecru, #e9e2d0); color: var(--vk-ink, #161d36); text-decoration: none; font-family: Archivo, system-ui, sans-serif; transition: transform 200ms cubic-bezier(.16, 1, .3, 1); } .ds-card-pic { display: block; aspect-ratio: 4 / 5; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 6px; } .ds-card-text { display: grid; gap: 8px; justify-items: start; } .ds-card-tag { padding: 5px 10px; border-radius: 2px; background: var(--vk-patch, #c0935f); font: 700 16px/1 Archivo, system-ui, sans-serif; } .ds-card-name { font: 400 clamp(24px, 2.2vw, 32px)/1.05 \"Alfa Slab One\", Rockwell, \"Roboto Slab\", serif; } .ds-card-fit { font-size: 16px; line-height: 1.4; } .ds-card:hover { transform: translateY(-2px); } .ds-card:hover .ds-card-name { text-decoration: underline dashed var(--vk-thread, #d6843a) 2px; text-underline-offset: 6px; } .ds-card:focus-visible { outline: 3px solid var(--vk-ink, #161d36); outline-offset: 3px; }"
+    },
+    {
+      "name": "Builder Tile",
+      "kind": "custom",
+      "refersTo": "piece-tile",
+      "description": "A piece in the look builder: tap to put it on or take it off; worn tiles carry a stitched outline and an 'On' marker.",
+      "html": "<div class=\"ds-ground-cloth3\"><button class=\"ds-tile\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-tile-pic\"></span><span class=\"ds-tile-name\">Box Tee</span><span class=\"ds-tile-on\">On</span></button></div>",
+      "css": ".ds-ground-cloth3 { padding: 24px; background: var(--vk-cloth, #2f4c94); } .ds-tile { position: relative; display: grid; gap: 8px; width: 156px; padding: 0 0 10px; text-align: left; cursor: pointer; font-family: Archivo, system-ui, sans-serif; color: var(--vk-ink, #161d36); background: var(--vk-ecru, #e9e2d0); border: 0; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 3px; transition: outline-color 150ms cubic-bezier(.16, 1, .3, 1), transform 150ms cubic-bezier(.16, 1, .3, 1); } .ds-tile-pic { display: block; height: 96px; } .ds-tile-name { padding: 0 10px; font: 700 16px/1.25 Archivo, system-ui, sans-serif; } .ds-tile-on { position: absolute; top: 6px; left: 6px; padding: 5px 8px; border-radius: 2px; background: var(--vk-patch, #c0935f); font: 700 16px/1 Archivo, system-ui, sans-serif; } .ds-tile:hover { transform: translateY(-2px); } .ds-tile[aria-pressed=\"true\"] { outline-color: var(--vk-thread, #d6843a); } .ds-tile:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); }"
     },
     {
       "name": "Navigation",
       "kind": "nav",
-      "description": "Kit split nav: line links with small bullets left, wordmark centred, Bag right. Links are generated from the catalogue.",
-      "html": "<header class=\"ds-nav\"><nav class=\"ds-nav-links\" aria-label=\"Lines\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\"><span class=\"ds-nav-bullet\" style=\"--line:#1846C8;--line-ink:#F2F3EE\">J</span>Jeans</a><a class=\"ds-nav-link\" href=\"#\"><span class=\"ds-nav-bullet\" style=\"--line:#E8401C;--line-ink:#101112\">H</span>Hoodies</a><a class=\"ds-nav-link\" href=\"#\"><span class=\"ds-nav-bullet\" style=\"--line:#F2C200;--line-ink:#101112\">T</span>Tees</a></nav><a class=\"ds-nav-logo\" href=\"#\">Voskel</a><span class=\"ds-nav-bag\">Bag (0)</span></header>",
-      "css": ".ds-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; padding: 0 24px; background: var(--p-bg, #f2f3ee); color: var(--p-ink, #101112); border-bottom: 1px solid color-mix(in oklab, var(--p-ink, #101112) 11%, transparent); font-family: Archivo, system-ui, sans-serif; } .ds-nav-links { display: flex; gap: 4px; } .ds-nav-link { position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 12px; font-size: 15px; font-weight: 500; color: inherit; text-decoration: none; white-space: nowrap; } .ds-nav-link::before { content: \"\"; position: absolute; left: 12px; right: 12px; bottom: -2px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 180ms cubic-bezier(.2, .8, .2, 1); } .ds-nav-link:hover::before, .ds-nav-link:focus-visible::before, .ds-nav-link[aria-current=\"page\"]::before { transform: scaleX(1); } .ds-nav-bullet { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--line); color: var(--line-ink); font: 800 11px/1 Archivo, system-ui, sans-serif; } .ds-nav-logo { font: 800 22px/1 Archivo, system-ui, sans-serif; font-stretch: 118%; letter-spacing: -0.01em; text-transform: uppercase; color: inherit; text-decoration: none; } .ds-nav-bag { justify-self: end; display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 4px; background: color-mix(in oklab, var(--p-ink, #101112) 8%, var(--p-bg, #f2f3ee)); font-size: 15px; font-weight: 500; }"
-    },
-    {
-      "name": "Bag Item",
-      "kind": "custom",
-      "description": "A row in the bag drawer: line bullet, product name, size, quantity buttons.",
-      "html": "<div class=\"ds-bag-item\"><span class=\"ds-bag-bullet\" style=\"--line:#1846C8;--line-ink:#F2F3EE\">J</span><div><p class=\"ds-bag-name\">Loose Jean</p><p class=\"ds-bag-meta\">Size 32</p></div><div class=\"ds-qty\"><button type=\"button\" aria-label=\"One fewer\">&minus;</button><output>1</output><button type=\"button\" aria-label=\"One more\">+</button></div></div>",
-      "css": ".ds-bag-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 412px; max-width: 100%; padding: 16px 0; border-bottom: 1px solid color-mix(in oklab, var(--p-ink, #101112) 16%, transparent); color: var(--p-ink, #101112); font-family: Archivo, system-ui, sans-serif; } .ds-bag-bullet { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--line); color: var(--line-ink); font: 800 20px/1 Archivo, system-ui, sans-serif; } .ds-bag-name { margin: 0; font: 700 18px/1.2 Archivo, system-ui, sans-serif; font-stretch: 106%; } .ds-bag-meta { margin: 0; font-size: 16px; } .ds-qty { display: inline-flex; align-items: center; gap: 4px; } .ds-qty button { width: 44px; height: 44px; border-radius: 4px; border: 0; background: none; color: inherit; font-size: 20px; cursor: pointer; } .ds-qty button:hover { background: var(--p-surface, #e5e6e1); } .ds-qty button:focus-visible { outline: 3px solid var(--p-ink, #101112); outline-offset: 3px; } .ds-qty output { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }"
+      "description": "The bar on the page's ground: slab wordmark, links at 600, current page underlined in dashed copper, bag as a secondary button.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\">Voskel</a><nav class=\"ds-nav-links\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Shop</a><a href=\"#\">Build a look</a><a href=\"#\">About</a></nav><button class=\"ds-nav-bag\" type=\"button\">Bag (0)</button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 48px; height: 72px; padding: 0 24px; background: var(--vk-cloth, #2f4c94); color: var(--vk-ecru, #e9e2d0); font-family: Archivo, system-ui, sans-serif; } .ds-nav-logo { font: 400 26px/1 \"Alfa Slab One\", Rockwell, \"Roboto Slab\", serif; text-transform: uppercase; color: inherit; text-decoration: none; } .ds-nav-links { display: flex; gap: 24px; flex: 1; } .ds-nav-links a { color: inherit; font-weight: 600; text-decoration: none; } .ds-nav-links a:hover, .ds-nav-links a[aria-current=\"page\"] { text-decoration: underline dashed var(--vk-thread, #d6843a) 2px; text-underline-offset: 8px; } .ds-nav-links a:focus-visible, .ds-nav-bag:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; } .ds-nav-bag { height: 44px; padding: 0 24px; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 4px; background: transparent; color: inherit; font: 600 16px/1 Archivo, system-ui, sans-serif; cursor: pointer; } .ds-nav-bag:hover { background: color-mix(in oklab, var(--vk-ecru, #e9e2d0) 10%, transparent); }"
     }
   ],
   "narrative": {
-    "northStar": "The Enamel Network",
-    "overview": "Voskel's shop is drawn as a transit network. A product line (jeans, hoodies, tees) is a coloured line; a product is a station on it; the visitor picks a line, rides it to a station, reads the size board and adds to the bag. The surface is vitreous-enamel signage: an enamel-white ground, sign-black lettering and plates, and one thick painted band per line. Everything a visitor reads is black on white or white on black. Colour appears only where a line is being pointed at.\n\nThe system is dense in type and sparse in ornament. Lettering is one variable family, Archivo, pushed wide and heavy for names and held at normal width for reading. Surfaces are flat. There are no cards, no gradients and no tinted panels; a thing is either the ground, a black plate, a band, a bullet or a photograph. Motion runs on one clock: lines draw, titles rise, states swap quickly.\n\nThe Voskel world sits on a third-party base layer, the design-taste-frontend kit in `public/assets` (`system.css` grid, spacing scale, buttons, nav, footer, the word-highlight moment). The kit is configured with `data-radius=\"sharp\"` and `data-buttons=\"pill\"` and re-skinned through its `--p-*` palette tokens. Everything specific to Voskel is in `public/voskel.css` (classes prefixed `vk-`) and the React components. This document describes the Voskel layer and names the kit only where it shows through.",
+    "northStar": "Topstitch",
+    "overview": "The site is built like a garment. Its grounds are cloth: denim blue on the outside (the home hero, the nav on the home page, the up-close section), ecru lining on the inside (the first-drop cards, the about statement, the shop and product pages, the bag drawer), and raw indigo at the hem (the closing call and footer). Rules are rows of copper stitching. Labels are tan waistband patches. Names are set in a heavy slab, reading text in a plain grotesque. The only other colour on a page belongs to the garments, in their photographs and 3D models.\n\nThe home page opens on the clothes: a live 3D outfit stands in the middle of the first screen, in front of the brand name, and the look builder is the same hero with its label and actions swapped for a picker. Surfaces are flat. Motion runs on one clock (GSAP's ticker drives Lenis; ScrollTrigger reads Lenis) and visitors who prefer reduced motion get the static page with native scrolling.\n\nThe Voskel layer sits on a third-party base, the design-taste kit in `public/assets` (`system.css`, `ui/cards.css`, `motion/motion.css`, `layout/layout.css`, the word-highlight moment, and the kit scripts `system.js` and `motion/motion.js`). The kit supplies the `.wrap` container, nav bar, `.btn`, footer shell and the spacing scale, is set to `data-radius=\"sharp\"` and `data-buttons=\"solid\"`, and is re-skinned through its `--p-*` palette tokens. Everything specific to Voskel is in `public/voskel.css` (classes prefixed `vk-`) and the React components. Every list on the site is generated from `lib/catalogue.ts`; nothing in the design may depend on how many categories or pieces exist.",
     "keyCharacteristics": [
-      "Enamel-white ground, sign-black text and plates, colour reserved for line marks.",
-      "One thick band, one lettered round bullet and one black plate per line, all generated from catalogue data.",
-      "Archivo only: wide, heavy and uppercase for names; regular width for reading.",
-      "Flat surfaces, 4px plate corners, perfect circles for every line mark.",
-      "Motion draws lines and raises titles; reduced-motion visitors get the finished static page."
+      "Three cloth grounds, used by position: outside, lining, hem.",
+      "One accent, copper thread, always dashed when it draws a rule.",
+      "Tan patches carry names and category labels.",
+      "The garments are shown large: 3D in the hero, photographs front and back everywhere else.",
+      "Flat surfaces; one shadow in CSS (the bag drawer) and one on the 3D floor."
     ],
     "rules": [
-      { "name": "The Lines Are Data Rule", "body": "Product lines live in `lib/catalogue.ts` and nowhere else. Each line record carries its own `color`, contrast `ink`, `letter` and `name`, and every surface (nav, hero network, ride panels, line page, product page, bag, footer) is generated by mapping over that array. A new line is a new record: a new colour, a new letter bullet and a new band from the same family of saturated enamel sign colours. Nothing in the system may depend on there being exactly three lines; counts shown in copy are computed (`lines.length`, `pieceCount`), and layouts are functions of the count.", "section": "overview" },
-      { "name": "The Line Mark Rule", "body": "A line colour is applied through two inline custom properties, `--line` and `--line-ink`, set from the catalogue by `lineVars()`. It appears only in line marks: bands, bullets, station dot rings, the underline of a link that travels along a line, the flying dot on add-to-bag, and the fill of a station plate on hover. It is never a text colour, a section background or a button colour.", "section": "colors" },
-      { "name": "The Same Family Rule", "body": "A new line's colour is a saturated, opaque enamel sign colour that reads clearly against both enamel white and sign black and is distinct from the lines already running. It ships with its own `ink` chosen for contrast on that colour.", "section": "colors" },
-      { "name": "The Width Is The Voice Rule", "body": "Hierarchy is carried by width and weight, not by a second typeface. Names (brand, line, product, station) are wide (104% to 118%) and heavy (700 to 900). Reading text is always width 100%.", "section": "typography" },
-      { "name": "The Uppercase Is For Names Rule", "body": "Uppercase appears only on the brand name and on the page-level line and product titles. Headings, plates, labels and buttons are sentence or title case.", "section": "typography" },
-      { "name": "The Count-Free Layout Rule", "body": "Any layout that places lines must be a function of `lines.length`. The hero network already handles one line (a single plate at 57%) and spreads any number between fixed bounds; line pages handle one photograph or several; \"Change here for\" and the next-stop link disappear when there is nothing else to change to.", "section": "layout" },
-      { "name": "The Painted Flat Rule", "body": "Enamel signs do not float. Only something that genuinely sits over the page (the bag drawer) may cast a shadow.", "section": "elevation" }
+      {
+        "name": "The Garment Colour Rule",
+        "body": "The garments are the only colour besides cloth, thread and patch. No category colours, no status colours, no tinted panels.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ground By Position Rule",
+        "body": "Denim is the outside, ecru is the inside, raw indigo closes the page. A section picks its ground by where it sits, with `.vk-ecru` or `.vk-raw`, which also remap ink, surface, action and hairline tokens.",
+        "section": "colors"
+      },
+      {
+        "name": "The Capitals Rule",
+        "body": "Uppercase is for the brand name and page or product titles only: the nav wordmark, the hero name, the shop h1, the product h1. Everything else, including buttons, tags and labels, is sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Words Rule",
+        "body": "No transit vocabulary (line, station, stop, ride) anywhere in the interface. Pieces are pieces, groups are categories, the range is a drop.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Cloth Rule",
+        "body": "No card shadows, gradients or glows. Hover lifts are a 2px translate with no shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Stitch Rule",
+        "body": "Only stitching draws rules: `2px dashed` copper (`--vk-stitch`). It frames pictures, separates shelves and footer blocks, tops the builder's buy block, heads and foots the bag, runs down the left page edge, and underlines links and the current nav item. Solid borders are used only for control boundaries: the size run and the product view tabs (2px solid ink), and the focus ring (3px solid ink, 3px offset).",
+        "section": "shapes"
+      },
+      {
+        "name": "The Twin Seam Rule",
+        "body": "The home hero is framed by two concentric stitched rows, 6px apart (6px and 3px radii). Inner pages carry the same seam as two parallel rows, 8px tall, straight across under the nav.",
+        "section": "shapes"
+      }
     ],
     "dos": [
-      "Do add a line by adding one record to `lib/catalogue.ts` with its own `color`, `ink`, `letter`, `name`, photos and products. The nav, hero network, ride, line page, product pages, bag and footer pick it up.",
-      "Do give a new line a saturated enamel colour from the same family as cobalt, vermilion and signal yellow, plus an `ink` that reads on it.",
-      "Do apply line colour through `--line` and `--line-ink` on the nearest container, and only to line marks: bands, bullets, dot rings, line-link underlines, plate hover.",
-      "Do set every piece of reading text in sign black on enamel white, or enamel white on sign black.",
-      "Do compute any count shown in copy or layout from the catalogue (`lines.length`, `pieceCount`, `products.length`).",
-      "Do use circles for line marks, 4px corners for plates and buttons alike.",
-      "Do keep reading text at 16px or larger, at width 100%, and put width and weight on names.",
-      "Do keep every animation inside the single `matchMedia` in `components/Motion.tsx` so reduced-motion visitors get the static page.",
-      "Do mark stand-in photographs and say plainly what is not built (prices, checkout)."
+      "Do draw every divider and frame as `2px dashed` copper stitching (`--vk-stitch`).",
+      "Do name things with a patch or a tag: tan ground, indigo text, a stitch row inside the large form.",
+      "Do show a piece with its own photograph or model, large, on cloth or ecru, and let it be the only other colour.",
+      "Do choose the ground by position: cloth outside, ecru inside, raw indigo at the hem.",
+      "Do set sizes as one strip of fixed cells sized by the catalogue's size list.",
+      "Do build every list from `lib/catalogue.ts` so a new category or piece needs no layout change.",
+      "Do keep controls at 44px or taller and text at 16px or larger.",
+      "Do put new motion inside the single `gsap.matchMedia` in `components/Motion.tsx` so reduced motion stays static."
     ],
     "donts": [
-      "Don't write the number of lines, or a line's name or colour, into a component, stylesheet or sentence. No \"three lines\", no `nth-child(3)`, no per-line class.",
-      "Don't design a layout that only works for three lines. Test it in the mind with one line and with six.",
-      "Don't use a line colour for text, for a section background, for a button fill or as a generic accent.",
-      "Don't introduce a colour that is not a line. Errors, confirmations and disabled states are expressed in black, white and the two neutrals.",
-      "Don't add shadows to plates, buttons or photographs; only the bag drawer casts one.",
-      "Don't add a second typeface, uppercase labels or letterspaced small caps. Uppercase is for the brand, line and product titles.",
-      "Don't round plates beyond 4px or give bands rounded ends.",
-      "Don't state or imply that the range is fixed at its current size. The range will grow."
+      "Don't add a colour for a category, a state or decoration; only cloth, thread, patch and the garments carry colour.",
+      "Don't draw solid hairline dividers; rules are stitching.",
+      "Don't set buttons, tags, labels or section headings in uppercase; capitals belong to the brand name and page or product titles.",
+      "Don't use transit vocabulary (line, station, stop, ride) in any copy or label.",
+      "Don't add card shadows, gradients or glows; the bag drawer holds the only CSS shadow.",
+      "Don't move the outfit when the builder opens; the hero's words and actions leave and the picker arrives round it.",
+      "Don't hard-code three categories, three pieces or a fixed number of sizes anywhere.",
+      "Don't add bounce or overshoot; states swap fast and settle."
     ]
   }
 }

@@ -21,7 +21,7 @@ export default function AddToBag({ slug, name, sizes, sizeLabel }: { slug: strin
     const dot = document.createElement("span");
     dot.className = "vk-fly";
     dot.style.cssText = `left:${from.left + from.width / 2 - 14}px;top:${from.top + from.height / 2 - 14}px`;
-    (btn.current!.closest("[style]") ?? document.body).appendChild(dot);
+    document.body.appendChild(dot);
     const state = Flip.getState(dot);
     dot.style.cssText = `left:${to.left + to.width / 2 - 14}px;top:${to.top + to.height / 2 - 14}px`;
     Flip.from(state, { duration: 0.7, ease: "power3.inOut", onComplete: () => dot.remove() });
@@ -38,7 +38,7 @@ export default function AddToBag({ slug, name, sizes, sizeLabel }: { slug: strin
     <div>
       <fieldset className="vk-sizes" aria-describedby={error ? `${group}-err` : undefined}>
         <legend>{sizeLabel}</legend>
-        <div className="vk-sizes__row">
+        <div className="vk-sizes__row" style={{ ["--n" as string]: sizes.length }}>
           {sizes.map((s, i) => (
             <label className="vk-size" key={s}>
               <input id={`${group}-${i}`} type="radio" name={group} value={s} checked={size === s}
@@ -48,12 +48,12 @@ export default function AddToBag({ slug, name, sizes, sizeLabel }: { slug: strin
           ))}
         </div>
       </fieldset>
-      {error && <p className="vk-sign__error" id={`${group}-err`} role="alert">Pick a size first, then add it to the bag.</p>}
+      {error && <p className="vk-error" id={`${group}-err`} role="alert">Pick a size first, then add it to the bag.</p>}
       <div className="vk-add">
         <button ref={btn} className="btn btn--primary" type="button" onClick={submit}>Add to bag</button>
         {added && <button className="vk-golink" type="button" onClick={open} style={{ background: "none", border: 0, cursor: "pointer" }}>See your bag</button>}
       </div>
-      <p className="vk-sign__note" role="status">{added ? `${name}, size ${added}, is in your bag.` : "Prices are set at launch."}</p>
+      <p className="vk-note" role="status">{added ? `${name}, size ${added}, is in your bag.` : "Prices are set at launch. Nothing is charged yet."}</p>
     </div>
   );
 }

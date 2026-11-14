@@ -4,7 +4,8 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import gsap from "gsap";
 import { url } from "@/lib/base";
 
-// The fitting stage: the visitor's outfit, worn by an invisible mannequin on a turntable.
+// The stage: the visitor's outfit, worn by an invisible mannequin on a turntable, standing on whatever
+// ground the page gives it (the canvas is transparent; only the garments and their shadow are drawn).
 // Each garment is a model built from that product's own front and back photographs
 // (models3d/mesh/inflate.py), so what turns on the stage is the real piece.
 export type Piece = { slug: string; kind: "bottom" | "top" | "outer"; height: number };
@@ -60,19 +61,22 @@ export class Stage {
   /** Called with the floor's height in the canvas (0 = bottom edge, 1 = top) whenever the framing changes. */
   onFloor?: (fraction: number) => void;
 
-  constructor(private canvas: HTMLCanvasElement) {
+  constructor(private canvas: HTMLCanvasElement, private opts: { shadow?: number; onError?: () => void } = {}) {
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }));
     r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
     r.toneMapping = THREE.NoToneMapping;
+    // a GPU that rejects a shader draws nothing: say so once, so the page can show its still instead
+    r.debug.onShaderError = () => { if (!this.dead) { this.dead = true; opts.onError?.(); } };
+    canvas.addEventListener("webglcontextlost", () => opts.onError?.(), { once: true });
     this.scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 0.5;
     const key = new THREE.DirectionalLight("#ffffff", 1.5);
-    key.position.set(1.4, 4.6, 3.2); key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.03; key.shadow.radius = 6;
-    Object.assign(key.shadow.camera, { left: -1.5, right: 1.5, top: 2.4, bottom: -1.4, near: 0.5, far: 12 });
+    key.position.set(1.5, 5.4, 2.6); key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.03; key.shadow.radius = 1.2;
+    Object.assign(key.shadow.camera, { left: -2.2, right: 2.2, top: 2.6, bottom: -2, near: 0.5, far: 12 });
     this.scene.add(key);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ opacity: 0.16 }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ opacity: opts.shadow ?? 0.16 }));
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
     this.scene.add(floor, this.turntable);
     this.camera.position.set(0, 0.9, 4.3); this.camera.lookAt(0, 0.79, 0);
@@ -144,6 +148,12 @@ export class Stage {
     const outer = [...this.worn.values()].some((w) => w.piece.kind === "outer");
     for (const { piece, node } of this.worn.values())
       if (node) node.visible = piece.kind !== "top" || !outer; // a tee under a hoodie is covered by it
+  }
+  /** Frame one piece on its own (a product page) instead of a whole outfit. */
+  solo(piece: Piece) {
+    const y = this.rest(piece), fov = (this.camera.fov * Math.PI) / 180;
+    this.camera.position.set(0, y + 0.04, (piece.height * 1.28) / (2 * Math.tan(fov / 2)));
+    this.camera.lookAt(0, y, 0); this.camera.updateMatrixWorld(); this.kick();
   }
   setView(deg: number) { this.target = this.spin = (deg * Math.PI) / 180; this.autoRotate = false; this.kick(); }
   turn(by: number) { this.interactive = true; this.target += by; this.kick(); }

@@ -2,37 +2,28 @@
 version: 1
 slug: "app-page-tsx"
 primary_target: "app/page.tsx"
-related_targets: ["app/[line]/page.tsx","app/product/[slug]/page.tsx"]
+related_targets: ["app/shop/page.tsx","app/product/[slug]/page.tsx"]
 ---
 
-# Surface brief: Voskel shop (home, line pages, product page, bag)
+# Surface brief: Voskel shop (home, shop, product page, bag)
 
-Scope: the whole first version of the shop. Visitor mode: Persuade.
-Audience: streetwear crowd on phones. Job: see what Voskel sells, reach a product, pick a size, add it to the bag.
-Proof on hand: none (no reviews, press or customers); demo products, placeholder prices, stand-in photographs.
-Constraint: the launch range is jeans, hoodies and tees, and the range will grow; never say "only three".
-Unresolved: real products, prices, photographs, checkout.
+Scope: the whole shop. Visitor mode: Persuade.
+Audience: streetwear crowd on phones. Job: see in one second that Voskel is a clothing brand, see the clothes, reach a piece, pick a size, add it to the bag.
+Proof on hand: the brand's own front and back photographs of three pieces, and 3D models built from them. No reviews, press, prices or checkout.
+Constraint: jeans, hoodies and tees are the first drop, not the whole brand; nothing may depend on how many categories or pieces exist.
+Replaced: the earlier transit-network world (lines, stations, bullets), dropped on 2026-11-14 because visitors could not tell it was a clothing brand.
+Unresolved: real product names, prices, checkout, licensed artwork for the printed pieces, more product photographs.
 
 ## Direction contract
 
-THESIS: Voskel's shop is a transit network. Each product line is a coloured line, each product a station; the visitor rides a line to a garment. It refuses the black-and-white streetwear store with a campaign photo over a product grid.
+THESIS: The site is built like a garment and opens on the clothes themselves: a live 3D outfit stands in the first screen. It refuses the white clothing shop with a lifestyle photo over a product grid, and it refuses any metaphor a visitor must decode before seeing clothes.
 
-OWN-WORLD: vitreous-enamel sign plates on an enamel-white ground (#F2F3EE), sign black (#101112) for all reading text, and one thick painted band per line: cobalt (#1846C8) jeans, vermilion (#E8401C) hoodies, signal yellow (#F2C200) tees. Round line bullets with a letter, black station plates, heavy sign lettering. Line colour lives only in line marks. A new line is a new colour and bullet from the same family.
+OWN-WORLD: "Topstitch". Grounds are cloth: denim blue (#2F4C94) outside, ecru lining (#E9E2D0) inside, raw indigo (#161D36) at the hem. Every rule is a row of copper stitching (#D6843A, dashed); labels are tan waistband patches (#C0935F) with an inner stitch row; names are set in a heavy slab like patch lettering, reading text in a plain grotesque. The only other colour on the page is the garments' own.
 
-STORY: The visitor understands Voskel sells jeans, hoodies and tees today, believes the range is a system that will grow, and picks a line, then a station, then a size, then adds to bag.
+STORY: The visitor sees an outfit and the word VOSKEL, reads "Clothing brand", understands the first drop is jeans, hoodies and tees with more coming, then either builds a look on the outfit or opens a piece, picks a size and adds it to the bag.
 
-FIRST VIEWPORT: enamel-white screen. Top: slim nav (name left, lines and bag right). Upper left: VOSKEL in very large heavy sign lettering with a short line of copy under it. One thick band per line enters from the left edge at mid-height and sweeps right, fanning apart to end at black station plates stacked down the right edge; each plate carries the line bullet, the line name and "Shop the line", and is the primary action for that line. Interchange rings where the bands run parallel.
+FIRST VIEWPORT: denim blue floods the screen inside a twin row of copper stitching. VOSKEL is set edge to edge in ecru slab capitals across the upper half; the 3D outfit stands in the middle in front of the letters, throwing a shadow on the cloth. Bottom left: a tan patch reading "Clothing brand / First drop: jeans, hoodies and tees." Bottom right: Build a look (copper, primary) and Shop the drop.
 
-FORM: transit line diagram and station signage, position 3 on the ordered list; seed:9442852fd4b4e6d2. Signature interaction: the bands draw themselves on load and continue down the page with the scroll, the reading plane held still. Motion grammar: one clock, lines draw, states swap instantly, unlit states are designed.
+FORM: garment construction (topstitching, patches, size labels), position 5 on the ordered list; seed:320ccc1a54485f3b. Signature interaction: Build a look keeps the outfit where it stands and swaps the hero's label and actions for the picker; a tile's photograph flies to the outfit as the piece lands. Motion grammar: one clock, names rise from behind a mask, one thread is sewn down the page edge with the scroll, the pieces travel sideways in one pinned section, states swap fast with no bounce. Raises: one continuous stitch from hero to hem; only thread draws rules; the size run sits in fixed cells; the outfit throws one hard shadow.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
-
-## Extension: the look builder (2026-11-14)
-
-A "Build a look in 3D" station plate in the home hero switches the network for a look builder: the
-visitor's outfit, made of garments built from the products' own photographs, worn on an invisible
-mannequin that can be turned and bought as a look. The switch is carried by the lines: the bands
-retract, a platform line draws across, and the outfit arrives standing on it, already wearing a
-starter look. Pieces are picked from photo tiles grouped by line. It inherits the Three Lines world:
-sign black carries every control and line colour stays in line marks; colour on the 3D garments is
-product colour. A piece appears once it has a model and a thumbnail (see DESIGN.md, "the look builder").

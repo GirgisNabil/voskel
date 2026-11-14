@@ -1,7 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { findProduct, lines } from "@/lib/catalogue";
-import { lineVars } from "./Bits";
+import { findProduct, pic } from "@/lib/catalogue";
 import { url } from "@/lib/base";
 
 type Item = { slug: string; size: string; qty: number };
@@ -34,7 +33,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={api}>
       {children}
-      <dialog ref={dialog} className="vk-bag" aria-labelledby="bag-h" data-lenis-prevent
+      <dialog ref={dialog} className="vk-bag vk-ecru" aria-labelledby="bag-h" data-lenis-prevent
         onClose={() => window.dispatchEvent(new CustomEvent("vk:bag", { detail: false }))}
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <div className="vk-bag__inner">
@@ -46,11 +45,10 @@ export function BagProvider({ children }: { children: ReactNode }) {
           </div>
           {items.length === 0 ? (
             <div className="vk-bag__empty">
-              <p>Nothing in the bag yet. Pick a line to start.</p>
+              <p>Nothing in the bag yet.</p>
               <ul>
-                {lines.map((l) => (
-                  <li key={l.id}><a className="vk-golink" style={lineVars(l)} href={url(`/${l.id}/`)}>Shop {l.name.toLowerCase()}</a></li>
-                ))}
+                <li><a className="vk-golink" href={url("/shop/")}>Shop the first drop</a></li>
+                <li><a className="vk-golink" href={url("/#build")}>Build a look</a></li>
               </ul>
             </div>
           ) : (
@@ -59,7 +57,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
                 const hit = findProduct(item.slug)!;
                 return (
                   <li className="vk-bag__item" key={`${item.slug}-${item.size}`}>
-                    <span className="vk-bullet" style={lineVars(hit.line)} aria-hidden="true">{hit.line.letter}</span>
+                    <span className="vk-thumb"><img src={pic(hit.product, "thumb")} alt="" width={480} height={480} /></span>
                     <div>
                       <p className="vk-bag__name"><a href={url(`/product/${item.slug}/`)}>{hit.product.name}</a></p>
                       <p className="vk-bag__meta">Size {item.size}</p>
