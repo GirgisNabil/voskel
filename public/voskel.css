@@ -192,7 +192,12 @@ main > section.hero.vk-hero[data-view="fitting"] { height: auto; min-height: 100
   main > section.hero.vk-hero::before { inset: calc(var(--nav) + 8px) 10px 28px; }
   main > section.hero.vk-hero { height: auto; min-height: 100svh; padding-bottom: 44px; }
   main > section.hero.vk-hero[data-view="fitting"]::before { display: none; }
-  .vk-look__stage { height: 54svh; margin-bottom: -3svh; }
+  .vk-look__stage { height: 47svh; margin-bottom: -2svh; }
+  /* on a phone the label is plain words on the page's left line and both actions run the full width */
+  .vk-hero__patch { padding: 0; background: none; color: var(--vk-ecru); }
+  .vk-hero__patch::before { display: none; }
+  .vk-hero__actions { flex-direction: column; }
+  .vk-close__side .btn { width: 100%; }
   .vk-hero h1 { padding-top: 14px; margin-bottom: -9vw; }
   .vk-hero__name { font-size: 19vw; }
   .vk-hero__gap { display: none; }
@@ -357,3 +362,5 @@ footer.closing.vk-close > .wrap { display: flex; flex-direction: column; justify
 .vk-cards li[id], .vk-shelf { scroll-margin-top: calc(var(--nav) + 24px); }
 /* a phone shows the chapters stacked: the section still ends on a whole screen, so the next one starts clean */
 @media (max-width: 639px) { main > section.vk-chapters[data-moment] { min-height: 200vh !important; min-height: 200lvh !important; } }
+/* a phone, picking sizes: the outfit steps back so every piece's size run fits between it and the buy bar */
+@media (max-width: 899px) { [data-view="fitting"]:has(.vk-fit__sizes) .vk-look__stage { height: 24svh; min-height: 150px; } [data-view="fitting"]:has(.vk-fit__sizes) .vk-look__turn { display: none; } }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   icons: { icon: url("/favicon.svg") },
   other: { "site-kind": "other", "page-type": "product" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#2f4c94" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#2a4486" };
 
 const kitCss = ["system.css", "ui/cards.css", "motion/motion.css", "layout/layout.css", "moments/word-highlight/moment.css", "moments/pinned-chapters/moment.css"];
 const prep = `(function(d){var h=d.documentElement;h.classList.add('m-enter');setTimeout(function(){h.classList.add('m-enter-done')},700);h.classList.add('mo-js');setTimeout(function(){h.classList.add('mo-safe')},2500);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('vk-prep');setTimeout(function(){h.classList.remove('vk-prep')},2500)}})(document)`;

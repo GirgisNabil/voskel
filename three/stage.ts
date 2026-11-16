@@ -56,12 +56,14 @@ export class Stage {
   private spin = -0.5; private target = -0.5; private drag: { x: number; rot: number } | null = null;
   private ro: ResizeObserver; private io: IntersectionObserver;
   interactive = false; autoRotate = true;
+  /** The outfit turns by itself only for a few seconds after it appears, then rests until it is dragged. */
+  private born = performance.now(); private started = false;
   /** When false, pieces appear and leave without movement (reduced motion). */
   motion = true;
   /** Called with the floor's height in the canvas (0 = bottom edge, 1 = top) whenever the framing changes. */
   onFloor?: (fraction: number) => void;
 
-  constructor(private canvas: HTMLCanvasElement, private opts: { shadow?: number; onError?: () => void } = {}) {
+  constructor(private canvas: HTMLCanvasElement, private opts: { shadow?: number; onError?: () => void; spinFor?: number } = {}) {
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }));
     r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
@@ -122,6 +124,7 @@ export class Stage {
       entry.node = node; this.turntable.add(node);
       this.arrive(node, this.rest(piece), delay);
     }));
+    if (!this.started && pieces.length) { this.started = true; this.born = performance.now(); this.kick(); }
     this.arrange(); if (!this.dead) this.draw();
   }
   /** Where a piece hangs: bottoms stand on the floor, tops hang from the shoulder line over the waistband. */
@@ -161,7 +164,7 @@ export class Stage {
   private tick = () => {
     this.raf = 0;
     if (!this.visible || this.dead) return;
-    const idle = this.autoRotate && !this.drag && !this.interactive && this.worn.size > 0;
+    const idle = this.autoRotate && !this.drag && !this.interactive && this.worn.size > 0 && performance.now() - this.born < (this.opts.spinFor ?? 4.5) * 1000;
     if (idle) this.target += 0.004;
     const d = this.target - this.spin;
     if (Math.abs(d) > 0.0004) { this.spin += d * 0.14; this.dirty = true; }

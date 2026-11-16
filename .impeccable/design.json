@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-14T00:00:00Z",
+  "generatedAt": "2026-11-15T00:00:00Z",
   "title": "Design System: Voskel",
   "extensions": {
     "colorMeta": {
       "cloth": {
         "role": "primary",
         "displayName": "Denim Cloth",
-        "canonical": "#2f4c94",
+        "canonical": "#2a4486",
         "tonalRamp": [
           "oklch(15% 0.059 265)",
           "oklch(27% 0.104 265)",
@@ -112,7 +112,7 @@
       "cloth-deep": {
         "role": "neutral",
         "displayName": "Denim Deep",
-        "canonical": "#26407f",
+        "canonical": "#223a75",
         "tonalRamp": [
           "oklch(15% 0.054 265)",
           "oklch(27% 0.096 265)",
@@ -183,7 +183,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The brand name in the home hero. Uppercase."
+        "purpose": "The brand name in the home hero, with a gap for the outfit on desktop. Uppercase."
       },
       "page-title": {
         "displayName": "Page title",
@@ -195,19 +195,19 @@
       },
       "closing": {
         "displayName": "Closing",
-        "purpose": "The call in the footer, max 12ch. Sentence case."
+        "purpose": "The call that leads the footer, full width. Sentence case."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings. Sentence case."
+        "purpose": "Home section headings. Sentence case."
       },
       "subhead": {
         "displayName": "Subhead",
-        "purpose": "Up-close panel headings; builder and shelf headings a step smaller."
+        "purpose": "The builder heading; shop shelf headings a step smaller."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "A piece's name on its card; the patch name."
+        "purpose": "A piece's name on its card; the patch name; chapter step headings."
       },
       "small-title": {
         "displayName": "Small title",
@@ -215,7 +215,7 @@
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "One or two sentences under a heading, 34 to 46ch."
+        "purpose": "One or two sentences under a heading, 40 to 52ch."
       },
       "body": {
         "displayName": "Body",
@@ -238,7 +238,7 @@
       },
       {
         "name": "outfit-shadow",
-        "value": "three.js ShadowMaterial, opacity 0.42 (home hero) / 0.2 (product page)",
+        "value": "three.js ShadowMaterial, opacity 0.42 (home hero) / 0.2 (product page), shadow radius 1.2",
         "purpose": "The garments' cast shadow on the transparent stage floor. Not CSS."
       }
     ],
@@ -259,19 +259,24 @@
         "purpose": "Smooth scroll on the GSAP ticker; stopped while the bag is open or the hero swaps."
       },
       {
-        "name": "name-rise",
-        "value": "yPercent 108 to 0; hero 1.05s, 0.055s stagger; inner titles 0.9s, 0.03s stagger",
-        "purpose": "Names rising from behind a mask per character (SplitText)."
+        "name": "hero-seam",
+        "value": "--seam 0 to 1, 1.2s, power3.inOut",
+        "purpose": "The hero's stitched frame sewn in from the left on load; the rest of the hero entrance is the kit's (data-enter)."
+      },
+      {
+        "name": "title-rise",
+        "value": "yPercent 108 to 0, 0.9s, 0.03s stagger, 0.1s delay",
+        "purpose": "Inner-page titles rising from behind a mask per character (SplitText)."
       },
       {
         "name": "seam-sew",
         "value": "clip-path inset from the right, 1.2s, power3.inOut",
-        "purpose": "Seams wiping in from the left on load."
+        "purpose": "The double seam under the nav on inner pages."
       },
       {
-        "name": "hero-parts",
-        "value": "autoAlpha 0, y 16, 0.7s, 0.12s stagger, at 0.55s",
-        "purpose": "Hero patch and actions arriving after the name."
+        "name": "load-fade",
+        "value": "autoAlpha 0, y 12, 0.6s, from 0.35s, 0.1s apart",
+        "purpose": "Supporting text on inner pages."
       },
       {
         "name": "picture-open",
@@ -284,9 +289,9 @@
         "purpose": "The stitched row down the left edge of main, revealed with the scroll."
       },
       {
-        "name": "sideways-travel",
-        "value": "pin, x to -(track width - viewport), scrub 1; thread scaleX 0.04 to 1",
-        "purpose": "Up-close panels at 900px and wider."
+        "name": "auto-turn",
+        "value": "0.004 rad per frame for 4.5s, then rest",
+        "purpose": "The outfit turning by itself after it appears; off under reduced motion."
       },
       {
         "name": "builder-open",
@@ -330,7 +335,7 @@
       },
       {
         "name": "kit-sm",
-        "value": "640px"
+        "value": "640px (also the stacked chapters)"
       },
       {
         "name": "kit-lg",
@@ -345,7 +350,7 @@
       "refersTo": "button-primary",
       "description": "The main action on cloth or raw indigo: copper, sewn with an inner dashed row.",
       "html": "<div class=\"ds-ground-cloth\"><button class=\"ds-btn-primary\" type=\"button\">Build a look</button></div>",
-      "css": ".ds-ground-cloth { padding: 24px; background: var(--vk-cloth, #2f4c94); } .ds-btn-primary { height: 56px; padding: 0 26px; border: 1px solid transparent; border-radius: 4px; background: var(--vk-thread, #d6843a); color: var(--vk-ink, #161d36); font: 600 18px/1 Archivo, system-ui, sans-serif; cursor: pointer; outline: 2px dashed color-mix(in oklab, var(--vk-ink, #161d36) 50%, transparent); outline-offset: -7px; transition: background-color 150ms cubic-bezier(.16, 1, .3, 1), transform 120ms cubic-bezier(.16, 1, .3, 1); } .ds-btn-primary:hover { background: color-mix(in oklab, var(--vk-thread, #d6843a) 86%, var(--vk-ecru, #e9e2d0)); } .ds-btn-primary:active { transform: translateY(1px) scale(.985); } .ds-btn-primary:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; }"
+      "css": ".ds-ground-cloth { padding: 24px; background: var(--vk-cloth, #2a4486); } .ds-btn-primary { height: 56px; padding: 0 26px; border: 1px solid transparent; border-radius: 4px; background: var(--vk-thread, #d6843a); color: var(--vk-ink, #161d36); font: 600 18px/1 Archivo, system-ui, sans-serif; cursor: pointer; outline: 2px dashed color-mix(in oklab, var(--vk-ink, #161d36) 50%, transparent); outline-offset: -7px; transition: background-color 150ms cubic-bezier(.16, 1, .3, 1), transform 120ms cubic-bezier(.16, 1, .3, 1); } .ds-btn-primary:hover { background: color-mix(in oklab, var(--vk-thread, #d6843a) 86%, var(--vk-ecru, #e9e2d0)); } .ds-btn-primary:active { transform: translateY(1px) scale(.985); } .ds-btn-primary:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; }"
     },
     {
       "name": "Secondary Button",
@@ -353,13 +358,13 @@
       "refersTo": "button-secondary",
       "description": "The second action: transparent with a stitched copper border.",
       "html": "<div class=\"ds-ground-cloth2\"><a class=\"ds-btn-secondary\" href=\"#\">Shop the drop</a></div>",
-      "css": ".ds-ground-cloth2 { padding: 24px; background: var(--vk-cloth, #2f4c94); } .ds-btn-secondary { display: inline-flex; align-items: center; height: 56px; padding: 0 26px; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 4px; background: transparent; color: var(--vk-ecru, #e9e2d0); font: 600 18px/1 Archivo, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms cubic-bezier(.16, 1, .3, 1), transform 120ms cubic-bezier(.16, 1, .3, 1); } .ds-btn-secondary:hover { background: color-mix(in oklab, var(--vk-ecru, #e9e2d0) 10%, transparent); } .ds-btn-secondary:active { transform: translateY(1px) scale(.985); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; }"
+      "css": ".ds-ground-cloth2 { padding: 24px; background: var(--vk-cloth, #2a4486); } .ds-btn-secondary { display: inline-flex; align-items: center; height: 56px; padding: 0 26px; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 4px; background: transparent; color: var(--vk-ecru, #e9e2d0); font: 600 18px/1 Archivo, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms cubic-bezier(.16, 1, .3, 1), transform 120ms cubic-bezier(.16, 1, .3, 1); } .ds-btn-secondary:hover { background: color-mix(in oklab, var(--vk-ecru, #e9e2d0) 10%, transparent); } .ds-btn-secondary:active { transform: translateY(1px) scale(.985); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; }"
     },
     {
       "name": "Patch",
       "kind": "custom",
       "refersTo": "patch",
-      "description": "The label component: a tan waistband patch with an inner stitch row, naming a thing.",
+      "description": "The label component: a tan waistband patch with an inner stitch row. Used in the home hero from 900px.",
       "html": "<div class=\"ds-patch\"><p class=\"ds-patch-name\">Clothing brand</p><p>First drop: jeans, hoodies and tees.</p></div>",
       "css": ".ds-patch { position: relative; display: inline-block; padding: 22px 26px; border-radius: 4px; background: var(--vk-patch, #c0935f); color: var(--vk-ink, #161d36); font-family: Archivo, system-ui, sans-serif; } .ds-patch::before { content: \"\"; position: absolute; inset: 7px; border: 2px dashed color-mix(in oklab, var(--vk-ink, #161d36) 70%, transparent); border-radius: 2px; pointer-events: none; } .ds-patch p { margin: 8px 0 0; font-size: 18px; font-weight: 600; line-height: 1.3; } .ds-patch .ds-patch-name { margin: 0; font: 400 clamp(24px, 2.3vw, 34px)/1 \"Alfa Slab One\", Rockwell, \"Roboto Slab\", serif; }"
     },
@@ -382,9 +387,9 @@
     {
       "name": "Piece Card",
       "kind": "card",
-      "description": "A piece wherever it can be picked: its photograph in a stitched 4:5 frame, then tag, name and fit.",
-      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-pic\"></span><span class=\"ds-card-text\"><span class=\"ds-card-tag\">Jeans</span><span class=\"ds-card-name\">Loose Jean</span><span class=\"ds-card-fit\">Wide leg, low rise</span></span></a>",
-      "css": ".ds-card { display: grid; gap: 16px; width: 280px; padding: 16px; background: var(--vk-ecru, #e9e2d0); color: var(--vk-ink, #161d36); text-decoration: none; font-family: Archivo, system-ui, sans-serif; transition: transform 200ms cubic-bezier(.16, 1, .3, 1); } .ds-card-pic { display: block; aspect-ratio: 4 / 5; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 6px; } .ds-card-text { display: grid; gap: 8px; justify-items: start; } .ds-card-tag { padding: 5px 10px; border-radius: 2px; background: var(--vk-patch, #c0935f); font: 700 16px/1 Archivo, system-ui, sans-serif; } .ds-card-name { font: 400 clamp(24px, 2.2vw, 32px)/1.05 \"Alfa Slab One\", Rockwell, \"Roboto Slab\", serif; } .ds-card-fit { font-size: 16px; line-height: 1.4; } .ds-card:hover { transform: translateY(-2px); } .ds-card:hover .ds-card-name { text-decoration: underline dashed var(--vk-thread, #d6843a) 2px; text-underline-offset: 6px; } .ds-card:focus-visible { outline: 3px solid var(--vk-ink, #161d36); outline-offset: 3px; }"
+      "description": "A piece wherever it can be picked: its photograph in a stitched frame with the category tag on its corner, then name and fit.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-pic\"><span class=\"ds-card-tag\">Jeans</span></span><span class=\"ds-card-text\"><span class=\"ds-card-name\">Loose Jean</span><span class=\"ds-card-fit\">Wide leg, low rise</span></span></a>",
+      "css": ".ds-card { display: grid; gap: 16px; width: 280px; padding: 16px; background: var(--vk-ecru, #e9e2d0); color: var(--vk-ink, #161d36); text-decoration: none; font-family: Archivo, system-ui, sans-serif; transition: transform 200ms cubic-bezier(.16, 1, .3, 1); } .ds-card-pic { position: relative; display: block; aspect-ratio: 4 / 5; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 6px; } .ds-card-text { display: grid; gap: 6px; justify-items: start; } .ds-card-tag { position: absolute; left: 12px; top: 12px; padding: 5px 10px; border-radius: 2px; background: var(--vk-patch, #c0935f); font: 700 16px/1 Archivo, system-ui, sans-serif; } .ds-card-name { font: 400 clamp(24px, 2.2vw, 32px)/1.05 \"Alfa Slab One\", Rockwell, \"Roboto Slab\", serif; } .ds-card-fit { font-size: 16px; line-height: 1.4; } .ds-card:hover { transform: translateY(-2px); } .ds-card:hover .ds-card-name { text-decoration: underline dashed var(--vk-thread, #d6843a) 2px; text-underline-offset: 6px; } .ds-card:focus-visible { outline: 3px solid var(--vk-ink, #161d36); outline-offset: 3px; }"
     },
     {
       "name": "Builder Tile",
@@ -392,23 +397,23 @@
       "refersTo": "piece-tile",
       "description": "A piece in the look builder: tap to put it on or take it off; worn tiles carry a stitched outline and an 'On' marker.",
       "html": "<div class=\"ds-ground-cloth3\"><button class=\"ds-tile\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-tile-pic\"></span><span class=\"ds-tile-name\">Box Tee</span><span class=\"ds-tile-on\">On</span></button></div>",
-      "css": ".ds-ground-cloth3 { padding: 24px; background: var(--vk-cloth, #2f4c94); } .ds-tile { position: relative; display: grid; gap: 8px; width: 156px; padding: 0 0 10px; text-align: left; cursor: pointer; font-family: Archivo, system-ui, sans-serif; color: var(--vk-ink, #161d36); background: var(--vk-ecru, #e9e2d0); border: 0; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 3px; transition: outline-color 150ms cubic-bezier(.16, 1, .3, 1), transform 150ms cubic-bezier(.16, 1, .3, 1); } .ds-tile-pic { display: block; height: 96px; } .ds-tile-name { padding: 0 10px; font: 700 16px/1.25 Archivo, system-ui, sans-serif; } .ds-tile-on { position: absolute; top: 6px; left: 6px; padding: 5px 8px; border-radius: 2px; background: var(--vk-patch, #c0935f); font: 700 16px/1 Archivo, system-ui, sans-serif; } .ds-tile:hover { transform: translateY(-2px); } .ds-tile[aria-pressed=\"true\"] { outline-color: var(--vk-thread, #d6843a); } .ds-tile:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); }"
+      "css": ".ds-ground-cloth3 { padding: 24px; background: var(--vk-cloth, #2a4486); } .ds-tile { position: relative; display: grid; gap: 8px; width: 248px; padding: 0 0 10px; text-align: left; cursor: pointer; font-family: Archivo, system-ui, sans-serif; color: var(--vk-ink, #161d36); background: var(--vk-ecru, #e9e2d0); border: 0; border-radius: 4px; outline: 2px dashed transparent; outline-offset: 3px; transition: outline-color 150ms cubic-bezier(.16, 1, .3, 1), transform 150ms cubic-bezier(.16, 1, .3, 1); } .ds-tile-pic { display: block; height: 96px; } .ds-tile-name { padding: 0 10px; font: 700 16px/1.25 Archivo, system-ui, sans-serif; } .ds-tile-on { position: absolute; top: 6px; left: 6px; padding: 5px 8px; border-radius: 2px; background: var(--vk-patch, #c0935f); font: 700 16px/1 Archivo, system-ui, sans-serif; } .ds-tile:hover { transform: translateY(-2px); } .ds-tile[aria-pressed=\"true\"] { outline-color: var(--vk-thread, #d6843a); } .ds-tile:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); }"
     },
     {
       "name": "Navigation",
       "kind": "nav",
-      "description": "The bar on the page's ground: slab wordmark, links at 600, current page underlined in dashed copper, bag as a secondary button.",
+      "description": "The bar on the page's ground, no hairline: slab wordmark, links at 600, current page underlined in dashed copper, bag as a secondary button.",
       "html": "<header class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\">Voskel</a><nav class=\"ds-nav-links\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Shop</a><a href=\"#\">Build a look</a><a href=\"#\">About</a></nav><button class=\"ds-nav-bag\" type=\"button\">Bag (0)</button></header>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 48px; height: 72px; padding: 0 24px; background: var(--vk-cloth, #2f4c94); color: var(--vk-ecru, #e9e2d0); font-family: Archivo, system-ui, sans-serif; } .ds-nav-logo { font: 400 26px/1 \"Alfa Slab One\", Rockwell, \"Roboto Slab\", serif; text-transform: uppercase; color: inherit; text-decoration: none; } .ds-nav-links { display: flex; gap: 24px; flex: 1; } .ds-nav-links a { color: inherit; font-weight: 600; text-decoration: none; } .ds-nav-links a:hover, .ds-nav-links a[aria-current=\"page\"] { text-decoration: underline dashed var(--vk-thread, #d6843a) 2px; text-underline-offset: 8px; } .ds-nav-links a:focus-visible, .ds-nav-bag:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; } .ds-nav-bag { height: 44px; padding: 0 24px; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 4px; background: transparent; color: inherit; font: 600 16px/1 Archivo, system-ui, sans-serif; cursor: pointer; } .ds-nav-bag:hover { background: color-mix(in oklab, var(--vk-ecru, #e9e2d0) 10%, transparent); }"
+      "css": ".ds-nav { display: flex; align-items: center; gap: 48px; height: 72px; padding: 0 24px; background: var(--vk-cloth, #2a4486); color: var(--vk-ecru, #e9e2d0); font-family: Archivo, system-ui, sans-serif; } .ds-nav-logo { font: 400 26px/1 \"Alfa Slab One\", Rockwell, \"Roboto Slab\", serif; text-transform: uppercase; color: inherit; text-decoration: none; } .ds-nav-links { display: flex; gap: 24px; flex: 1; } .ds-nav-links a { color: inherit; font-weight: 600; text-decoration: none; } .ds-nav-links a:hover, .ds-nav-links a[aria-current=\"page\"] { text-decoration: underline dashed var(--vk-thread, #d6843a) 2px; text-underline-offset: 8px; } .ds-nav-links a:focus-visible, .ds-nav-bag:focus-visible { outline: 3px solid var(--vk-ecru, #e9e2d0); outline-offset: 3px; } .ds-nav-bag { height: 44px; padding: 0 24px; border: 2px dashed var(--vk-thread, #d6843a); border-radius: 4px; background: transparent; color: inherit; font: 600 16px/1 Archivo, system-ui, sans-serif; cursor: pointer; } .ds-nav-bag:hover { background: color-mix(in oklab, var(--vk-ecru, #e9e2d0) 10%, transparent); }"
     }
   ],
   "narrative": {
     "northStar": "Topstitch",
-    "overview": "The site is built like a garment. Its grounds are cloth: denim blue on the outside (the home hero, the nav on the home page, the up-close section), ecru lining on the inside (the first-drop cards, the about statement, the shop and product pages, the bag drawer), and raw indigo at the hem (the closing call and footer). Rules are rows of copper stitching. Labels are tan waistband patches. Names are set in a heavy slab, reading text in a plain grotesque. The only other colour on a page belongs to the garments, in their photographs and 3D models.\n\nThe home page opens on the clothes: a live 3D outfit stands in the middle of the first screen, in front of the brand name, and the look builder is the same hero with its label and actions swapped for a picker. Surfaces are flat. Motion runs on one clock (GSAP's ticker drives Lenis; ScrollTrigger reads Lenis) and visitors who prefer reduced motion get the static page with native scrolling.\n\nThe Voskel layer sits on a third-party base, the design-taste kit in `public/assets` (`system.css`, `ui/cards.css`, `motion/motion.css`, `layout/layout.css`, the word-highlight moment, and the kit scripts `system.js` and `motion/motion.js`). The kit supplies the `.wrap` container, nav bar, `.btn`, footer shell and the spacing scale, is set to `data-radius=\"sharp\"` and `data-buttons=\"solid\"`, and is re-skinned through its `--p-*` palette tokens. Everything specific to Voskel is in `public/voskel.css` (classes prefixed `vk-`) and the React components. Every list on the site is generated from `lib/catalogue.ts`; nothing in the design may depend on how many categories or pieces exist.",
+    "overview": "The site is built like a garment. Its grounds are cloth: denim blue on the outside (the home hero, the nav on the home page, the piece-by-piece chapters), ecru lining on the inside (the first-drop cards, the about statement, the shop and product pages, the bag drawer), and raw indigo at the hem (the closing call and footer). Rules are rows of copper stitching. Labels are tan waistband patches. Names are set in a heavy slab, reading text in a plain grotesque. The only other colour on a page belongs to the garments, in their photographs and 3D models.\n\nThe home page opens on the clothes: a live 3D outfit stands in the middle of the first screen, in front of the brand name (on desktop the name is set with a gap where the outfit stands), and the look builder is the same hero with its label and actions swapped for a picker. Surfaces are flat. Motion runs on one clock (GSAP's ticker drives Lenis; ScrollTrigger reads Lenis) and visitors who prefer reduced motion get the static page with native scrolling.\n\nThe Voskel layer sits on a third-party base, the design-taste kit in `public/assets` (`system.css`, `ui/cards.css`, `motion/motion.css`, `layout/layout.css`, the word-highlight and pinned-chapters moments, and the kit scripts `system.js` and `motion/motion.js`). The kit supplies the `.wrap` container, the hero contract (`.hero > .wrap > .hero-text`) and its entrance, whole-screen sections (`--h`), nav bar, `.btn`, footer shell and the spacing scale, is set to `data-radius=\"sharp\"` and `data-buttons=\"solid\"`, and is re-skinned through its `--p-*` palette tokens. Everything specific to Voskel is in `public/voskel.css` (classes prefixed `vk-`) and the React components. Every list on the site is generated from `lib/catalogue.ts`; nothing in the design may depend on how many categories or pieces exist.",
     "keyCharacteristics": [
       "Three cloth grounds, used by position: outside, lining, hem.",
       "One accent, copper thread, always dashed when it draws a rule.",
-      "Tan patches carry names and category labels.",
+      "Tan patches and tags carry labels.",
       "The garments are shown large: 3D in the hero, photographs front and back everywhere else.",
       "Flat surfaces; one shadow in CSS (the bag drawer) and one on the 3D floor."
     ],
@@ -440,12 +445,12 @@
       },
       {
         "name": "The Stitch Rule",
-        "body": "Only stitching draws rules: `2px dashed` copper (`--vk-stitch`). It frames pictures, separates shelves and footer blocks, tops the builder's buy block, heads and foots the bag, runs down the left page edge, and underlines links and the current nav item. Solid borders are used only for control boundaries: the size run and the product view tabs (2px solid ink), and the focus ring (3px solid ink, 3px offset).",
+        "body": "Only stitching draws rules: `2px dashed` copper (`--vk-stitch`). It frames pictures and the hero, separates shelves, bag items and the footer's link row, tops the builder's buy block, heads and foots the bag, runs down the left page edge, and underlines links and the current nav item. Solid borders are used only for control boundaries: the size run and the product view tabs (2px solid ink), and the focus ring (3px solid ink, 3px offset).",
         "section": "shapes"
       },
       {
-        "name": "The Twin Seam Rule",
-        "body": "The home hero is framed by two concentric stitched rows, 6px apart (6px and 3px radii). Inner pages carry the same seam as two parallel rows, 8px tall, straight across under the nav.",
+        "name": "The Seam Rule",
+        "body": "The home hero is framed by one stitched row (6px radius), drawn as the section's own background layer and sewn in from the left on load through `--seam`. Inner pages carry a double row, 8px tall, straight across under the nav.",
         "section": "shapes"
       }
     ],
