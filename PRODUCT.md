@@ -16,11 +16,11 @@ The streetwear crowd: young adults who follow drops and street culture, mostly b
 
 ## Product Purpose
 
-Voskel is a new clothing brand. Its first drop is jeans, hoodies and t-shirts, and more pieces will follow. The website is its shop: it shows the clothes at once, lets a visitor dress one outfit in 3D from the brand's own pieces, and lets them pick a size and add pieces to a bag. Success is a visitor knowing within a second that Voskel sells clothes, and wanting one of the pieces.
+KAFI is a new casual and streetwear clothing brand. Its range is open: it will make whatever it can produce next. The three photographed pieces (a jean, a hoodie, a tee) are samples that prove the concept. The website is its shop: it shows the clothes at once, lets a visitor dress one outfit in 3D from the brand's own pieces, and lets them pick a size and add pieces to a bag. Success is a visitor knowing within a second that KAFI sells clothes, and wanting one of the pieces.
 
 ## Positioning
 
-A clothing brand, not a jeans, hoodie or t-shirt label. Jeans, hoodies and tees are the first drop. The brand never claims the range is fixed, and the site takes a new category or piece without a redesign.
+A casual and streetwear brand with an open range. The current pieces are samples. The brand never claims the range is fixed, and the site takes a new category or piece without a redesign.
 
 ## Operating Context
 
@@ -35,8 +35,10 @@ A multi-page shop: a home page that opens on the live 3D outfit and its look bui
 
 ## Brand Commitments
 
-- Name: **Voskel** — coined for this project on 2026-11-14 and web-searched (no clothing brand of that name in the first results; nearest is the unrelated "Vosq Clothing Co."). The user may replace it; no trademark check has been done.
-- No logo, typeface, colour or voice has been made binding by the user.
+- Name: **KAFI** (renamed from Voskel on 2026-11-28 by the owner). No trademark search has been done yet.
+- From the brand kit in `/Users/cofo/kafi-logo`, the name, the woven-K logo and drawn wordmark (never retyped as the logo), the icons and the palette are binding: Ink #1B1A18, Clay #C2613C, Sage #6F8A7A, Oat #F3EEE4, Stone #6B655C, Mustard #D19A2E. The logo rules hold: keep the gaps where threads cross; the dark logo on Ink; one-colour Oat on Sage.
+- The site's look is the woodblock-print world the owner picked in Impeccable's picker on 2026-11-28, in the KAFI palette (Young Serif + Work Sans). The 3D builder is a feature lower on the home page, never the hero (owner's instruction).
+- No founder names or founder count on the site (owner's choice, 2026-11-28).
 
 ## Evidence on Hand
 

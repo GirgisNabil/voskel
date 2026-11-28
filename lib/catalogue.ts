@@ -8,9 +8,11 @@ export type Product = {
   /** Trimmed cut-outs of the piece's own photographs: public/pieces/<slug>-front.webp and -back.webp. */
   front: Side; back: Side;
   /** The chapter on the home page: what follows the category name in its title, two lines, and what the back photograph shows (its alt text). */
-  close: { title: string; alt: string; text: string };
+  close: { title: string; alt: string; text: string; view?: "front" | "back" };
   /** The 3D model at public/models/<slug>.glb: where it is worn and how tall it is in metres. */
   model: { kind: "bottom" | "top" | "outer"; height: number };
+  /** The piece the home page leads with. */
+  featured?: boolean;
 };
 export type Category = { id: string; name: string; singular: string; products: Product[] };
 
@@ -31,7 +33,7 @@ export const categories: Category[] = [
   {
     id: "hoodies", name: "Hoodies", singular: "hoodie",
     products: [{
-      slug: "pullover-hoodie", name: "Pullover Hoodie", fit: "Roomy fit, dropped shoulder",
+      slug: "pullover-hoodie", featured: true, name: "Pullover Hoodie", fit: "Roomy fit, dropped shoulder",
       detail: "A cream pullover with a lined hood, a pocket across the front and a red varsity print on the chest.",
       sizes: tops, front: { w: 800, h: 916 }, back: { w: 783, h: 916 },
       close: { title: "cream fleece, lined hood", alt: "The Pullover Hoodie from behind: a plain cream back under a lined hood", text: "A roomy body with a dropped shoulder and a lined hood. The back is left plain; the red print is on the chest." },
@@ -44,7 +46,8 @@ export const categories: Category[] = [
       slug: "box-tee", name: "Box Tee", fit: "Boxy fit, striped sleeve",
       detail: "A white tee, wide in the body, with a black chest print and two stripes round each sleeve.",
       sizes: tops, front: { w: 768, h: 916 }, back: { w: 768, h: 916 },
-      close: { title: "white jersey, striped sleeve", alt: "The Box Tee from behind: a plain white back with two black stripes round each sleeve", text: "Cut wide in the body with a short sleeve. Two black stripes ring each sleeve just above the hem." },
+      // the back photo's white sleeve is lost against its off-white backdrop when cut out, so this chapter shows the front
+      close: { title: "white jersey, striped sleeve", alt: "The Box Tee: a white tee with a black chest print and two black stripes round each sleeve", text: "Cut wide in the body with a short sleeve. Two black stripes ring each sleeve just above the hem.", view: "front" },
       model: { kind: "top", height: 0.72 },
     }],
   },
@@ -61,3 +64,8 @@ export const findProduct = (slug: string) => {
 export const listNames = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 /** "jeans, hoodies and tees", from whatever the catalogue holds. */
 export const range = listNames(categories.map((c) => c.name.toLowerCase()));
+
+/** The flat pigment a piece is printed on, taken in turn so neighbouring pieces never share one. */
+export const pigments = ["clay", "sage", "mustard"] as const;
+export const pigmentOf = (i: number) => pigments[i % pigments.length];
+export const featured = products.find((p) => p.featured) ?? products[0];

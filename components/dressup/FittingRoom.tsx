@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { Flip } from "gsap/Flip";
-import { categories, pic, products, range, type Product } from "@/lib/catalogue";
+import { categories, pic, type Product } from "@/lib/catalogue";
 import { bridge } from "@/lib/bridge";
 import { useBag } from "@/components/Bag";
 import type { Stage } from "@/three";
@@ -13,7 +13,7 @@ import { url } from "@/lib/base";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 
-// The look the hero opens wearing: the first piece of each category, leaving out a top that an outer layer would hide.
+// The look the builder opens wearing: the first piece of each category, leaving out a top that an outer layer would hide.
 const starter = (() => {
   const first = categories.filter((c) => c.products.length).map((c) => [c.id, c.products[0]] as const);
   const outer = first.some(([, p]) => p.model.kind === "outer");
@@ -23,10 +23,10 @@ const hasWebGL = () => { try { const c = document.createElement("canvas"); retur
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sameLook = (w: Record<string, Product>) => Object.keys(w).length === Object.keys(starter).length && Object.entries(starter).every(([k, p]) => w[k]?.slug === p.slug);
 
-/** The home hero. The outfit stands in the middle from the first frame: a still of it at once, the live
- *  3D look over it as soon as it has loaded. "Build a look" keeps the outfit where it is and swaps the
- *  hero's label and actions for the picker and the buy block. */
-const CLIP = "inset(-20% -5% 0% -5%)"; // the name rises from, and drops behind, its own baseline
+/** The "Try pieces on together" section, lower on the home page (never the hero). The outfit stands on a
+ *  Sage arch: a still of it first, the live 3D look over it once the section nears the screen. "Build a
+ *  look" keeps the outfit where it is and swaps the section's words and actions for the picker and buy block. */
+const CLIP = "inset(-20% -5% 0% -5%)"; // the section title rises from, and drops behind, its own baseline
 
 export default function Look({ children }: { children?: ReactNode }) {
   const { add, open: openBag } = useBag();
@@ -56,9 +56,11 @@ export default function Look({ children }: { children?: ReactNode }) {
       await s.setWorn(Object.values(wornRef.current).map((p) => ({ slug: p.slug, ...p.model })));
       if (dead || failed) return;
       s.motion = !reduced(); setState("ready");
-    }).catch((e) => { console.error("Voskel 3D look did not start:", e); if (!dead) setState("flat"); });
-    const idle = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 1200 }) : window.setTimeout(start, 300);
-    return () => { dead = true; (window.cancelIdleCallback ?? window.clearTimeout)(idle as number); stage.current?.dispose(); stage.current = null; };
+    }).catch((e) => { console.error("KAFI 3D look did not start:", e); if (!dead) setState("flat"); });
+    // the 3D is a feature further down the page: it loads only when its section comes near the screen
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "600px 0px" });
+    if (stageBox.current) io.observe(stageBox.current);
+    return () => { dead = true; io.disconnect(); stage.current?.dispose(); stage.current = null; };
   }, []);
   useEffect(() => {
     if (state !== "ready") return;
@@ -73,8 +75,8 @@ export default function Look({ children }: { children?: ReactNode }) {
     if (openRef.current === want.current) { busy.current = false; bridge.lenis?.start(); requestAnimationFrame(() => ScrollTrigger.refresh()); return; }
     busy.current = true;
     const to = want.current, still = reduced();
-    const word = hero.querySelector<HTMLElement>(".vk-hero__name");
-    const chars = hero.querySelectorAll(".vk-hero__name .vk-char"), name = chars.length ? chars : hero.querySelectorAll(".vk-hero__name");
+    const word = hero.querySelector<HTMLElement>("[data-try-title]");
+    const name = hero.querySelectorAll("[data-try-title]");
     const swap = () => {
       flushSync(() => { setOpen(to); if (!to) { setStep("dress"); setError(false); } });
       openRef.current = to;
@@ -103,10 +105,14 @@ export default function Look({ children }: { children?: ReactNode }) {
   const go = useCallback((to: boolean) => {
     want.current = to;
     if (busy.current) return;
-    const begin = () => { bridge.intro?.progress(1); bridge.lenis?.stop(); run(); };
-    if (window.scrollY < 4) return begin();
-    if (bridge.lenis && !reduced()) bridge.lenis.scrollTo(0, { duration: 0.35, force: true, onComplete: begin });
-    else { window.scrollTo(0, 0); begin(); }
+    // the builder lives in its own section: bring that section's top under the nav, then open
+    const sec = root.current?.closest("section");
+    const navH = document.querySelector<HTMLElement>(".nav")?.offsetHeight ?? 0;
+    const top = sec ? Math.max(0, sec.getBoundingClientRect().top + window.scrollY - navH) : 0;
+    const begin = () => { bridge.lenis?.stop(); run(); };
+    if (Math.abs(window.scrollY - top) < 4) return begin();
+    if (bridge.lenis && !reduced()) bridge.lenis.scrollTo(top, { duration: 0.5, force: true, onComplete: begin });
+    else { window.scrollTo(0, top); begin(); }
   }, [run]);
 
   useEffect(() => {
@@ -154,10 +160,10 @@ export default function Look({ children }: { children?: ReactNode }) {
 
   return (
     <div className="wrap" id="build">
-    <div className="hero-text vk-look" ref={root}>
+    <div className="vk-look" ref={root}>
       {children}
       <div className="vk-look__stage" ref={stageBox} data-state={state}>
-        {poster && <img className="vk-look__poster" src={url("/pieces/look.webp")} alt={state === "flat" ? describe : ""} width={960} height={1200} fetchPriority="high" decoding="async" />}
+        {poster && <img className="vk-look__poster" src={url("/pieces/look.webp")} alt={state === "flat" ? describe : ""} width={960} height={1200} loading="lazy" decoding="async" />}
         {state === "flat" && !poster && (
           <div className="vk-look__flat" role="img" aria-label={describe}>
             {shownList.map(({ product }) => <img key={product.slug} data-kind={product.model.kind} src={pic(product, "front")} alt="" width={product.front.w} height={product.front.h} />)}
@@ -175,13 +181,12 @@ export default function Look({ children }: { children?: ReactNode }) {
 
       {!open ? (
         <>
-          <div key="patch" className="vk-patch vk-hero__patch" data-hero-part>
-            <p className="vk-patch__name">Clothing brand</p>
-            <p>First drop, {products.length} {products.length === 1 ? "piece" : "pieces"}: {range}.</p>
+          <div key="note" className="vk-try__note" data-hero-part>
+            <p>Put the sample pieces on one outfit in 3D, turn it round, and buy the whole look. Built from photographs of our own pieces.</p>
           </div>
-          <div key="actions" className="vk-hero__actions" data-hero-part>
+          <div key="actions" className="vk-try__actions" data-hero-part>
             <button className="btn btn--primary" type="button" data-dress-cta onClick={() => go(true)}>Build a look</button>
-            <a className="btn btn--secondary" href={url("/shop/")}>Shop the drop</a>
+            <a className="btn btn--secondary" href={url("/shop/")}>Shop all pieces</a>
           </div>
         </>
       ) : (

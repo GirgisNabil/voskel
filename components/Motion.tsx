@@ -35,28 +35,30 @@ export default function Motion({ children }: { children: ReactNode }) {
 
       gsap.defaults({ ease: "expo.out", duration: 0.8 });
 
-      // --- home hero: the kit's entrance raises the name; here the seam is sewn round the screen, and the
-      //     name is split into letters so the look builder can drop them behind the outfit ---
+      // --- home hero: the print is pulled one block at a time. The sun, then the Clay arch, then the Ink
+      //     keyblock dropping into register (it lands a little off and settles), then the piece, then the seal ---
       const hero = q("[data-hero]")[0];
-      if (hero) {
-        SplitText.create(hero.querySelector(".vk-hero__name"), { type: "chars", charsClass: "vk-char" });
-        bridge.intro = gsap.timeline().fromTo(hero, { "--seam": 0 }, { "--seam": 1, duration: 1.2, ease: "power3.inOut" }, 0);
+      const print = hero?.querySelector("[data-print]");
+      if (print) {
+        const L = (sel: string) => print.querySelector(sel);
+        bridge.intro = gsap.timeline({ delay: 0.15, defaults: { ease: "power3.out" } })
+          .from(L(".vk-print__sun"), { scale: 0.6, autoAlpha: 0, duration: 0.8 }, 0)
+          .from(L(".vk-print__arch"), { autoAlpha: 0, x: -18, y: 10, duration: 0.7 }, 0.15)
+          .from(L(".vk-print__key"), { autoAlpha: 0, x: 14, y: -12, duration: 0.6, ease: "back.out(1.4)" }, 0.45)
+          .from(L(".vk-print__piece"), { autoAlpha: 0, y: 26, duration: 0.8 }, 0.55)
+          .from(L(".vk-seal"), { autoAlpha: 0, scale: 1.35, rotate: -24, duration: 0.45, ease: "power4.out" }, 1.05)
+          .from(hero!.querySelectorAll(".vk-hero__side li"), { autoAlpha: 0, x: 16, duration: 0.6, stagger: 0.09 }, 0.8);
       }
 
-      // --- inner pages: the title rises, the seam is sewn across, the pictures open ---
+      // --- inner pages: the title rises and the pictures open ---
       q("[data-rise]").forEach((el) => {
         const split = SplitText.create(el, { type: "words,chars", mask: "words" });
         gsap.from(split.chars, { yPercent: 108, duration: 0.9, stagger: 0.03, delay: 0.1 });
       });
-      q("[data-seam]").forEach((el) => gsap.from(el, { clipPath: "inset(0% 100% 0% 0%)", duration: 1.2, ease: "power3.inOut" }));
       q("[data-load-fade]").forEach((el, i) => gsap.from(el, { autoAlpha: 0, y: 12, duration: 0.6, delay: 0.35 + i * 0.1 }));
-      const opening = q(".vk-shop .vk-card__pic, .vk-view__frame");
+      const opening = q(".vk-shop .vk-card__print, .vk-view__frame");
       if (opening.length) gsap.from(opening, { clipPath: "inset(100% 0% 0% 0%)", duration: 0.9, stagger: 0.08, delay: 0.2, clearProps: "clipPath" });
       html.classList.remove("vk-prep");
-
-      // --- one thread is sewn down the page edge as it is read ---
-      const main = q("main")[0];
-      if (main) gsap.fromTo(main, { "--sewn": 0 }, { "--sewn": 1, ease: "none", scrollTrigger: { trigger: main, start: "top top", end: "bottom bottom", scrub: 0.6 } });
 
       const refresh = () => ScrollTrigger.refresh();
       window.addEventListener("load", refresh);

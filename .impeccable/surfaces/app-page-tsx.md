@@ -5,25 +5,25 @@ primary_target: "app/page.tsx"
 related_targets: ["app/shop/page.tsx","app/product/[slug]/page.tsx"]
 ---
 
-# Surface brief: Voskel shop (home, shop, product page, bag)
+# Surface brief: KAFI shop (home, shop, product page, bag)
 
 Scope: the whole shop. Visitor mode: Persuade.
-Audience: streetwear crowd on phones. Job: see in one second that Voskel is a clothing brand, see the clothes, reach a piece, pick a size, add it to the bag.
-Proof on hand: the brand's own front and back photographs of three pieces, and 3D models built from them. No reviews, press, prices or checkout.
-Constraint: jeans, hoodies and tees are the first drop, not the whole brand; nothing may depend on how many categories or pieces exist.
-Replaced: the earlier transit-network world (lines, stations, bullets), dropped on 2026-11-14 because visitors could not tell it was a clothing brand.
-Unresolved: real product names, prices, checkout, licensed artwork for the printed pieces, more product photographs.
+Audience: young people buying casual and streetwear online, mostly on phones. Job: see the clothes first, reach a piece, pick a size, add it to the bag; optionally try pieces on together in 3D.
+Proof on hand: the brand's own front and back photographs of three sample pieces, and 3D models built from them. No reviews, press, prices or checkout. No founders on the site.
+Constraint: KAFI is a casual and streetwear brand with an open range; the three photographed pieces are samples. Nothing may depend on how many categories or pieces exist. The 3D builder is a feature, not the hero.
+Replaced: the Topstitch look (and a rejected Fraunces/Nunito restyle), 2026-11-28, by the owner's pick in Impeccable's picker.
+Unresolved: real range, product names, prices, checkout, licensed artwork for the printed sample pieces, trademark search for KAFI.
 
 ## Direction contract
 
-THESIS: The site is built like a garment and opens on the clothes themselves: a live 3D outfit stands in the first screen. It refuses the white clothing shop with a lifestyle photo over a product grid, and it refuses any metaphor a visitor must decode before seeing clothes.
+THESIS: Every KAFI piece is presented like a folk woodblock print: a flat pigment block behind the garment, the Ink keyblock line laid over it a hair off register, on a quietly flecked paper ground. The clothes lead every screen; the category's white grid and lifestyle banner are refused.
 
-OWN-WORLD: "Topstitch". Grounds are cloth: denim blue (#2F4C94) outside, ecru lining (#E9E2D0) inside, raw indigo (#161D36) at the hem. Every rule is a row of copper stitching (#D6843A, dashed); labels are tan waistband patches (#C0935F) with an inner stitch row; names are set in a heavy slab like patch lettering, reading text in a plain grotesque. The only other colour on the page is the garments' own.
+OWN-WORLD: The KAFI palette as printing inks: Oat paper with a shell-fleck tooth, flat Clay, Sage and Mustard blocks, Ink keyblock lines (3px) and double printed rules, arched print panels, round stamped seals, framed cards with pigment header bands. The woven K is the one folk motif. Young Serif headings, Work Sans text. Primary buttons are printed twice: Ink over an off-register Clay block.
 
-STORY: The visitor sees an outfit and the word VOSKEL, reads "Clothing brand", understands the first drop is jeans, hoodies and tees with more coming, then either builds a look on the outfit or opens a piece, picks a size and adds it to the bag.
+STORY: The visitor sees a hoodie printed large in an arch and three ways in (the piece, the other pieces, Shop all), reads that KAFI is casual and streetwear with sample pieces and more to come, then opens a piece, picks a size and adds it to the bag, or tries pieces on together further down.
 
-FIRST VIEWPORT: denim blue floods the screen inside a twin row of copper stitching. VOSKEL is set edge to edge in ecru slab capitals across the upper half; the 3D outfit stands in the middle in front of the letters, throwing a shadow on the cloth. Bottom left: a tan patch reading "Clothing brand / First drop: jeans, hoodies and tees." Bottom right: Build a look (copper, primary) and Shop the drop.
+FIRST VIEWPORT: Desktop: headline "Casual streetwear, made to be noticed." (the category word in the h1) with a lead naming the sample count and two buttons in the left third; the featured piece centred in a Clay arch with a Mustard sun behind and the Ink keyblock off register, a round seal stamped on its corner; the next pieces as small framed prints down the right, ending in a "More soon" Ink block. Phone: the print first, then the words and buttons.
 
-FORM: garment construction (topstitching, patches, size labels), position 5 on the ordered list; seed:320ccc1a54485f3b. Signature interaction: Build a look keeps the outfit where it stands and swaps the hero's label and actions for the picker; a tile's photograph flies to the outfit as the piece lands. Motion grammar: one clock, names rise from behind a mask, one thread is sewn down the page edge with the scroll, the pieces travel sideways in one pinned section, states swap fast with no bounce. Raises: one continuous stitch from hero to hem; only thread draws rules; the size run sits in fixed cells; the outfit throws one hard shadow.
+FORM: folk woodblock print on shell-ground paper (catalog world posters-covers-sleeves-dong-ho-shell-ground, chosen by the owner in the picker over Daylight Room, Drop Board and Print Shop); seed:4b787b51bee8d2e7 (bolder re-roll). Signature interaction: the hero print is pulled layer by layer on load (sun, arch, keyblock landing off register and settling, piece, stamped seal); on hover a print's keyblock slides into register. Motion grammar: one GSAP clock with Lenis, short eased layer arrivals, no bounce, reduced motion shows the finished print.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

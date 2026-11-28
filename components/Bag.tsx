@@ -2,12 +2,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { findProduct, pic } from "@/lib/catalogue";
 import { url } from "@/lib/base";
+import { Logo } from "./Bits";
 
 type Item = { slug: string; size: string; qty: number };
 type BagApi = { items: Item[]; count: number; add: (slug: string, size: string) => void; setQty: (i: number, qty: number) => void; open: () => void };
 const Ctx = createContext<BagApi | null>(null);
 export const useBag = () => { const c = useContext(Ctx); if (!c) throw new Error("BagProvider missing"); return c; };
-const KEY = "voskel-bag-v1";
+const KEY = "kafi-bag-v1", OLD_KEY = "voskel-bag-v1"; // the shop was called Voskel before KAFI: an old bag is carried over once
 
 export function BagProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Item[]>([]);
@@ -15,7 +16,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    try { const raw = localStorage.getItem(KEY); if (raw) setItems(JSON.parse(raw).filter((i: Item) => findProduct(i.slug))); } catch {}
+    try { const old = localStorage.getItem(OLD_KEY); if (old && !localStorage.getItem(KEY)) localStorage.setItem(KEY, old); localStorage.removeItem(OLD_KEY); const raw = localStorage.getItem(KEY); if (raw) setItems(JSON.parse(raw).filter((i: Item) => findProduct(i.slug))); } catch {}
     setReady(true);
   }, []);
   useEffect(() => { if (ready) try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {} }, [items, ready]);
@@ -33,12 +34,12 @@ export function BagProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={api}>
       {children}
-      <dialog ref={dialog} className="vk-bag vk-ecru" aria-labelledby="bag-h" data-lenis-prevent
+      <dialog ref={dialog} className="vk-bag" aria-labelledby="bag-h" data-lenis-prevent
         onClose={() => window.dispatchEvent(new CustomEvent("vk:bag", { detail: false }))}
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <div className="vk-bag__inner">
           <div className="vk-bag__head">
-            <h2 id="bag-h">Your bag</h2>
+            <h2 id="bag-h"><Logo name="symbol" className="vk-bag__mark" />Your bag</h2>
             <button className="vk-bag__close" type="button" onClick={close} aria-label="Close bag">
               <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" strokeLinecap="round" /></svg>
             </button>

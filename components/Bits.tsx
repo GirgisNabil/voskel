@@ -1,5 +1,40 @@
-import { pic, type Category, type Product } from "@/lib/catalogue";
+import type { CSSProperties } from "react";
+import { pic, pigmentOf, type Category, type Product } from "@/lib/catalogue";
 import { url } from "@/lib/base";
+import { logo, type LogoName, type Part } from "@/lib/logo";
+
+// The brand's four colours, as the kit names them. Ink is the warm black of the upright thread.
+const INK = "#1B1A18", CLAY = "#C2613C", SAGE = "#6F8A7A", OAT = "#F3EEE4";
+const tones: Record<"light" | "dark" | "ink" | "oat", Record<Part, string>> = {
+  light: { ink: INK, clay: CLAY, sage: SAGE, word: INK },   // on Oat, white or Sage
+  dark: { ink: OAT, clay: CLAY, sage: SAGE, word: OAT },    // on Ink: the ink thread turns oat, or it vanishes
+  ink: { ink: INK, clay: INK, sage: INK, word: INK },       // one colour
+  oat: { ink: OAT, clay: OAT, sage: OAT, word: OAT },       // one colour, reversed
+};
+
+/** The KAFI logo, drawn from the brand kit's own geometry (lib/logo.ts). Never retyped. Each thread is a
+ *  group of its own (data-part), so motion can weave it in. Pass `label` only where the logo is the one
+ *  name on its own (a link); where words beside it already say KAFI, it is decoration. */
+export function Logo({ name, tone = "light", label, className, style }: { name: LogoName; tone?: keyof typeof tones; label?: string; className?: string; style?: CSSProperties }) {
+  const art = logo[tone === "dark" || tone === "oat" ? ((`${name}Dark` in logo ? `${name}Dark` : name) as LogoName) : name];
+  const colour = tones[tone];
+  const parts = (["sage", "clay", "ink", "word"] as Part[]).filter((k) => art.paths.some(([p]) => p === k));
+  return (
+    <svg className={`vk-logo ${className ?? ""}`} viewBox={art.viewBox} style={style} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+      {parts.map((k) => (
+        <g key={k} data-part={k} fill={colour[k]}>
+          {art.paths.filter(([p]) => p === k).map(([, d], i) => <path key={i} d={d} />)}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** The page's one ornament, as a woodblock print has its folk motif: the woven K, small, between two
+ *  printed rules. Decoration only. */
+export function Motif({ className }: { className?: string }) {
+  return <span className={`vk-motif ${className ?? ""}`} aria-hidden="true"><Logo name="symbolSmall" /></span>;
+}
 
 export function Arrow() {
   return (
@@ -7,20 +42,21 @@ export function Arrow() {
   );
 }
 
-/** A piece as it is shown everywhere it can be picked: its own photograph large, front turning to back
- *  under the pointer, its name and fit sewn under it. */
-export function PieceCard({ product, category, eager, flip = true }: { product: Product; category: Category; eager?: boolean; flip?: boolean }) {
+/** A piece as it is shown everywhere it can be picked: a framed print. A pigment band names it, its
+ *  own photograph sits on a flat block of the same pigment with the Ink keyblock a hair off-register,
+ *  and its fit and sizes read under it. Pieces are samples until the range is produced. */
+export function PieceCard({ product, category, index = 0, eager }: { product: Product; category: Category; index?: number; eager?: boolean }) {
+  const pigment = pigmentOf(index);
   return (
-    <a className="vk-card" href={url(`/product/${product.slug}/`)} data-flip={flip ? "" : undefined}>
-      <span className="vk-card__pic">
-        <span className="vk-tag">{category.name}</span>
-        <img className="vk-card__front" src={pic(product, "front")} width={product.front.w} height={product.front.h}
-          alt={`${product.name}, front`} loading={eager ? "eager" : "lazy"} decoding="async" />
-        {flip && <img className="vk-card__back" src={pic(product, "back")} width={product.back.w} height={product.back.h} alt="" loading="lazy" decoding="async" />}
+    <a className="vk-card" href={url(`/product/${product.slug}/`)} data-pigment={pigment}>
+      <span className="vk-card__band"><span className="vk-card__name">{product.name}</span><span className="vk-card__cat">{category.name}</span></span>
+      <span className="vk-card__print">
+        <span className="vk-card__block" aria-hidden="true" />
+        <img src={pic(product, "front")} width={product.front.w} height={product.front.h} alt={`${product.name}, front`} loading={eager ? "eager" : "lazy"} decoding="async" />
       </span>
-      <span className="vk-card__text">
-        <span className="vk-card__name">{product.name}</span>
+      <span className="vk-card__foot">
         <span className="vk-card__fit">{product.fit}</span>
+        <span className="vk-card__sizes">{product.sizes[0]}–{product.sizes[product.sizes.length - 1]} · sample</span>
       </span>
     </a>
   );

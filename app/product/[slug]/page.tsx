@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { findProduct, pic, products } from "@/lib/catalogue";
+import { findProduct, pic, pigmentOf, products } from "@/lib/catalogue";
 import { Arrow } from "@/components/Bits";
 import { Footer, Nav } from "@/components/Chrome";
 import AddToBag from "@/components/AddToBag";
@@ -11,27 +11,28 @@ export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const hit = findProduct((await params).slug);
-  return hit ? { title: `${hit.product.name} by Voskel: ${hit.product.fit.toLowerCase()}`, description: hit.product.detail } : {};
+  return hit ? { title: `${hit.product.name} by KAFI: ${hit.product.fit.toLowerCase()}`, description: hit.product.detail } : {};
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const hit = findProduct((await params).slug);
   if (!hit) notFound();
   const { category, product } = hit;
+  const index = products.findIndex((p) => p.slug === product.slug);
   const others = products.filter((p) => p.slug !== product.slug);
   const numeric = /^\d/.test(product.sizes[0]);
   return (
-    <div className="vk-ecru vk-page">
+    <div className="vk-page">
       <Nav />
       <main id="top">
         <section className="hero vk-product vk-auto" aria-labelledby="product-h">
-          <span className="vk-seam vk-seam--top" data-seam aria-hidden="true" />
           <div className="wrap">
             <div className="vk-product__grid">
-              <ProductView product={product} />
+              <div className="vk-product__print" data-pigment={pigmentOf(index)}><ProductView product={product} /><span className="vk-seal"><b>{category.singular}</b>sample<br />{product.sizes[0]}–{product.sizes[product.sizes.length - 1]}</span></div>
               <div className="vk-product__info">
+                <p className="vk-product__crumb"><a href={url(`/shop/#${category.id}`)}>{category.name}</a> · sample piece</p>
                 <h1 id="product-h" data-rise>{product.name}</h1>
-                <p className="vk-product__fit" data-load-fade><a className="vk-tag" href={url(`/shop/#${category.id}`)}>{category.name}</a>{product.fit}</p>
+                <p className="vk-product__fit" data-load-fade>{product.fit}</p>
                 <p className="vk-product__detail" data-load-fade>{product.detail}</p>
                 <AddToBag slug={product.slug} name={product.name} sizes={product.sizes} sizeLabel={numeric ? "Waist size" : "Size"} />
                 {others.length > 0 && (
@@ -47,7 +48,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                         </li>
                       ))}
                     </ul>
-                    <a className="vk-golink" href={url("/#build")}>Put them on one outfit <Arrow /></a>
+                    <a className="vk-golink" href={url("/#build")}>Try them on together <Arrow /></a>
                   </div>
                 )}
               </div>
@@ -55,7 +56,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       </main>
-      <Footer shop={false} />
+      <Footer />
     </div>
   );
 }

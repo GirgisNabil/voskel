@@ -1,324 +1,255 @@
 ---
-name: Voskel
-description: A clothing brand's shop built like a garment. Cloth grounds, copper stitching, tan patches, and the clothes themselves in 3D.
+name: KAFI
+description: A casual and streetwear shop printed like a folk woodblock. Flat Clay, Sage and Mustard blocks behind each garment, the Ink keyblock a hair off register, on flecked Oat paper.
 colors:
-  cloth: "#2a4486"
-  cloth-deep: "#223a75"
-  raw-indigo: "#161d36"
-  raw-indigo-raised: "#1f2848"
-  ecru: "#e9e2d0"
-  ecru-deep: "#dcd3bc"
-  thread: "#d6843a"
-  patch: "#c0935f"
-  muted-on-cloth: "#c9cde0"
-  muted-on-raw: "#b4b9cf"
-  muted-on-ecru: "#4a5068"
-  drawer-shadow: "rgba(10, 14, 30, .6)"
-  drawer-backdrop: "rgba(22, 29, 54, .6)"
+  ink: "#1b1a18"
+  clay: "#c2613c"
+  sage: "#6f8a7a"
+  mustard: "#d19a2e"
+  oat: "#f3eee4"
+  oat-deep: "#e9e2d5"
+  stone: "#6b655c"
+  ink-raised: "#2a2825"
+  muted-on-ink: "#c9c2b5"
+  rule-on-ink: "#3a3733"
+  backdrop: "rgba(27, 26, 24, .55)"
 typography:
-  display:
-    fontFamily: "Alfa Slab One, Rockwell, Roboto Slab, serif"
-    fontSize: "clamp(52px, 16.3vw, 300px)"
-    fontWeight: 400
-    lineHeight: 0.84
-    letterSpacing: "-0.02em"
-  page-title:
-    fontFamily: "Alfa Slab One, Rockwell, Roboto Slab, serif"
-    fontSize: "clamp(64px, 13vw, 200px)"
-    fontWeight: 400
-    lineHeight: 0.86
-    letterSpacing: "-0.02em"
-  product-title:
-    fontFamily: "Alfa Slab One, Rockwell, Roboto Slab, serif"
-    fontSize: "clamp(40px, 5.6vw, 84px)"
-    fontWeight: 400
-    lineHeight: 0.92
-    letterSpacing: "-0.01em"
-  closing:
-    fontFamily: "Alfa Slab One, Rockwell, Roboto Slab, serif"
-    fontSize: "clamp(48px, 11.6vw, 176px)"
-    fontWeight: 400
-    lineHeight: 0.88
-    letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "Alfa Slab One, Rockwell, Roboto Slab, serif"
-    fontSize: "clamp(36px, 4.6vw, 68px)"
-    fontWeight: 400
-    lineHeight: 0.98
-    letterSpacing: "-0.01em"
-  subhead:
-    fontFamily: "Alfa Slab One, Rockwell, Roboto Slab, serif"
-    fontSize: "clamp(32px, 3.6vw, 54px)"
-    fontWeight: 400
-    lineHeight: 0.98
-  title:
-    fontFamily: "Alfa Slab One, Rockwell, Roboto Slab, serif"
-    fontSize: "clamp(24px, 2.2vw, 32px)"
-    fontWeight: 400
-    lineHeight: 1.05
-  small-title:
-    fontFamily: "Alfa Slab One, Rockwell, Roboto Slab, serif"
-    fontSize: "20px"
-    fontWeight: 400
-    lineHeight: 1.2
-  lead:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: 1.5
-  body:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.4
-  action:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "18px"
-    fontWeight: 600
-    lineHeight: 1.3
-  label:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 700
-    lineHeight: 1
+  display: { fontFamily: "Young Serif, Georgia, serif", fontSize: "clamp(44px, 4.4vw, 64px)", fontWeight: 400, lineHeight: 1.04, letterSpacing: "-0.015em" }
+  display-phone: { fontFamily: "Young Serif, Georgia, serif", fontSize: "40px", fontWeight: 400, lineHeight: 1.04, letterSpacing: "-0.015em" }
+  page-title: { fontFamily: "Young Serif, Georgia, serif", fontSize: "clamp(52px, 7vw, 104px)", fontWeight: 400, lineHeight: 1.05, letterSpacing: "-0.01em" }
+  product-title: { fontFamily: "Young Serif, Georgia, serif", fontSize: "clamp(44px, 5.4vw, 80px)", fontWeight: 400, lineHeight: 1.02, letterSpacing: "-0.015em" }
+  closing-title: { fontFamily: "Young Serif, Georgia, serif", fontSize: "clamp(40px, 6vw, 88px)", fontWeight: 400, lineHeight: 1.04, letterSpacing: "-0.015em" }
+  headline: { fontFamily: "Young Serif, Georgia, serif", fontSize: "clamp(36px, 4.2vw, 60px)", fontWeight: 400, lineHeight: 1.05, letterSpacing: "-0.01em" }
+  builder-title: { fontFamily: "Young Serif, Georgia, serif", fontSize: "clamp(32px, 3.4vw, 48px)", fontWeight: 400, lineHeight: 1.05 }
+  statement: { fontFamily: "Young Serif, Georgia, serif", fontSize: "clamp(28px, 3.3vw, 48px)", fontWeight: 400, lineHeight: 1.16, letterSpacing: "-0.012em" }
+  title: { fontFamily: "Young Serif, Georgia, serif", fontSize: "24px", fontWeight: 400, lineHeight: 1.1 }
+  lead: { fontFamily: "Work Sans, system-ui, sans-serif", fontSize: "19px", fontWeight: 400, lineHeight: 1.55 }
+  body: { fontFamily: "Work Sans, system-ui, sans-serif", fontSize: "18px", fontWeight: 400, lineHeight: 1.5 }
+  body-small: { fontFamily: "Work Sans, system-ui, sans-serif", fontSize: "16px", fontWeight: 400, lineHeight: 1.5 }
+  label: { fontFamily: "Work Sans, system-ui, sans-serif", fontSize: "17px", fontWeight: 600, lineHeight: 1 }
+  label-small: { fontFamily: "Work Sans, system-ui, sans-serif", fontSize: "15px", fontWeight: 600, lineHeight: 1 }
+  caption: { fontFamily: "Work Sans, system-ui, sans-serif", fontSize: "14px", fontWeight: 500, lineHeight: 1.3 }
 rounded:
-  xs: "2px"
-  sm: "4px"
-  md: "6px"
+  hairline: "2px"
+  control: "8px"
+  tile: "10px"
+  card: "12px"
+  frame: "18px"
+  round: "50%"
+  pill: "999px"
+  arch: "999px 999px 18px 18px"
+  arch-small: "999px 999px 14px 14px"
+  hand-cut: "14px 18px 12px 16px"
 spacing:
-  xs: "8px"
-  sm: "12px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
-  2xl: "48px"
-  3xl: "64px"
-  nav: "72px"
-  gutter: "80px"
-  container: "1280px"
+  key-line: "3px"
+  button-offset: "5px"
+  off-register: "7px"
+  card-inset: "18px"
+  gutter: "24px"
+  drawer-inset: "24px"
+  frame-inset: "clamp(24px, 4vw, 56px)"
 components:
-  button-primary:
-    backgroundColor: "{colors.thread}"
-    textColor: "{colors.raw-indigo}"
-    rounded: "{rounded.sm}"
-    height: "56px"
-    padding: "0 26px"
-  button-primary-on-ecru:
-    backgroundColor: "{colors.raw-indigo}"
-    textColor: "{colors.ecru}"
-    rounded: "{rounded.sm}"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.ecru}"
-    rounded: "{rounded.sm}"
-  patch:
-    backgroundColor: "{colors.patch}"
-    textColor: "{colors.raw-indigo}"
-    rounded: "{rounded.sm}"
-    padding: "22px 26px"
-  tag:
-    backgroundColor: "{colors.patch}"
-    textColor: "{colors.raw-indigo}"
-    typography: "{typography.label}"
-    rounded: "{rounded.xs}"
-    padding: "5px 10px"
-  size-cell:
-    backgroundColor: "transparent"
-    textColor: "{colors.raw-indigo}"
-    height: "52px"
-  size-cell-selected:
-    backgroundColor: "{colors.raw-indigo}"
-    textColor: "{colors.ecru}"
-  piece-tile:
-    backgroundColor: "{colors.ecru}"
-    textColor: "{colors.raw-indigo}"
-    rounded: "{rounded.sm}"
-  thumb:
-    backgroundColor: "{colors.ecru-deep}"
-    rounded: "{rounded.sm}"
-    size: "48px"
-  bag-drawer:
-    backgroundColor: "{colors.ecru}"
-    textColor: "{colors.raw-indigo}"
-    width: "min(100vw, 460px)"
+  button-primary: { backgroundColor: "{colors.ink}", textColor: "{colors.oat}", typography: "{typography.label}", rounded: "{rounded.control}", height: "54px", padding: "0 26px" }
+  button-primary-register: { backgroundColor: "{colors.clay}", rounded: "{rounded.control}" }
+  button-secondary: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", typography: "{typography.label}", rounded: "{rounded.control}", height: "54px", padding: "0 26px" }
+  button-secondary-hover: { backgroundColor: "{colors.oat-deep}" }
+  button-disabled: { backgroundColor: "{colors.oat-deep}", textColor: "{colors.stone}" }
+  chip: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", rounded: "{rounded.pill}", height: "44px", padding: "0 18px" }
+  chip-hover: { backgroundColor: "{colors.ink}", textColor: "{colors.oat}" }
+  card: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", rounded: "{rounded.card}" }
+  card-band: { backgroundColor: "{colors.clay}", textColor: "{colors.ink}", typography: "{typography.title}", padding: "14px 18px 12px" }
+  card-category: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", rounded: "{rounded.pill}", padding: "4px 10px" }
+  size-cell: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", rounded: "{rounded.control}", height: "52px" }
+  size-cell-checked: { backgroundColor: "{colors.ink}", textColor: "{colors.oat}" }
+  view-tab: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", rounded: "{rounded.pill}", height: "52px", padding: "0 18px 0 6px" }
+  view-tab-pressed: { backgroundColor: "{colors.ink}", textColor: "{colors.oat}" }
+  tile: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", rounded: "{rounded.tile}" }
+  tile-on: { backgroundColor: "{colors.mustard}", textColor: "{colors.ink}", typography: "{typography.label-small}", rounded: "{rounded.pill}", padding: "5px 10px" }
+  seal: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", typography: "{typography.caption}", rounded: "{rounded.round}", size: "112px" }
+  print-arch: { backgroundColor: "{colors.clay}", rounded: "{rounded.arch}" }
+  print-sun: { backgroundColor: "{colors.mustard}", rounded: "{rounded.round}" }
+  builder-stage: { backgroundColor: "{colors.sage}", rounded: "{rounded.arch}" }
+  nav: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}" }
+  bag-drawer: { backgroundColor: "{colors.oat}", textColor: "{colors.ink}", width: "min(100vw, 460px)" }
+  closing: { backgroundColor: "{colors.ink}", textColor: "{colors.oat}" }
 ---
 
-# Design System: Voskel
+# Design System: KAFI
 
 ## Overview
 
-**Creative North Star: "Topstitch"**
+**Creative North Star: "The Folk Woodblock Print"**
 
-The site is built like a garment. Its grounds are cloth: denim blue on the outside (the home hero, the nav on the home page, the piece-by-piece chapters), ecru lining on the inside (the first-drop cards, the about statement, the shop and product pages, the bag drawer), and raw indigo at the hem (the closing call and footer). Rules are rows of copper stitching. Labels are tan waistband patches. Names are set in a heavy slab, reading text in a plain grotesque. The only other colour on a page belongs to the garments, in their photographs and 3D models.
+Every KAFI piece is shown the way a folk woodblock print is pulled: a flat pigment block laid down first, the garment's own photograph on it, and the Ink keyblock line printed over the top a hair off register, all on Oat paper with a faint shell-fleck tooth. The clothes lead every screen. Colour is a short run of printing inks, never a gradient; depth comes from blocks overlapping, never from blur.
 
-The home page opens on the clothes: a live 3D outfit stands in the middle of the first screen, in front of the brand name (on desktop the name is set with a gap where the outfit stands), and the look builder is the same hero with its label and actions swapped for a picker. Surfaces are flat. Motion runs on one clock (GSAP's ticker drives Lenis; ScrollTrigger reads Lenis) and visitors who prefer reduced motion get the static page with native scrolling.
+The form comes from the catalog source `posters-covers-sleeves-dong-ho-shell-ground` (Dong Ho folk prints on shell-ground paper), which the owner chose in Impeccable's picker on 2026-11-28. It is the source of the form only; this system is not seeded from a catalog `world:` line. It replaces the earlier "Topstitch" look (stitching, slab type, patches, denim) entirely. The palette, logo and drawn wordmark are the binding KAFI brand kit.
 
-The Voskel layer sits on a third-party base, the design-taste kit in `public/assets` (`system.css`, `ui/cards.css`, `motion/motion.css`, `layout/layout.css`, the word-highlight and pinned-chapters moments, and the kit scripts `system.js` and `motion/motion.js`). The kit supplies the `.wrap` container, the hero contract (`.hero > .wrap > .hero-text`) and its entrance, whole-screen sections (`--h`), nav bar, `.btn`, footer shell and the spacing scale, is set to `data-radius="sharp"` and `data-buttons="solid"`, and is re-skinned through its `--p-*` palette tokens. Everything specific to Voskel is in `public/voskel.css` (classes prefixed `vk-`) and the React components. Every list on the site is generated from `lib/catalogue.ts`; nothing in the design may depend on how many categories or pieces exist.
+Density is calm and poster-like: one large print per hero, framed card prints in a grid, generous Oat space between. Motion is one GSAP clock with Lenis: short eased layer arrivals, no looping decoration, and reduced motion shows the finished print.
 
 **Key Characteristics:**
-- Three cloth grounds, used by position: outside, lining, hem.
-- One accent, copper thread, always dashed when it draws a rule.
-- Tan patches and tags carry labels.
-- The garments are shown large: 3D in the hero, photographs front and back everywhere else.
-- Flat surfaces; one shadow in CSS (the bag drawer) and one on the 3D floor.
+- Oat paper ground with a 360px tiling shell-fleck raster (`public/paper/oat-paper.webp`).
+- Flat pigment blocks (Clay, Sage, Mustard) behind garments, assigned in turn.
+- An Ink keyblock line (3px) offset by `--k-reg` (7px) right and up; on hover it slides into register.
+- Arched print panels, round stamped seals, framed cards with pigment header bands, double printed rules.
+- Young Serif for headings at one weight; Work Sans for reading text and labels.
+- The woven K is the one folk motif.
 
 ## Colors
 
-Denim, ecru and indigo are the grounds; copper and tan are the trims; three muted tints exist only for secondary text.
+The KAFI brand kit read as printing inks: one warm black keyblock, three flat pigments, one paper.
 
 ### Primary
-- **Denim Cloth** (`cloth`): the outside ground. Home hero, nav on the home page, the chapters section, the sticky buy block and the turn buttons in the builder.
-- **Copper Thread** (`thread`): every stitched rule, the primary button on cloth and on raw indigo, dashed underlines, the selected-tile outline, the size-cell focus ring, the error marker, text selection, caret and scrollbar thumb.
+- **Keyblock Ink** (ink): all text, every keyline and rule, the primary button, the closing band and footer. The warm black of the logo's upright thread.
 
 ### Secondary
-- **Waistband Patch** (`patch`): the hero patch, tags, the "On" marker on a builder tile, the marker that flies to the bag.
+- **Clay Block** (clay): the hero arch, the first pigment in rotation, the off-register block under the primary button, link underlines, the caret, the size-cell focus ring, the error dot, the flying add-to-bag dot, and the highlighted words of the about statement (display size only).
+- **Sage Field** (sage): the 3D builder's arched stage and the second pigment in rotation.
+
+### Tertiary
+- **Mustard Sun** (mustard): the hero's sun disc, the third pigment in rotation, the "On" tag on a builder tile, text selection, and the footer link hover underline.
 
 ### Neutral
-- **Ecru Lining** (`ecru`): text on cloth and raw indigo; the ground of lining sections, the bag drawer, builder tiles and the chapters' picture panel. On phones the hero label is plain ecru text.
-- **Ecru Deep** (`ecru-deep`): surfaces on ecru (thumbnails, hover fill of icon buttons, disabled button).
-- **Raw Indigo** (`raw-indigo`): the hem ground and all text on ecru and on patches. `--vk-raw` and `--vk-ink` hold the same value.
-- **Raw Indigo Raised** (`raw-indigo-raised`): surface on the hem.
-- **Denim Deep** (`cloth-deep`): surface on cloth; hover fill of the turn buttons.
-- **Muted on cloth / on raw / on ecru** (`muted-on-cloth`, `muted-on-raw`, `muted-on-ecru`): secondary text on each ground. Used only for the footer legal note and disabled controls.
-- **Drawer shadow and backdrop** (`drawer-shadow`, `drawer-backdrop`): the bag drawer's edge shadow and the dimmed page behind it. Used nowhere else.
-- Hairlines `--line` and `--line-strong` are `color-mix` of the ground's ink at 16 to 42 percent; they add no new colour.
+- **Oat Paper** (oat): page ground (under the paper raster), cards, chips, seals, size cells, drawer. Also the theme colour (`#F3EEE4`).
+- **Deep Oat** (oat-deep): hover fill for secondary buttons, view tabs, round icon buttons and size cells; the disabled button; thumb grounds; the closing paragraph colour on Ink.
+- **Stone** (stone): secondary text on Oat (fit lines, size ranges, crumbs, notes, bag meta), disabled text, scrollbar thumb.
+- **Raised Ink** (ink-raised): the inverse surface token for the kit (`--p-inv-surface`).
+- **Muted on Ink** (muted-on-ink): secondary text on Ink (footer legal line, `--p-inv-muted`).
+- **Rule on Ink** (rule-on-ink): the 2px rule above the footer links.
+- **Drawer backdrop** (backdrop): Ink at 55% behind the open bag.
+- Hairlines are mixes, not tokens: `--line` is Ink 16% in oklab, `--line-strong` Ink 40% (bag item dividers).
 
 ### Named Rules
-**The Garment Colour Rule.** The garments are the only colour besides cloth, thread and patch. No category colours, no status colours, no tinted panels.
+**The Garments and Pigments Rule.** The only colour on a page is the garments' own photographs and the KAFI pigments. No other hue, no gradient, no tint over a photograph.
 
-**The Ground By Position Rule.** Denim is the outside, ecru is the inside, raw indigo closes the page. A section picks its ground by where it sits, with `.vk-ecru` or `.vk-raw`, which also remap ink, surface, action and hairline tokens.
+**The Large Type Only Rule.** No small text on Clay or Sage. Text printed straight on a Clay or Sage block is display size (24px or more, Ink: 4.2:1 on Clay, 4.6:1 on Sage). Anything smaller sits on an Oat chip or seal.
+
+**The Mustard Rule.** Mustard is for small labels and pigment blocks: the sun, a pigment block, the "On" tag (Ink text, 6.9:1). Never body text, never a whole section.
+
+**The Rotation Rule.** Pieces take pigments in turn (`clay`, `sage`, `mustard`, via `data-pigment` and `--pig`), so neighbouring prints never share one.
 
 ## Typography
 
-**Display Font:** Alfa Slab One (with Rockwell, Roboto Slab, serif)
-**Body Font:** Archivo (with system-ui, sans-serif)
+**Display Font:** Young Serif (with Georgia, serif)
+**Body Font:** Work Sans (with system-ui, sans-serif), weights 400, 500, 600, 700 loaded
 
-**Character:** One weight of heavy slab, like lettering on a leather patch, against a plain grotesque. Both load from Google Fonts in `app/layout.tsx`. All headings are weight 400 (the slab has one weight) with balanced wrapping; numerals are tabular.
+**Character:** Young Serif is a soft, ink-swollen serif that reads like a cut block title; Work Sans is plain and even, so prices, sizes and instructions stay clear. Numbers are tabular site-wide.
 
 ### Hierarchy
-- **Display** (`display`): the brand name in the home hero, uppercase, with a 0.66em gap after "Vos" on desktop where the outfit stands; 19vw and unbroken below 900px. Split into characters so the builder can drop them.
-- **Page title** (`page-title`): the h1 of the shop page. Uppercase.
-- **Product title** (`product-title`): the product name on its page. Uppercase.
-- **Closing** (`closing`): the call that leads the footer, full width. Sentence case.
-- **Headline** (`headline`): home section headings ("The first drop", the chapters heading). Sentence case.
-- **Subhead** (`subhead`): the builder heading. Shelf headings on the shop page are the same role (clamp(28px, 3.4vw, 48px), 1).
-- **Title** (`title`): a piece's name on its card (Archivo 700 at 16px on the home page below 900px). The patch name (clamp(24px, 2.3vw, 34px), 1) and chapter step headings (clamp(22px, 2.1vw, 30px), 1.1) are the same role.
-- **Small title** (`small-title`): category headings in the builder (20px), "Wear it with" (22px), the bag heading (28px), the nav wordmark (26px, uppercase).
-- **Statement**: the about paragraph is set in the display face at the kit's h2 size, 1.12, with the key phrase underlined in dashed copper.
-- **Lead** (`lead`): one or two sentences under a heading, 40 to 52ch. Product detail copy is 18px at 1.55, max 44ch.
-- **Body** (`body`): fit notes, bag meta, status text. 16px is the smallest size in the Voskel layer.
-- **Action** (`action`): text links with an arrow, footer links, large buttons (600, 18px).
-- **Label** (`label`): tags and the "On" marker (700, 16px); size cells are 700 at 17px (16px in the builder).
+- **Display** (400, clamp(44px, 4.4vw, 64px), 1.04; 40px on phones, max 11ch): the home hero headline.
+- **Page title** (400, clamp(52px, 7vw, 104px), 1.05): the Shop page head.
+- **Product title** (400, clamp(44px, 5.4vw, 80px), 1.02): a piece's name on its page.
+- **Closing title** (400, clamp(40px, 6vw, 88px), 1.04, max 16ch): the Ink closing band.
+- **Headline** (400, clamp(36px, 4.2vw, 60px), 1.05; 31px on phones): section heads and the builder title.
+- **Builder title** (400, clamp(32px, 3.4vw, 48px), 1.05; 26px on phones): "Build a look" when the builder is open.
+- **Statement** (400, clamp(28px, 3.3vw, 48px), 1.16, max 26ch): the about paragraph, its key words in Clay.
+- **Titles** (Young Serif 400): drawer head 28px; "Wear it with" 26px; card name 24px; mini print name 23px (18px on phones); More soon 22px (17px on phones); builder category 21px; seal word 20px (17px on phones); bag item name 19px.
+- **Lead** (Work Sans 400, 19px, 1.55, 34 to 48ch; 17px on phones): hero lead, page intros, closing paragraph.
+- **Body** (400, 18px, 1.5 to 1.55, max 44ch): product detail, builder intro, empty bag.
+- **Body small** (16px): notes, bag meta, legends, errors, size labels, footer of the drawer.
+- **Label** (600, 17px, 1): buttons, text links (1.3), footer and "wear it with" links. Nav links 600.
+- **Label small** (600, 15px, 1): card category pill, "On" tag; card foot, crumb and legal line are 15px.
+- **Caption** (500, 14px, 1.3; 13px on phones): the seal's sample line. Mini print fit line 15px (14px on phones).
 
 ### Named Rules
-**The Capitals Rule.** Uppercase is for the brand name and page or product titles only: the nav wordmark, the hero name, the shop h1, the product h1. Everything else, including buttons, tags and labels, is sentence case.
+**The One Weight Rule.** Young Serif is set at 400 only; h1, h2 and h3 are never bolded. Emphasis inside display text is colour (Clay), not weight.
 
-**The Plain Words Rule.** No transit vocabulary (line, station, stop, ride) anywhere in the interface. Pieces are pieces, groups are categories, the range is a drop.
+**The Floor Rule.** Nothing on the site is set below 13px, and only the phone seal goes that small.
 
 ## Layout
 
-- **Container:** the kit's `.wrap`, 1280px wide with an 80px gutter at desktop, reducing on phones; nav height 72px.
-- **Breakpoint:** the Voskel layer has one, 900px (`min-width: 900px` / `max-width: 899px`), plus one height query (900px and wider, 800px and shorter) that turns builder tiles into rows, and one use of the kit's 640px for the stacked chapters. The kit underneath uses its own 640px and 1024px.
-- **Sections:** home sections are whole screens through the kit's `--h` (the first drop 1, the chapters 2, the about statement 1). Shop and product heroes are `.vk-auto`: content-height with padding of clamp(88px, 14svh, 136px) above and clamp(72px, 12svh, 112px) below, at least 100svh.
-- **Home hero:** follows the kit's hero contract (`.wrap > .hero-text`). From 900px a 12-column grid with everything in one row laid over a full-width sticky stage: the name behind the outfit, the patch in columns 1 to 3 at the foot, the two actions stacked in columns 10 to 12 at the foot. Below 900px a single column: name, stage (47svh), the label as plain text, both actions full width.
-- **The first drop:** heading, one lead sentence, then the cards filling the rest of the screen (photo frames stretch). Below 900px two columns of square frames with only the name under each.
-- **Chapters:** the kit's pinned-chapters grid: heading and steps beside one pinned picture panel; stacked below 640px.
-- **Piece cards (shop):** `auto-fit` columns of at least 280px, gap clamp(20px, 3vw, 40px). The shop shows one wall of cards up to six pieces; beyond that each category becomes a shelf with its own heading and a stitched rule between shelves, cards capped at 380px.
-- **Product page:** from 900px a 6fr / 5fr grid with a 64px gap; the picture column is sticky.
-- **Footer:** the closing call at full width, a sentence and one button beside it (side by side from 900px), then a stitched rule, one row of links (auto-fit columns of at least 120px) and the legal note.
-- Spacing uses the kit's 4/8 steps: 8, 12, 16, 24, 32, 48, 64.
+A 12-column grid from 900px up (gutter from the kit, 24px), single column below 899px. The kit's fixed nav sets `--nav` (56px, 72px wide) and every section pads under it.
+
+- **Home hero:** words in columns 1 to 4, the print in 5 to 9, the next pieces as small prints in 10 to 12 ending in a "More soon" Ink block. On phones the print comes first (38svh), then words and full-width buttons; the side prints hide.
+- **New in:** cards auto-fill at min 280px; on phones they become a snap-scrolling row at 78% width.
+- **Try pieces on:** a secondary section below New in; words in columns 1 to 5, the Sage stage sticky in 7 to 12. Open, it becomes intro and buy block (1 to 4), stage (5 to 9), picker (10 to 12).
+- **Inner pages (Shop, Product):** the content is framed like a print: a 2px Ink keyline, 18px corners, `frame-inset` padding, paper ground. The frame drops on phones. Product grid is 6fr / 5fr with a 64px gap; the view sticks under the nav.
+- **About:** the statement in columns 1 to 7, a rack of back views in 8 to 12, the middle print lifted 36px.
+- Section heads gap clamp(24px, 3.4svh, 40px); card grid gap clamp(18px, 2.4vw, 32px).
+
+### Named Rules
+**The Open Range Rule.** The range is open, so nothing depends on counts. Pages, nav, footer, grids, pigments and the builder are built from `lib/catalogue.ts`; adding a category or piece is adding an entry. Grids auto-fill, pigments rotate, copy never states a fixed number of pieces.
+
+**The Builder Is Not the Hero Rule.** The 3D builder is never the hero. It is a section further down the home page on the Sage field, its WebGL loaded only when it comes within 600px of view; the hero is always a garment printed large.
 
 ## Elevation & Depth
 
-Flat. Depth comes from the ground changing (cloth, lining, hem) and from the garments sitting in front of the brand name in the hero.
+Flat. Depth is printed, not lit: blocks overlap and the Ink keyblock sits off register over its pigment block. There are no blurred shadows anywhere.
 
 ### Shadow Vocabulary
-- **Drawer edge** (`box-shadow: -24px 0 60px -30px rgba(10, 14, 30, .6)`): the bag drawer only, over a backdrop of `rgba(22, 29, 54, .6)`.
-- **Outfit shadow** (three.js, not CSS): one directional light casts the garments' shadow onto a transparent floor, opacity 0.42 in the home hero and 0.2 on a product page, with a tight edge (shadow radius 1.2).
+- **Seal ring** (`box-shadow: 0 0 0 4px var(--k-oat), 0 0 0 6px var(--k-ink)`): the stamped seal's outer double ring.
+- **Pressed tile ring** (`box-shadow: 0 0 0 3px var(--k-oat), 0 0 0 5px var(--k-ink)`): a builder tile that is on.
+- **Cell divider** (`box-shadow: inset 2px 0 0 var(--k-ink)`): between size cells.
 
 ### Named Rules
-**The Flat Cloth Rule.** No card shadows, gradients or glows. Hover lifts are a 2px translate with no shadow.
+**The Off Register Rule.** The keyblock prints off register by `--k-reg`: `translate(7px, -7px)` for the 3px keyline over arches and the stage; small prints use 5px or 6px right, 4px or 5px up with a 2.5px line. On hover it slides to `translate(0, 0)`, into register.
+
+**The Printed Twice Rule.** The primary button is printed twice: the Ink button over a Clay block of the same shape offset 5px right and down. Hover closes the gap to 3px, pressing closes it fully. This is the only offset block outside a print.
 
 ## Shapes
 
-Small, tight corners, like pressed cloth edges. The radius scale as used in `public/voskel.css`:
-
-- **2px** (`xs`): tags, the "On" marker, the stitch row inside a patch, the thumbnail inside a selected view tab.
-- **4px** (`sm`): buttons, patches, builder tiles, thumbnails, the size run, view tabs, icon buttons, the marker that flies to the bag.
-- **6px** (`md`): picture frames (piece cards, product view, the chapters' picture panel) and the hero's seam.
-
-The seam across the top of the shop and product pages is square (0).
-
-**The Stitch Rule.** Only stitching draws rules: `2px dashed` copper (`--vk-stitch`). It frames pictures and the hero, separates shelves, bag items and the footer's link row, tops the builder's buy block, heads and foots the bag, runs down the left page edge, and underlines links and the current nav item. Solid borders are used only for control boundaries: the size run and the product view tabs (2px solid ink), and the focus ring (3px solid ink, 3px offset).
-
-**The Seam Rule.** The home hero is framed by one stitched row (6px radius), drawn as the section's own background layer and sewn in from the left on load through `--seam`. Inner pages carry a double row, 8px tall, straight across under the nav.
+- **Arch** (999px 999px 18px 18px): the hero print, the product view frame, the builder stage. Small prints use 999px 999px 14px 14px.
+- **Hand-cut** (14px 18px 12px 16px): the hero's small side prints, slightly uneven like a cut block.
+- **Round** (50%): the sun, seals, turn buttons, close and quantity buttons, the error and fly dots, view-tab thumbs.
+- **Pill** (999px): chips, card category, view tabs, the "On" tag.
+- **Soft rectangles:** buttons, thumbs and the size run 8px; builder tiles 10px; cards 12px; inner page frames 18px; motif rules 2px.
+- **Rules:** borders are 2px Ink (cards, chips, nav, drawer, size run); 1.5px on the category pill. The nav carries a double rule (2px, then 1px 7px below), page heads a 6px double rule.
 
 ## Components
 
 ### Buttons
-- **Shape:** 4px radius, weight 600. Kit height 44px; hero, closing and add-to-bag buttons are 56px tall at 18px. Hero and footer buttons run the full width below 900px.
-- **Primary:** copper with indigo text on cloth and raw indigo; indigo with ecru text on ecru. An inner dashed outline in the button's own text colour at 50 percent, inset 7px, sews it like a patch.
-- **Secondary:** transparent with a stitched copper border; hover fills with ink at 10 percent.
-- **States:** colour changes over 150ms, press is `translateY(1px) scale(.985)` over 120ms. Disabled: surface fill, muted text, no inner stitch.
-- **Text link with arrow:** 600 at 18px with a dashed copper underline (2px, 7px offset) that turns solid on hover; the arrow moves 4px. Minimum height 44px.
+- **Shape:** soft rectangle (8px), 54px tall (44px in the nav), 26px side padding, Work Sans 600 17px.
+- **Primary:** Ink with Oat text, printed over its Clay block (see The Printed Twice Rule). Hover nudges 2px down-right; active 5px.
+- **Secondary:** Oat with a 2px Ink border; hover Deep Oat; active 1px down.
+- **Disabled:** Deep Oat with Stone text, the Clay block removed.
+- **Text link ("golink"):** 600 17px with a 2px Clay underline at 7px offset and a 14px arrow that moves 4px on hover; underline turns Ink on hover. Min 44px tall.
+- **Focus:** 3px Ink outline at 3px offset site-wide.
 
-### Patch (the label component)
-A tan block (4px radius, 22px by 26px padding) with a dashed indigo stitch row inset 7px, a name in the slab face and one supporting sentence at 18px, weight 600. Used for "Clothing brand" in the hero from 900px; below 900px the same words are plain ecru text with no ground or stitching. Its small form is the **tag**: tan, 2px radius, 700 at 16px, naming a category on the corner of a card's photo frame (12px from its top left) and linking back to the category on a product page. Anything that names a thing is a patch or a tag.
+### Chips
+- **Style:** Oat pills with a 2px Ink border, 600 weight, 44px min height; hover fills Ink with Oat text. Used for the Shop page's category links.
 
-### Piece card
-The piece's own front photograph in a frame with a stitched border (6px radius), inset 7 percent, with the category tag on the frame's corner; then the name and the fit. The frame is 4:5 on the shop page; on the home page it stretches to fill the screen (square below 900px, where the tag and fit are hidden). On hover (fine pointers only) the card lifts 2px, the picture scales to 1.03 over 500ms and the name takes a dashed copper underline. Only cards with `data-flip` (the shop page) fade the front to the back photograph over 220ms.
+### Cards (framed prints)
+- **Corner Style:** 12px, 2px Ink border, Oat ground, no shadow.
+- **Band:** the piece's pigment as a header band with the name in Young Serif 24px Ink and the category on an Oat pill (15px).
+- **Print:** an arch-small pigment block with the photo on it and the keyline offset 6px, -5px; hover (fine pointers) lifts the card 2px, brings the keyline into register and scales the photo 1.03.
+- **Foot:** fit (600) and size range in Stone, 15px, "sample" stated.
 
-### Chapters (piece by piece)
-The kit's pinned-chapters moment on cloth: a heading built from the catalogue's category names, then one step per piece (category and close-up title in the slab face, one sentence in ecru) while a single picture panel stays pinned. The panel is ecru with a 6px radius and shows the piece's back photograph whole, padded 4 percent.
-
-### Size run
-A single strip of fixed cells: a grid of `--n` equal columns (one per size in the catalogue), at most 64px each, inside one 2px solid ink border with 4px radius and 2px dividers. Cells are 52px tall (48px in the builder), 700 at 17px. Each cell is a radio input: hover fills with ink at 12 percent, checked inverts to ink with ground-coloured text, focus draws a 3px copper outline inside the cell. The legend reads "Size" or "Waist size". A missing size shows an alert sentence marked with a 10px copper square.
+### Inputs / Fields (the size run)
+- **Style:** one strip of fixed cells (max 64px each, 52px tall) inside a 2px Ink border, 8px corners, Oat ground, like a run printed on a size label.
+- **Hover / Checked / Focus:** Deep Oat / Ink fill with Oat text / 3px Clay inset outline.
+- **Error:** a 16px 600 line with a 10px Clay dot.
 
 ### Navigation
-The kit's bar on the page's ground (cloth on home, ecru on inner pages): wordmark in the slab face at 26px uppercase, links at weight 600, the current page underlined in dashed copper (the kit's solid underline for the current link is switched off), no hairline under the bar, and the bag as a secondary button showing its count.
+- Fixed, Oat with paper raster, horizontal logo 46px tall, links Work Sans 600; the current page carries a 3px Clay underline. The bag is a secondary button showing its count. Double printed rule under it.
 
-### Home hero and look builder
-- **Stage.** A transparent canvas draws only the garments and their shadow, over the cloth ground and in front of the brand name. A still of the outfit shows first; the 3D look replaces it once loaded (started when the page is idle). Without WebGL, on a shader error or on a lost context, the still (or stacked front photographs, once the look has changed) stands in.
-- **Starting look.** The first piece of each category, leaving out a top that an outer layer would hide.
-- **Turning.** The outfit turns slowly by itself for 4.5 seconds after it appears, then rests until the visitor drags it or uses the turn buttons (48px, stitched border, shown in the builder); it does not auto-turn under reduced motion.
-- **Opening the builder.** "Build a look" (or any link to `#build`) scrolls to the top if needed (0.35s), then the brand name drops behind its own baseline (0.3s, power3.in, 0.014s per character) while the patch and actions fade (0.2s, power2.in). The outfit stays where it stands. The builder heading rises per character (0.6s, expo.out, 0.022s stagger) and the picker parts fade up 18px (0.55s, 0.05s stagger). Focus moves to the heading. Scrolling is held during the swap.
-- **Closing.** Escape or "Close the builder": picker parts fade (0.16s, linear), the name rises back (0.8s, 0.035s stagger), patch and actions return (0.5s, 0.07s stagger). Focus returns to "Build a look".
-- **Picker.** One group per category that has pieces, each a row of ecru tiles (photo, name). Tapping a tile puts the piece on or takes it off; one piece per category. A worn tile gets a dashed copper outline and an "On" marker. The tile's photograph flies to the middle of the stage (0.38s, power3.inOut), fading over its last 0.14s, and the 3D piece lands 0.2s after the tap: it settles down into place over 0.45s (expo.out) while fading in over 0.2s. A piece taken off lifts and fades in 0.2s.
-- **Buying.** A sticky block with a stitched top rule: thumbnails and "Wearing N pieces.", then "Buy this look", which swaps the picker for one size run per worn piece and "Add N pieces to bag". The bag opens when every size is picked.
-- **Layout.** From 900px: intro in columns 1 to 3, picker in columns 10 to 12, both over the full-width stage. Below 900px the stage sticks under the nav at 44svh, the hero seam is hidden and the categories scroll sideways beneath it.
+### The Print (signature)
+The hero's featured piece: a Mustard sun, a Clay arch, the Ink keyblock off register, the garment, and a 112px round seal (92px on phones) naming the category and size range. On load it is pulled layer by layer (sun from 0.6 scale, arch, keyblock landing a little off with `back.out(1.4)` and settling, piece rising 26px, seal stamped from 1.35 scale and -24 degrees), side prints staggered 0.09s. Product pages reuse the arch frame with Front, Back and "Turn it" pill tabs.
 
-### Product view
-A 4:5 stitched frame holding the front photograph, the back photograph (200ms cross-fade) and, where WebGL is available, the piece as a model the visitor can drag ("Turn it"). The tabs are 56px controls with a 2px solid border and a thumbnail; the pressed tab inverts to ink.
+### Builder tiles and stage
+Sage arch stage with the offset keyline; Oat tiles (10px, 2px Ink border) with an Oat/Ink double ring when on and a Mustard "On" tag; round 48px Oat turn buttons; a sticky buy bar on paper with a 2px Ink top rule.
 
-### Bag drawer
-A native `dialog` on ecru, at most 460px wide, full height, from the right: slides in 40px over 320ms while the backdrop fades over 240ms. Stitched rules under the heading, between items and above the foot; items show a 56px thumbnail, name, size and a quantity stepper with 44px buttons. The foot states that checkout is not connected, with a disabled button. Adding from a product page sends a small patch-coloured marker to the bag button (0.7s, power3.inOut).
+### Bag drawer and closing band
+The bag is a right-hand dialog (max 460px) on paper with a 2px Ink left edge, sliding in 40px over 320ms; its checkout button stays disabled and says checkout opens at launch. The closing band is Ink with Oat text, the motif in its Oat-on-Ink form, a Mustard underline on link hover, and the stacked dark logo.
 
-### Motion grammar
-- **Clock.** Lenis (`lerp` 0.11, wheel multiplier 0.95) runs off the GSAP ticker and stops while the bag is open. GSAP defaults: `expo.out`, 0.8s. CSS state changes use `cubic-bezier(.16, 1, .3, 1)` at 120 to 220ms.
-- **Hero entrance.** The kit runs the hero's entrance (`data-enter` on the section, `data-enter-whole` on the h1). The Voskel layer adds one thing: the hero seam is sewn in from the left (`--seam` 0 to 1, 1.2s, power3.inOut).
-- **Inner pages.** Titles rise from behind a mask per character (yPercent 108, 0.9s, 0.03s stagger); the seam under the nav wipes in from the left (1.2s, power3.inOut); supporting text fades up 12px (0.6s); shop and product pictures open upward (0.9s, 0.08s stagger).
-- **One thread down the page.** A stitched row at the left edge of `main` is revealed top to bottom with the scroll (scrub 0.6).
-- **Kit moments.** The chapters pin and step with the scroll, and the about paragraph lights word by word; both are the kit's own.
-- **Reduced motion.** None of the above runs; no Lenis, no flying photographs, no auto-turn, instant swaps. The bag's CSS animation is also gated.
+### Motion tokens
+Ease `--k-ease` cubic-bezier(.16, 1, .3, 1); buttons 140ms, keyline 240 to 300ms, photos 400 to 500ms; GSAP defaults `expo.out` 0.8s; inner page titles rise by character, pictures open by clip from the bottom.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** draw every divider and frame as `2px dashed` copper stitching (`--vk-stitch`).
-- **Do** name things with a patch or a tag: tan ground, indigo text, a stitch row inside the large form.
-- **Do** show a piece with its own photograph or model, large, on cloth or ecru, and let it be the only other colour.
-- **Do** choose the ground by position: cloth outside, ecru inside, raw indigo at the hem.
-- **Do** set sizes as one strip of fixed cells sized by the catalogue's size list.
-- **Do** build every list from `lib/catalogue.ts` so a new category or piece needs no layout change.
-- **Do** keep controls at 44px or taller and text at 16px or larger.
-- **Do** put new motion inside the single `gsap.matchMedia` in `components/Motion.tsx` so reduced motion stays static.
+- **Do** use only the garments and the KAFI pigments for colour; put each piece on a flat pigment block, rotated clay, sage, mustard.
+- **Do** keep text on Clay or Sage at 24px or more; put smaller words on an Oat chip or seal.
+- **Do** keep Mustard to small labels and pigment blocks.
+- **Do** print the keyblock off register by `--k-reg` (7px) with a 3px Ink line, and let hover bring it into register.
+- **Do** show the woven K once per screen, at 32px or more, drawn from `lib/logo.ts` (never retyped); the dark version on Ink, one-colour Oat on Sage, gaps between threads kept.
+- **Do** build every list, grid and label from `lib/catalogue.ts`, so a new category or piece needs no redesign.
+- **Do** keep the 3D builder as a secondary section that loads near view, with a still poster first.
+- **Do** lay the paper raster over Oat on every paper surface: `url("paper/oat-paper.webp") 0 0 / 360px 360px`.
 
 ### Don't:
-- **Don't** add a colour for a category, a state or decoration; only cloth, thread, patch and the garments carry colour.
-- **Don't** draw solid hairline dividers; rules are stitching.
-- **Don't** set buttons, tags, labels or section headings in uppercase; capitals belong to the brand name and page or product titles.
-- **Don't** use transit vocabulary (line, station, stop, ride) in any copy or label.
-- **Don't** add card shadows, gradients or glows; the bag drawer holds the only CSS shadow.
-- **Don't** move the outfit when the builder opens; the hero's words and actions leave and the picker arrives round it.
-- **Don't** hard-code three categories, three pieces or a fixed number of sizes anywhere.
-- **Don't** add bounce or overshoot; states swap fast and settle.
+- **Don't** set small text on Clay or Sage.
+- **Don't** use Mustard for body text or large fields.
+- **Don't** make the 3D builder the hero or load it with the first screen.
+- **Don't** write a count of pieces or categories into copy or layout.
+- **Don't** add blurred shadows, gradients or tints; depth is overlap and register.
+- **Don't** bold Young Serif or add a second display face.
+- **Don't** repeat the woven K on a screen or show it under 32px.

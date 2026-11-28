@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-11-28T19:28:29.887Z",
+        "reason": "owner's KAFI brand kit pins Fraunces 600 for headlines: kafi-logo/brandkit-test/kafi-brand-spec.md, Fonts table"
+      }
+    ]
+  }
+}

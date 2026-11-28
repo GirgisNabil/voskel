@@ -78,7 +78,7 @@ export class Stage {
     key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.03; key.shadow.radius = 1.2;
     Object.assign(key.shadow.camera, { left: -2.2, right: 2.2, top: 2.6, bottom: -2, near: 0.5, far: 12 });
     this.scene.add(key);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ opacity: opts.shadow ?? 0.16 }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.ShadowMaterial({ color: new THREE.Color("#1B1A18"), opacity: opts.shadow ?? 0.16 }));
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
     this.scene.add(floor, this.turntable);
     this.camera.position.set(0, 0.9, 4.3); this.camera.lookAt(0, 0.79, 0);
