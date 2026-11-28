@@ -3,11 +3,16 @@ import { useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { useBag } from "./Bag";
+import { deal, egp } from "@/lib/pricing";
+import { findProduct } from "@/lib/catalogue";
 
 gsap.registerPlugin(Flip);
 
-export default function AddToBag({ slug, name, sizes, sizeLabel, sizeNote }: { slug: string; name: string; sizes: string[]; sizeLabel: string; sizeNote: string }) {
-  const { add, open } = useBag();
+export default function AddToBag({ slug, name, price, sizes, sizeLabel, sizeNote }: { slug: string; name: string; price: number; sizes: string[]; sizeLabel: string; sizeNote: string }) {
+  const { add, open, items } = useBag();
+  // after adding: how close the bag now is to its next free piece
+  const bag = deal(items.flatMap((i) => { const p = findProduct(i.slug)?.product; return p ? Array.from({ length: i.qty }, () => ({ key: `${i.slug}-${i.size}`, price: p.price })) : []; }));
+  const nudge = bag.next ? ` Add ${bag.next.add} more ${bag.next.add === 1 ? "piece" : "pieces"} and ${bag.next.freeMore === 1 ? "one goes" : `${bag.next.freeMore} go`} free.` : "";
   const [size, setSize] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const [added, setAdded] = useState<string | null>(null);
@@ -51,10 +56,10 @@ export default function AddToBag({ slug, name, sizes, sizeLabel, sizeNote }: { s
       </fieldset>
       {error && <p className="vk-error" id={`${group}-err`} role="alert">Pick a size first, then add it to the bag.</p>}
       <div className="vk-add">
-        <button ref={btn} className="btn btn--primary" type="button" onClick={submit}>Add to bag</button>
+        <button ref={btn} className="btn btn--primary" type="button" onClick={submit}>Add to bag · {egp(price)}</button>
         {added && <button className="btn btn--secondary" type="button" onClick={open}>See your bag</button>}
       </div>
-      <p className="vk-note" role="status">{added ? `${name}, size ${added}, is in your bag.` : "Prices are set at launch. Nothing is charged yet."}</p>
+      <p className="vk-note" role="status" data-added={added ? "" : undefined}>{added ? `${name}, size ${added}, is in your bag.${bag.offerSaving > 0 && !bag.next ? " Your bag's offer is on: the cheapest go free." : nudge}` : "Prices in Egyptian pounds. Ordering opens at launch; nothing is charged yet."}</p>
     </div>
   );
 }

@@ -5,11 +5,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { Flip } from "gsap/Flip";
-import { categories, findProduct, listNames, pic, type Product } from "@/lib/catalogue";
+import { dressable as categories, findProduct, listNames, pic, type Dressable as Product } from "@/lib/catalogue";
 import { bridge } from "@/lib/bridge";
 import { useBag } from "@/components/Bag";
 import type { Stage } from "@/three";
 import { url } from "@/lib/base";
+import { deal, egp } from "@/lib/pricing";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 
@@ -29,7 +30,7 @@ const sameLook = (w: Record<string, Product>) => Object.keys(w).length === Objec
 const CLIP = "inset(-20% -5% 0% -5%)"; // the section title rises from, and drops behind, its own baseline
 
 export default function Look({ children }: { children?: ReactNode }) {
-  const { add, open: openBag } = useBag();
+  const { add, open: openBag, items } = useBag();
   const root = useRef<HTMLDivElement>(null), stageBox = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), heading = useRef<HTMLHeadingElement>(null);
   const stage = useRef<Stage | null>(null), want = useRef(false), busy = useRef(false), openRef = useRef(false), flyDelay = useRef(0);
   const [open, setOpen] = useState(false);
@@ -124,7 +125,8 @@ export default function Look({ children }: { children?: ReactNode }) {
     };
     window.addEventListener("keydown", key); document.addEventListener("click", click, true);
     // arriving from a product page ("/?with=<slug>#build"): the look starts wearing that piece, shown, not hidden under a layer
-    const hit = findProduct(new URLSearchParams(location.search).get("with") ?? "");
+    const found = findProduct(new URLSearchParams(location.search).get("with") ?? "");
+    const hit = found?.product.model ? { category: categories.find((c) => c.id === found.category.id)!, product: found.product as Product } : null;
     if (hit) setWorn((w) => {
       const n = { ...w, [hit.category.id]: hit.product };
       if (hit.product.model.kind === "top") for (const [k, p] of Object.entries(n)) if (p.model.kind === "outer") delete n[k];
@@ -162,6 +164,10 @@ export default function Look({ children }: { children?: ReactNode }) {
     openBag();
   };
   const count = `${wornList.length} ${wornList.length === 1 ? "piece" : "pieces"}`;
+  // the look's price with the offers applied: three pieces on is a Buy 2, get 1 free
+  const look = deal(wornList.map(({ product }) => ({ key: product.slug, price: product.price, was: product.was })));
+  // the piece that would complete a Buy 2, get 1: the first of a category the look doesn't wear yet
+  const missingPiece = categories.find((c) => !worn[c.id])?.products[0];
   const missing = wornList.filter(({ product }) => !sizes[product.slug]).map(({ product }) => `the ${product.name}`);
   const describe = wornList.length ? `${wornList.map((w) => `The ${w.product.name}`).join(" and ").replace(/ and The /g, " and the ")}, worn together` : "No pieces picked yet";
   const poster = state === "loading" || (state === "flat" && sameLook(worn));
@@ -190,7 +196,7 @@ export default function Look({ children }: { children?: ReactNode }) {
       {!open ? (
         <>
           <div key="note" className="vk-try__note" data-hero-part>
-            <p>Put the sample pieces on one outfit in 3D, turn it round, and add the whole look to your bag. Built from photographs of our own pieces.</p>
+            <p>Put the pieces on one outfit in 3D, turn it round, and add the whole look to your bag. Built from photographs of our own pieces.</p>
           </div>
           <div key="actions" className="vk-try__actions" data-hero-part>
             <button className="btn btn--primary" type="button" data-dress-cta onClick={() => go(true)}>Start a look</button>
@@ -221,7 +227,8 @@ export default function Look({ children }: { children?: ReactNode }) {
                             <button className="vk-tile" type="button" aria-pressed={on} aria-label={`${p.name}, ${p.fit}`} onClick={(e) => toggle(c.id, p, e.currentTarget)}>
                               <span className="vk-tile__pic"><img src={pic(p, "thumb")} alt="" width={480} height={480} decoding="async" /></span>
                               <span className="vk-tile__name">{p.name}</span>
-                              {on && <span className="vk-tile__on">On</span>}
+                              <span className="vk-tile__price">{egp(p.price)}</span>
+                              {on && <span className="vk-tile__on">{under?.product.slug === p.slug ? "Under" : "On"}</span>}
                             </button>
                           </li>
                         );
@@ -249,7 +256,7 @@ export default function Look({ children }: { children?: ReactNode }) {
                         </label>
                       ))}
                     </div>
-                    <p className="vk-sizes__note" id={note}>{miss ? <span className="vk-error">Pick a size for the {product.name}.</span> : category.sizing.note}</p>
+                    <p className="vk-sizes__note" id={note}>{category.sizing.note}</p>
                   </fieldset>
                   );
                 })}
@@ -262,14 +269,21 @@ export default function Look({ children }: { children?: ReactNode }) {
                   <div className="vk-fit__sum">
                     {wornList.length > 0 && <span className="vk-fit__thumbs" aria-hidden="true">{wornList.map(({ product }) => <span className="vk-thumb" key={product.slug}><img src={pic(product, "thumb")} alt="" width={480} height={480} /></span>)}</span>}
                     <p role="status">
-                      {wornList.length ? `Wearing ${count}.` : "Nothing on yet."}
+                      {wornList.length ? <>Wearing {count}: {egp(look.total)}{look.offerSaving > 0 && <> <s><span className="vk-sr">instead of </span>{egp(look.subtotal)}</s></>}.</> : "Nothing on yet."}
                       {outer && under ? ` The ${under.category.singular} sits under the ${outer.category.singular}.` : ""}
+                      {look.offerSaving > 0 && <span className="vk-fit__deal"> {look.groups[0].offer.name}: you save {egp(look.offerSaving)}.</span>}
+                      {wornList.length > 0 && look.next?.add === 1 && missingPiece && <span className="vk-fit__deal"> Add the {missingPiece.name} and the cheapest piece is free.</span>}
                     </p>
                   </div>
-                  <button className="btn btn--primary" type="button" disabled={!wornList.length} onClick={() => setStep("sizes")}>Pick sizes</button>
+                  <button className="btn btn--primary" type="button" disabled={!wornList.length} onClick={() => {
+                    // sizes already picked for these pieces (in the bag) are filled in
+                    setSizes((z) => { const n = { ...z }; for (const { product } of wornList) if (!n[product.slug]) { const hit = items.find((i) => i.slug === product.slug); if (hit) n[product.slug] = hit.size; } return n; });
+                    setStep("sizes");
+                  }}>Pick sizes</button>
                 </>
               ) : (
                 <>
+                  <p className="vk-fit__total">{count}: <b>{egp(look.total)}</b>{look.offerSaving > 0 && <> <s><span className="vk-sr">instead of </span>{egp(look.subtotal)}</s> with {look.groups.map((g) => g.offer.name.toLowerCase()).join(" and ")}</>}</p>
                   {error && missing.length > 0 && <p className="vk-error" role="alert">Pick a size for {listNames(missing)}.</p>}
                   <button className="btn btn--primary" type="button" onClick={buy}>Add {count} to bag</button>
                   <button className="vk-golink" type="button" onClick={() => setStep("dress")}>Change the look</button>

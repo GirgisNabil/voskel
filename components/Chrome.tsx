@@ -2,6 +2,8 @@ import { categories } from "@/lib/catalogue";
 import { BagButton } from "./Bag";
 import { url } from "@/lib/base";
 import { Logo } from "./Bits";
+import { offers } from "@/lib/pricing";
+import OfferSheet from "./OfferSheet";
 
 const links = [
   { href: "/shop/", label: "Shop all", id: "shop" },
@@ -13,8 +15,16 @@ const links = [
 export function Nav({ current }: { current?: string }) {
   return (
     <header className="nav vk-nav">
-      <div className="wrap nav__bar">
+      {/* the offers run through the whole shop as one printed strip; it opens how they work, it never leaves the page */}
+      <div className="wrap vk-bar">
         <a className="skip-link" href="#top">Skip to content</a>
+        <button className="vk-bar__btn" type="button" popoverTarget="vk-offers-sheet">
+          <span className="vk-bar__deal">{offers.map((o) => o.name).join(" · ")}<span className="vk-bar__mix"> · Mix anything</span></span>
+          <span className="vk-bar__how">How it works</span>
+        </button>
+      </div>
+      <OfferSheet />
+      <div className="wrap nav__bar">
         <a className="nav__logo" href={url("/")}><Logo name="horizontal" label="KAFI, home" /></a>
         <nav className="nav__links" aria-label="Main">
           {links.map((l) => (
@@ -53,7 +63,7 @@ export function Footer() {
               <li><a href={url("/#about")}>About KAFI</a></li>
             </ul>
           </nav>
-          <p className="vk-close__legal">&copy; 2026 KAFI, a casual and streetwear brand. Sample pieces; prices and checkout open at launch.</p>
+          <p className="vk-close__legal">&copy; 2026 KAFI, a casual and streetwear brand. Priced in Egyptian pounds; ordering opens at launch.</p>
         </div>
       </div>
     </footer>

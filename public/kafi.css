@@ -42,15 +42,9 @@ main > section.vk-auto { height: auto; min-height: 0; padding-block: calc(var(--
 main > section.vk-auto > .wrap { height: auto; }
 .vk-logo { display: block; height: auto; overflow: visible; }
 
-/* the motif: the woven K between two printed rules */
-.vk-motif { display: inline-flex; align-items: center; gap: 10px; vertical-align: middle; }
-.vk-motif::before, .vk-motif::after { content: ""; width: 26px; height: 2px; border-radius: 2px; background: currentColor; }
-.vk-motif .vk-logo { width: 40px; }
-
 /* ---------- controls ---------- */
 .btn { position: relative; isolation: isolate; height: 54px; padding-inline: 26px; border-radius: 8px; font: 800 21px/1 var(--font-street); text-transform: uppercase; letter-spacing: 0.04em;
   transition: transform 140ms var(--k-ease), background-color 140ms var(--k-ease); }
-/* the primary is printed twice: the Ink button, and a Clay block under it, off register; pressing it closes the gap */
 /* (inside the button's own stacking layer: the Ink block is ::before, the Clay block under it is ::after) */
 html[data-buttons] .btn--primary, html[data-buttons] .btn--primary:hover { background: transparent; color: var(--action-ink); }
 .btn--primary::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--action); }
@@ -303,10 +297,8 @@ main > section.vk-try > .wrap { height: auto; }
 .vk-size input:checked + span { background: var(--k-ink); color: var(--k-oat); }
 .vk-size input:focus-visible + span { outline: 3px solid var(--k-clay); outline-offset: -5px; }
 
-/* ---------- about (the kit's word-highlight moment) ---------- */
 /* About: one screen, the statement beside the brand-mark print */
 main > section.statement > .wrap { justify-content: center; gap: 28px; }
-.statement .vk-motif { align-self: flex-start; }
 .mo-wh__text { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3.3vw, 48px); line-height: 1.16; letter-spacing: -0.012em; max-width: 26ch; }
 .mo-wh strong { font-weight: 400; color: var(--k-clay); }
 
@@ -341,7 +333,6 @@ main > section.statement > .wrap { justify-content: center; gap: 28px; }
 .vk-fly { position: fixed; z-index: 60; width: 26px; height: 26px; border-radius: 50%; background: var(--k-clay); border: 2px solid var(--k-ink); pointer-events: none; }
 .vk-with { margin-top: 48px; padding-top: 22px; border-top: 3px solid var(--k-ink); display: grid; gap: 12px; justify-items: start; }
 .vk-with h2 { font-size: 34px; line-height: 1; }
-.vk-with h2 .vk-motif { margin-right: 12px; }
 .vk-with ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .vk-with li a { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; color: inherit; font-weight: 600; font-size: 17px; text-decoration: none; }
 .vk-with li a:hover span:last-child { text-decoration: underline 2px var(--k-clay); }
@@ -357,7 +348,6 @@ main > section.vk-product.vk-auto { padding-top: calc(var(--nav) + 28px); }
 .vk-bag__inner { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }
 .vk-bag__head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 3px solid var(--k-ink); }
 .vk-bag__head h2 { display: flex; align-items: center; gap: 12px; font-size: 36px; line-height: 1; }
-.vk-bag__mark { width: 40px; }
 .vk-bag__close { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
 .vk-bag__close:hover { background: var(--k-oat-deep); }
 .vk-bag__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
@@ -376,9 +366,6 @@ main > section.vk-product.vk-auto { padding-top: calc(var(--nav) + 28px); }
 .vk-bag__empty ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .vk-bag__foot { padding: 20px 24px 24px; border-top: 3px solid var(--k-ink); display: grid; gap: 16px; justify-items: start; }
 /* the launch note, printed twice like the primary button: an Oat label over a Mustard block, off register */
-.vk-bag__stamp { justify-self: stretch; padding: 14px 16px; border: 3px solid var(--k-ink); border-radius: 10px; background: var(--k-oat); box-shadow: 6px 6px 0 var(--k-mustard); }
-.vk-bag__stamp-h { font: 900 26px/1 var(--font-street); text-transform: uppercase; letter-spacing: 0.01em; }
-.vk-bag__stamp p:not(.vk-bag__stamp-h) { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--k-stone); }
 .vk-bag__more { display: grid; gap: 6px; }
 .vk-bag__more h3 { font-size: 22px; line-height: 1; letter-spacing: 0.04em; }
 .vk-bag__more ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
@@ -397,15 +384,11 @@ footer.closing.vk-close { --bg: var(--k-ink); --ink: var(--k-oat); --muted: #c9c
 footer.closing.vk-close { height: auto; min-height: 100svh; }
 footer.closing.vk-close > .wrap { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; height: auto; min-height: calc(100svh - var(--padt) - var(--padb)); }
 .vk-close__call { display: grid; gap: 22px; justify-items: start; flex: 1; align-content: center; }
-.vk-close__call .vk-motif [data-part="ink"] { fill: var(--k-oat); }
 .vk-close__call h2 { font-size: clamp(56px, 7.4vw, 116px); line-height: 0.88; max-width: 13ch; }
 .vk-close__act { display: grid; gap: 22px; justify-items: start; }
 .vk-close__call p { font-size: 19px; line-height: 1.55; max-width: 36ch; color: #e9e2d5; }
 @media (min-width: 900px) {
   .vk-close__call { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, 24px); align-items: end; justify-items: stretch; }
-  .vk-close__call > .vk-motif { grid-column: 1 / -1; justify-self: start; }
-  .vk-close__call h2 { grid-column: 1 / span 8; }
-  .vk-close__act { grid-column: 9 / -1; }
 }
 .vk-close__foot { display: grid; gap: 18px; padding-top: 24px; border-top: 2px solid #3a3733; }
 .vk-close__logo { display: block; width: 72px; }
@@ -452,7 +435,6 @@ main > section.statement > .wrap.vk-about { display: grid; align-content: center
   .vk-close__logo { width: 56px; }
 }
 
-/* ---------- a range of any size ---------- */
 /* New in: the newest pieces in a row that runs past the edge; arrows step it a card at a time */
 .vk-rail { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
 .vk-new .vk-rail { flex: 1 1 0; }
@@ -471,16 +453,9 @@ main > section.statement > .wrap.vk-about { display: grid; align-content: center
   .vk-new .vk-rail .vk-rail__list > li { flex-basis: 78%; }
   .vk-rail__step { display: none; }
 }
-/* shop: one shelf per category, its name and count over a grid of four */
-.vk-shelf { scroll-margin-top: calc(var(--nav) + 24px); }
-.vk-shelf + .vk-shelf { margin-top: clamp(40px, 5vw, 64px); }
-.vk-shelf h2 { margin-bottom: 18px; font: 900 clamp(36px, 3.4vw, 52px)/0.95 var(--font-street); text-transform: uppercase; letter-spacing: 0.01em; }
-.vk-shelf h2 span { margin-left: 6px; color: var(--k-stone); font-weight: 800; }
-.vk-shop .vk-shelf .vk-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 /* the builder's rows hold a whole category: smaller tiles on desktop so two and a bit show, and the row reads as scrollable */
 @media (min-width: 900px) { .vk-cat ul { grid-auto-columns: 128px; } .vk-tile__pic { height: clamp(72px, 9svh, 104px); } }
 
-/* ---------- critique pass 2 ---------- */
 /* phone hero: the garment bigger, the stamp moved off it onto the sun, the hood kept inside the arch */
 @media (max-width: 899px) {
   .vk-print { height: 41svh; }
@@ -520,9 +495,7 @@ html .mo-wh strong .mo-w.is-on, html .mo-wh.is-done strong { color: var(--k-clay
 .vk-shop .vk-pagehead { grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 32px; gap: 10px 32px; padding-bottom: 18px; margin-bottom: 0; }
 .vk-shop .vk-pagehead p { font-size: 17px; max-width: 40ch; justify-self: end; text-align: right; }
 .vk-chips--shelves { position: sticky; top: calc(var(--nav) + 6px); z-index: 5; margin: 0 0 20px; padding: 14px 0; background: var(--k-paper), var(--k-oat); border-bottom: 2px solid var(--k-ink); }
-.vk-chips--shelves a span { margin-left: 6px; opacity: .7; }
 .vk-chips--shelves a[aria-current] { background: var(--k-ink); color: var(--k-oat); }
-.vk-shop .vk-shelf { scroll-margin-top: calc(var(--nav) + 90px); }
 @media (max-width: 899px) {
   .vk-shop .vk-pagehead { grid-template-columns: 1fr; }
   .vk-shop .vk-pagehead p { justify-self: start; text-align: left; }
@@ -576,8 +549,6 @@ html .mo-wh strong .mo-w.is-on, html .mo-wh.is-done strong { color: var(--k-clay
 /* the close: both columns start at the top; the second on the page's shared column line */
 @media (min-width: 900px) {
   .vk-close__call { align-items: start; }
-  .vk-close__call h2 { grid-column: 1 / span 7; }
-  .vk-close__act { grid-column: 8 / -1; padding-top: 10px; }
 }
 /* phone: headings step down by level under the 44px hero headline */
 @media (max-width: 899px) {
@@ -588,13 +559,10 @@ html .mo-wh strong .mo-w.is-on, html .mo-wh.is-done strong { color: var(--k-clay
 .vk-rail__step p { margin-right: auto; }
 @media (min-width: 900px) { .vk-close__act { padding-top: 0; } }
 /* the close shares the page's one split with About: words in columns 1 to 8, the line and button from column 9 */
-@media (min-width: 900px) {
-  .vk-close__call h2 { grid-column: 1 / span 8; max-width: none; }
-  .vk-close__act { grid-column: 9 / -1; }
-}
+
 /* one split for the page: every right column starts on column 8 (About's mark, the close's line and button) */
 @media (min-width: 900px) {
-  .vk-close__call h2 { grid-column: 1 / span 7; }
+  .vk-close__call h2 { grid-column: 1 / span 7; max-width: none; }
   .vk-close__act { grid-column: 8 / -1; }
   .vk-mark { grid-column: 8 / -1; max-height: none; width: min(100%, 60svh); justify-self: start; }
 }
@@ -603,3 +571,302 @@ html .mo-wh strong .mo-w.is-on, html .mo-wh.is-done strong { color: var(--k-clay
 .vk-rail__view { display: flex; flex-direction: column; min-height: 0; }
 .vk-new .vk-rail__view { flex: 1 1 0; }
 @media (min-width: 900px) { .vk-rail__view { overflow: clip; overflow-clip-margin: 10px; } }
+
+/* a price: now in the street cut; on sale, the old price struck in Stone and a Mustard stamp */
+.vk-price { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.vk-price__now { font: 800 22px/1 var(--font-street); letter-spacing: 0.02em; color: var(--k-ink); white-space: nowrap; }
+.vk-price__was { font: 600 16px/1 var(--font-text); color: var(--k-stone); text-decoration: line-through 2px var(--k-ink); white-space: nowrap; }
+.vk-price__off, .vk-card__sale, .vk-bag__free {
+  display: inline-block; padding: 5px 8px 4px; border-radius: 6px; background: var(--k-mustard); color: var(--k-ink); border: 2px solid var(--k-ink);
+  font: 800 16px/1 var(--font-street); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.vk-price--sm .vk-price__now { font-size: 18px; }
+.vk-price--sm .vk-price__was { font-size: 14px; }
+.vk-price--lg .vk-price__now { font-size: clamp(36px, 3.4vw, 48px); }
+.vk-price--lg .vk-price__was { font-size: 20px; }
+/* cards: the price leads the foot; a sale stamps the print */
+.vk-card__foot .vk-price__now { font-size: 24px; }
+.vk-card__fit { font-weight: 500; color: var(--k-stone); }
+.vk-card__sale { position: absolute; z-index: 2; top: 10px; left: 10px; font-size: 20px; padding: 6px 10px 5px; }
+/* product page */
+.vk-product__price { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; }
+
+/* bag: each line's price and free stamp; the sums; the nudge to the next free piece */
+.vk-bag__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vk-bag__free { font-size: 14px; padding: 3px 6px 2px; }
+.vk-bag__nudge { font-size: 16px; line-height: 1.45; font-weight: 600; }
+.vk-bag__nudge .vk-golink { display: inline-flex; min-height: 0; font-size: 16px; }
+.vk-bag__sum { justify-self: stretch; display: grid; gap: 6px; margin: 0; }
+.vk-bag__sum > div { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
+.vk-bag__sum dt { color: var(--k-stone); }
+.vk-bag__sum dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vk-bag__offer dt, .vk-bag__offer dd { color: var(--k-ink); font-weight: 700; }
+.vk-bag__total { margin-top: 4px; padding-top: 10px; border-top: 3px solid var(--k-ink); align-items: baseline; }
+.vk-bag__total dt, .vk-bag__total dd { color: var(--k-ink); font: 900 30px/1 var(--font-street); text-transform: uppercase; letter-spacing: 0.01em; }
+.vk-bag__foot { gap: 14px; }
+.vk-bag__more a span:last-child { line-height: 1.3; }
+/* builder: the look's deal under its count */
+.vk-fit__deal { display: block; margin-top: 4px; font-weight: 700; }
+
+/* the carousel's window never widens the page: on a phone the row scrolls inside it */
+.vk-rail, .vk-rail__view, .vk-rail__list { min-width: 0; }
+
+/* screen-reader text is positioned: anchor it inside its card and its scroller, so it never widens the page */
+.vk-card, .vk-rail__list, .vk-price { position: relative; }
+/* narrow phones: the hero print fits the width as well as the height; the builder's still never spills past its arch */
+@media (max-width: 899px) { .vk-print { height: auto; width: min(100%, calc(41svh * 0.8)); } }
+.vk-look__stage { overflow: clip; overflow-clip-margin: 12px; }
+main > section.hero.vk-hero { overflow-x: clip; }
+/* tickets: the deal line under heading size; the worked sum under the pieces */
+
+/* ---------- worn photographs: printed inside the pigment arch, a margin of pigment round them ---------- */
+.vk-card__print[data-shot="worn"] img { left: 6%; top: 5%; width: 88%; height: 90%; object-fit: cover; object-position: 50% 22%; border-radius: 999px 999px 10px 10px; }
+.vk-mini__pic[data-shot="worn"] img { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; object-position: 50% 20%; border-radius: 10px 14px 8px 14px; }
+.vk-view__frame[data-shot="worn"] .vk-view__img { left: 10%; top: 7%; width: 80%; height: 90%; object-fit: cover; object-position: 50% 22%; border-radius: 999px 999px 12px 12px; }
+
+/* a long kind ("sweatpant", "sweatshirt", "tracksuit") steps down so it stays inside the stamp */
+.vk-seal b[data-long] { font-size: 21px; }
+@media (max-width: 899px) { .vk-seal b[data-long] { font-size: 16px; } }
+
+/* the offers bar: the top strip of the nav, Oat on Ink; the nav grows by its height so every section keeps its spacing */
+:root { --bar: 30px; --nav: calc(72px + var(--bar)); }
+@media (max-width: 639px) { :root { --nav: calc(56px + var(--bar)); } }
+.nav.vk-nav { display: flex; flex-direction: column; }
+.nav.vk-nav > .nav__bar { height: auto; flex: 1 1 0; min-height: 0; }
+.vk-bar { flex: none; width: 100%; height: var(--bar); display: flex; justify-content: center; align-items: center; gap: 16px; padding: 0 var(--gut); border: 0; background: var(--k-ink); color: var(--k-oat);
+  cursor: pointer; font: 800 15px/1 var(--font-street); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+.vk-bar__how { text-decoration: underline 2px var(--k-mustard); text-underline-offset: 4px; }
+.vk-bar:hover .vk-bar__how { text-decoration-color: var(--k-oat); }
+.vk-bar:focus-visible { outline: 3px solid var(--k-mustard); outline-offset: -3px; }
+@media (max-width: 639px) { .vk-bar { gap: 10px; font-size: 14px; letter-spacing: 0.03em; } .vk-bar__deal { overflow: hidden; text-overflow: ellipsis; } }
+/* how the offers work: a small printed sheet under the bar */
+.vk-sheet { position: fixed; inset: calc(var(--nav) + 12px) auto auto 50%; transform: translateX(-50%); margin: 0; width: min(calc(100vw - 32px), 460px); padding: 22px 24px 24px;
+  border: 3px solid var(--k-ink); border-radius: 14px; background: var(--k-paper), var(--k-oat); color: var(--k-ink); }
+.vk-sheet::backdrop { background: rgba(27, 26, 24, .4); }
+.vk-sheet h2 { font: 900 30px/1 var(--font-street); text-transform: uppercase; letter-spacing: 0.01em; }
+.vk-sheet ul { list-style: none; margin: 14px 0 18px; padding: 0; display: grid; gap: 10px; }
+.vk-sheet li { font-size: 16px; line-height: 1.45; padding-top: 10px; border-top: 2px dashed var(--k-ink); }
+.vk-sheet li b { font-weight: 700; }
+
+/* the offer tile in the shop grid: a ticket the size of a card, printed over a Mustard block, opening the same sheet */
+.vk-offertile { position: relative; isolation: isolate; display: block; width: 100%; height: 100%; min-height: 320px; padding: 0; border: 0; background: none; color: var(--k-ink); font: inherit; text-align: left; cursor: pointer; }
+.vk-offertile__block { position: absolute; z-index: -1; inset: 8px 0 0 8px; border-radius: 12px; background: var(--k-mustard); }
+.vk-offertile__face { position: absolute; inset: 0 8px 8px 0; display: grid; align-content: center; gap: 14px; padding: 24px; border: 3px solid var(--k-ink); border-radius: 12px;
+  background: var(--k-paper), var(--k-oat); transition: transform 160ms var(--k-ease); }
+.vk-offertile:hover .vk-offertile__face { transform: translate(3px, 3px); }
+.vk-offertile__deal { font: 900 clamp(34px, 3vw, 46px)/0.95 var(--font-street); text-transform: uppercase; letter-spacing: 0.01em; }
+.vk-offertile__deal + .vk-offertile__deal { padding-top: 12px; border-top: 3px dashed var(--k-ink); }
+.vk-offertile__how { font-size: 16px; line-height: 1.45; }
+
+/* the offers under a price: one plain line */
+.vk-offernote { margin-top: 10px; font-size: 15px; line-height: 1.45; font-weight: 600; }
+
+/* the hero leads with a worn photograph, printed inside its arch with a margin of pigment round it */
+.vk-print[data-shot="worn"] .vk-print__piece { left: 12%; top: 17%; width: 76%; height: 80%; object-fit: cover; object-position: 50% 22%; border-radius: 999px 999px 12px 12px; }
+.vk-print[data-shot="worn"]:hover .vk-print__piece { transform: none; }
+/* the seal always prints on top of the photograph */
+.vk-print .vk-seal, .vk-product__print .vk-seal { z-index: 3; }
+
+/* every card's name band holds two lines, so the arches line up across a row */
+.vk-cards .vk-card__band { min-height: 76px; }
+.vk-new .vk-rail .vk-card__band { min-height: 76px; }
+
+/* shop: one grid of four; the chips jump to each category's first card */
+.vk-shop__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.vk-shop__grid > li[id] { scroll-margin-top: calc(var(--nav) + 96px); }
+.vk-shop .vk-shop__grid .vk-card__print { aspect-ratio: 1 / 1.05; flex: none; }
+@media (max-width: 899px) {
+  /* two cards a row: the name on Oat under a pigment edge (small Ink type on Clay fails contrast), price, no fit line */
+  .vk-shop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vk-shop__grid .vk-card__band { min-height: 0; padding: 8px 10px; background: var(--k-oat); border-top: 8px solid var(--pig); }
+  .vk-shop__grid .vk-card__name { font-size: 18px; }
+  .vk-shop__grid .vk-card__print { margin: 10px 10px 4px; }
+  .vk-shop__grid .vk-card__foot { padding: 8px 10px 12px; }
+  .vk-shop__grid .vk-card__foot .vk-price__now { font-size: 20px; }
+  .vk-shop__grid .vk-card__fit { display: none; }
+  .vk-shop__grid .vk-card__sale { font-size: 15px; padding: 4px 7px 3px; top: 6px; left: 6px; }
+  .vk-shop__grid .vk-offertile { min-height: 0; }
+  .vk-shop__grid .vk-offertile__face { padding: 14px; gap: 10px; }
+  .vk-shop__grid .vk-offertile__deal { font-size: 26px; }
+  .vk-shop__grid .vk-offertile__how { font-size: 14px; }
+  /* the chip row fades at the edge, so a cut chip reads as "more this way" */
+  .vk-chips--shelves { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+}
+
+/* product page: the picture column stays in view while the info scrolls */
+@media (min-width: 900px) { .vk-product__print { position: sticky; top: calc(var(--nav) + 24px); align-self: start; } .vk-view { position: static; } }
+
+/* bag: the deal row, the sums and one honest line, in about 200px */
+.vk-bag__foot { gap: 12px; padding: 14px 24px 18px; }
+.vk-bag__deal { display: grid; gap: 8px; justify-self: stretch; }
+.vk-bag__slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.vk-bag__slots li { position: relative; width: 38px; height: 44px; border: 2px solid var(--k-ink); border-radius: 6px; background: var(--k-oat-deep); display: grid; place-items: center; overflow: hidden; }
+.vk-bag__slots img { width: 100%; height: 100%; object-fit: cover; }
+.vk-bag__slots li[data-free] { background: var(--k-mustard); }
+.vk-bag__slots li[data-free] img { opacity: .45; }
+.vk-bag__slots li span { position: absolute; inset: auto 0 2px; text-align: center; font: 800 14px/1 var(--font-street); text-transform: uppercase; }
+.vk-bag__slots .vk-bag__slot-empty { border-style: dashed; background: none; color: var(--k-stone); font: 800 20px/1 var(--font-street); }
+.vk-bag__slots .vk-bag__more-n { font: 800 15px/1 var(--font-street); }
+.vk-bag__nudge { font-size: 15px; line-height: 1.4; }
+.vk-bag__sum { gap: 3px; }
+.vk-bag__sum > div { font-size: 15px; }
+.vk-bag__total { padding-top: 8px; }
+.vk-bag__total dt, .vk-bag__total dd { font-size: 26px; }
+.vk-bag__note { font-size: 14px; line-height: 1.4; color: var(--k-stone); }
+
+/* builder: each tile's price; the look's total on the size step */
+.vk-tile__price { padding: 0 10px; font: 800 17px/1 var(--font-street); letter-spacing: 0.02em; }
+.vk-fit__total { font-size: 16px; font-weight: 600; }
+.vk-fit__total b { font: 800 22px/1 var(--font-street); letter-spacing: 0.02em; }
+/* the shop grid beats the older shop card rule; four across on desktop, two on a phone */
+.vk-shop .vk-cards.vk-shop__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+@media (max-width: 899px) { .vk-shop .vk-cards.vk-shop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+/* the bar on a phone: the two deals only */
+@media (max-width: 639px) { .vk-bar__mix { display: none; } }
+/* the bag's deal row: the squares and the nudge side by side when there's room */
+@media (min-width: 420px) { .vk-bag__deal { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; } }
+/* the close is one screen under the taller nav (the offers bar is part of it) */
+footer.closing.vk-close > .wrap { min-height: calc(100svh - var(--padt) - var(--padb) - var(--bar)); }
+/* the bar is a full-width Ink ground; its button sits inside the page margins; on a phone it is a 44px tap target */
+.vk-bar { cursor: default; }
+.vk-bar__btn { display: inline-flex; align-items: center; justify-content: center; gap: inherit; max-width: 100%; height: 100%; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.vk-bar__btn:hover .vk-bar__how { text-decoration-color: var(--k-oat); }
+.vk-bar__btn:focus-visible { outline: 3px solid var(--k-mustard); outline-offset: -3px; }
+@media (max-width: 639px) { :root { --bar: 44px; } .vk-bar__btn { min-height: 44px; } }
+@media (max-width: 639px) {
+  .vk-close__call h2 { font-size: 36px; }
+  main > section.vk-try:not([data-view]) { padding-top: calc(var(--nav) + 14px); padding-bottom: 40px; }
+}
+/* the bar's Ink ground is the nav's own top band (a background layer), not a painted shadow */
+.nav.vk-nav { background: linear-gradient(var(--k-ink), var(--k-ink)) top / 100% var(--bar) no-repeat, var(--k-paper), var(--k-oat); }
+/* the bar's box is the page's container, like every other row */
+.nav.vk-nav > .wrap.vk-bar { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; padding: 0; }
+
+/* the kit pads every section by --padt under a 72 / 56px nav; the offers bar adds its height to both */
+:root { --padt: calc(120px + var(--bar)); }
+@media (max-width: 639px) { :root { --padt: calc(96px + var(--bar)); } }
+/* the hero sells its sale: a −% stamp on the print; the seal carries the old price struck */
+.vk-print__sale { position: absolute; z-index: 3; left: 3%; top: 15%; padding: 6px 10px 5px; border-radius: 6px; border: 2px solid var(--k-ink); background: var(--k-mustard); color: var(--k-ink);
+  font: 800 24px/1 var(--font-street); letter-spacing: 0.04em; }
+.vk-seal s { display: block; margin-top: 3px; font: 700 14px/1 var(--font-text); letter-spacing: 0; text-transform: none; color: #d8d2c6; text-decoration: line-through 1.5px; }
+/* the side prints: the price on its own line, never split */
+.vk-mini__fit { display: block; }
+.vk-mini .vk-price { margin-top: 6px; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .vk-mini__name { font-size: 19px; }
+  .vk-mini__pic { width: 96px; height: 116px; }
+  .vk-seal { width: 100px; height: 100px; font-size: 14px; } .vk-seal b { font-size: 24px; }
+  .vk-hero__actions .btn { padding-inline: 16px; font-size: 19px; }
+}
+@media (max-width: 899px) { .vk-print__sale { font-size: 18px; top: 12%; } }
+/* About ends on a way to the drop */
+.vk-about__go { grid-column: 1 / span 7; justify-self: start; }
+
+/* shop: the chip bar meets the nav with no gap; its fade never eats the double rule */
+.vk-chips--shelves { top: var(--nav); padding-top: 20px; }
+@media (max-width: 899px) {
+  .vk-chips--shelves { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent), linear-gradient(#000, #000); mask-image: linear-gradient(90deg, #000 80%, transparent), linear-gradient(#000, #000);
+    -webkit-mask-size: 100% calc(100% - 8px), 100% 8px; mask-size: 100% calc(100% - 8px), 100% 8px; -webkit-mask-position: top, bottom; mask-position: top, bottom; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+}
+/* the offers as one full-width ticket row in the grid */
+.vk-shop__grid > .vk-offertile-li { grid-column: 1 / -1; }
+.vk-offertile { min-height: 0; height: auto; }
+.vk-offertile__face { position: relative; inset: auto; margin: 0 8px 8px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px 32px; padding: 22px 28px; }
+.vk-offertile__deals { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.vk-offertile__deal { font-size: clamp(30px, 3vw, 44px); white-space: nowrap; }
+.vk-offertile__deal + .vk-offertile__deal { padding: 0 0 0 22px; border-top: 0; border-left: 3px dashed var(--k-ink); }
+.vk-offertile__how { font-size: 16px; line-height: 1.5; }
+.vk-offertile__how b { font: 800 22px/1 var(--font-street); letter-spacing: 0.02em; }
+.vk-offertile__how s { color: var(--k-stone); }
+.vk-offertile__how .vk-golink { display: inline-flex; min-height: 0; }
+@media (max-width: 899px) {
+  .vk-offertile__face { grid-template-columns: 1fr; padding: 16px 18px; }
+  .vk-shop__grid .vk-offertile__deal { font-size: 26px; }
+  .vk-offertile__deal + .vk-offertile__deal { padding: 0; border-left: 0; }
+}
+
+/* product page: the seal off the garment; bigger thumbs; the offer line kept short; the confirmation in Ink */
+.vk-product__print .vk-seal { top: 2%; bottom: auto; right: 0; }
+.vk-with .vk-thumb { width: 64px; height: 64px; }
+.vk-with li a > span:last-child { line-height: 1.3; }
+.vk-offernote { max-width: 44ch; text-wrap: pretty; }
+.vk-note[data-added] { color: var(--k-ink); font-weight: 600; }
+/* an old price: struck in a thin Stone line, so the digits stay readable at small sizes */
+.vk-price__was { text-decoration: line-through 1.5px var(--k-stone); }
+
+/* bag */
+.vk-bag__meta[data-free] s { text-decoration: line-through 1.5px var(--k-stone); }
+.vk-bag__meta[data-free] .vk-price__now { color: var(--k-stone); }
+.vk-bag__saved { justify-self: start; padding: 5px 8px 4px; border-radius: 6px; background: var(--k-mustard); color: var(--k-ink); border: 2px solid var(--k-ink); font: 800 16px/1 var(--font-street); text-transform: uppercase; letter-spacing: 0.06em; }
+.vk-bag__total dd { display: flex; align-items: baseline; gap: 10px; }
+.vk-bag__total dd s { font: 600 15px/1 var(--font-text); color: var(--k-stone); text-transform: none; text-decoration: line-through 1.5px var(--k-stone); }
+.vk-bag__end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; justify-self: stretch; }
+.vk-bag__end .btn { height: 44px; padding-inline: 16px; font-size: 17px; }
+.vk-bag__end .vk-bag__note { flex: 1 1 180px; }
+/* the free square: the photo stays clear, a Mustard band names it */
+.vk-bag__slots li[data-free] img { opacity: 1; }
+.vk-bag__slots li span { inset: auto 0 0; padding: 2px 0 1px; background: var(--k-mustard); border-top: 2px solid var(--k-ink); }
+.vk-bag__body > :last-child { margin-bottom: 0; }
+@media (max-width: 479px) {
+  .vk-bag { border-left: 0; }
+  .vk-bag__slots li { width: 32px; height: 38px; }
+  .vk-bag__slots li span { font-size: 14px; }
+  .vk-bag__sum > div { font-size: 14px; }
+  .vk-bag__total dt, .vk-bag__total dd { font-size: 22px; }
+  .vk-bag__foot { gap: 10px; padding: 12px 18px 14px; }
+}
+
+/* offers sheet: a worked example and a way on */
+.vk-sheet h2 { outline: none; }
+.vk-sheet__eg { margin: -6px 0 16px; font-size: 16px; line-height: 1.45; }
+.vk-sheet__eg b { font: 800 22px/1 var(--font-street); letter-spacing: 0.02em; }
+.vk-sheet__eg s { color: var(--k-stone); text-decoration: line-through 1.5px var(--k-stone); }
+.vk-sheet__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+/* builder: wider tiles (one per category) with names that wrap; the phone stage a little shorter so the tile prices clear the buy bar */
+@media (min-width: 900px) { .vk-cat ul { grid-auto-columns: minmax(150px, 1fr); } .vk-tile__name { white-space: normal; } }
+@media (max-width: 899px) { [data-view="fitting"] .vk-look__stage { height: 34svh; } }
+/* a price never splits across lines */
+.vk-sheet__eg b, .vk-sheet__eg s, .vk-offertile__how b, .vk-offertile__how s, .vk-fit__total b, .vk-fit__total s, .vk-fit__sum s { white-space: nowrap; }
+/* About keeps one screen: the link sits under the statement, beside the mark */
+@media (min-width: 900px) {
+  main > section.statement > .wrap.vk-about { row-gap: 22px; }
+  .vk-about .mo-wh__text { grid-row: 1; align-self: end; }
+  .vk-about__go { grid-row: 2; align-self: start; }
+  .vk-mark { grid-row: 1 / span 2; align-self: center; width: min(100%, 52svh); }
+}
+@media (max-width: 899px) { main > section.statement > .wrap.vk-about { gap: 20px; } .vk-mark { width: min(48%, 190px); } .mo-wh__text { font-size: 25px; } }
+/* the phone hero and close under the taller nav */
+@media (max-width: 639px) {
+  .vk-print { width: min(100%, calc(36svh * 0.8)); }
+  footer.closing.vk-close > .wrap { gap: 18px; }
+  .vk-close__call { gap: 12px; }
+  .vk-close__call h2 { font-size: 32px; }
+  .vk-close__foot { gap: 8px; padding-top: 14px; }
+}
+@media (max-width: 639px) { .vk-close__logo { width: 44px; } .vk-close__call p { font-size: 16px; } }
+
+/* New in: the pictures never squash. Each print keeps its own shape (a square arch on desktop, 4:5 on a phone); the
+   section is at least one screen and grows on a short screen instead of crushing the clothes into a strip */
+main > section#new.vk-new { height: auto; min-height: 100svh; }
+main > section#new.vk-new > .wrap { height: auto; }
+.vk-new .vk-rail, .vk-new .vk-rail__view, .vk-new .vk-rail .vk-rail__list { flex: none; }
+.vk-new .vk-rail .vk-rail__list > li { height: auto; }
+.vk-new .vk-card__print { flex: none; min-height: 0; aspect-ratio: 1 / 1; }
+@media (max-width: 899px) {
+  main > section#new.vk-new .vk-cards.fill { flex: none; }
+  .vk-new .vk-card__print { aspect-ratio: 4 / 5; }
+}
+/* desktop: the arrows ride the row's edges, over the cards' middle, like a carousel; the page count stays for screen readers */
+@media (min-width: 900px) {
+  .vk-new .vk-rail { position: relative; gap: 0; }
+  .vk-new .vk-rail__step { position: absolute; inset: 0; pointer-events: none; }
+  .vk-new .vk-rail__step p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vk-new .vk-rail__step button { position: absolute; top: 46%; pointer-events: auto; width: 52px; height: 52px; background: var(--k-oat); box-shadow: 0 0 0 3px var(--k-oat); }
+  .vk-new .vk-rail__step button:first-of-type { left: 12px; }
+  .vk-new .vk-rail__step button:last-of-type { right: 12px; }
+  .vk-new .vk-rail__step button[disabled] { opacity: 0; pointer-events: none; }
+  .vk-new .vk-card__band { min-height: 64px; }
+  .vk-new .vk-head { margin-bottom: 24px; }
+}
+@media (max-width: 899px) { .vk-new .vk-head { margin-bottom: 16px; } .vk-new .vk-card__band { min-height: 0; } }
+@media (min-width: 900px) { .vk-new .vk-card__print { margin-top: 12px; } .vk-new .vk-card__foot { padding-top: 8px; padding-bottom: 10px; } }

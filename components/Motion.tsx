@@ -42,12 +42,14 @@ export default function Motion({ children }: { children: ReactNode }) {
       if (print) {
         const L = (sel: string) => print.querySelector(sel);
         bridge.intro = gsap.timeline({ delay: 0.15, defaults: { ease: "power3.out" } })
-          .from(L(".vk-print__sun"), { scale: 0.6, autoAlpha: 0, duration: 0.8 }, 0)
-          .from(L(".vk-print__arch"), { autoAlpha: 0, x: -18, y: 10, duration: 0.7 }, 0.15)
-          .from(L(".vk-print__key"), { autoAlpha: 0, x: 14, y: -12, duration: 0.6, ease: "back.out(1.4)" }, 0.45)
-          .from(L(".vk-print__piece"), { autoAlpha: 0, y: 26, duration: 0.8 }, 0.55)
-          .from(L(".vk-seal"), { autoAlpha: 0, scale: 1.35, rotate: -24, duration: 0.45, ease: "power4.out" }, 1.05)
-          .from(hero!.querySelectorAll(".vk-hero__side li"), { autoAlpha: 0, x: 16, duration: 0.6, stagger: 0.09 }, 0.8);
+          // explicit from→to, each handing the element back to its CSS when done (a bare .from() re-reads a
+          // half-run state when the effect runs twice, and the print was left hanging off its arch)
+          .fromTo(L(".vk-print__sun"), { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, clearProps: "transform,opacity,visibility" }, 0)
+          .fromTo(L(".vk-print__arch"), { autoAlpha: 0, x: -18, y: 10 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.7, clearProps: "transform,opacity,visibility" }, 0.15)
+          .fromTo(L(".vk-print__key"), { autoAlpha: 0, x: 21, y: -19 }, { autoAlpha: 1, x: 7, y: -7, duration: 0.6, ease: "back.out(1.4)", clearProps: "transform,opacity,visibility" }, 0.45)
+          .fromTo(L(".vk-print__piece"), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.8, clearProps: "transform,opacity,visibility" }, 0.55)
+          .fromTo(L(".vk-seal"), { autoAlpha: 0, scale: 1.35, rotate: -24 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 0.45, ease: "power4.out", clearProps: "transform,opacity,visibility" }, 1.05)
+          .fromTo(hero!.querySelectorAll(".vk-hero__side li"), { autoAlpha: 0, x: 16 }, { autoAlpha: 1, x: 0, duration: 0.6, stagger: 0.09, clearProps: "transform,opacity,visibility" }, 0.8);
       }
 
       // --- inner pages: the title rises and the pictures open ---

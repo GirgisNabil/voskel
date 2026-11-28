@@ -19,6 +19,7 @@ export default function ProductView({ product }: { product: Product }) {
     import("@/three").then(async ({ Stage }) => {
       if (dead || !canvas.current) return;
       const s = (stage.current = new Stage(canvas.current, { shadow: 0.2 }));
+      if (!product.model) return;
       const piece = { slug: product.slug, ...product.model };
       s.motion = false; s.autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       s.solo(piece); await s.setWorn([piece]);
@@ -27,23 +28,26 @@ export default function ProductView({ product }: { product: Product }) {
   }, [view, product]);
   useEffect(() => () => { stage.current?.dispose(); stage.current = null; }, []);
 
-  const tabs: { id: View; label: string }[] = [{ id: "front", label: "Front" }, { id: "back", label: "Back" }, ...(gl && !failed ? [{ id: "turn" as View, label: "Turn it" }] : [])];
+  // the views this piece has: its front, a back photograph if there is one, and the 3D model if it has one
+  const tabs: { id: View; label: string }[] = [{ id: "front", label: "Front" }, ...(product.back ? [{ id: "back" as View, label: "Back" }] : []), ...(product.model && gl && !failed ? [{ id: "turn" as View, label: "Turn it" }] : [])];
   return (
     <div className="vk-view">
-      <div className="vk-view__frame" data-view={view}>
-        <img className="vk-view__img" data-on={view === "front" ? "" : undefined} src={pic(product, "front")} width={product.front.w} height={product.front.h} alt={`${product.name}, seen from the front`} fetchPriority="high" />
-        <img className="vk-view__img" data-on={view === "back" ? "" : undefined} src={pic(product, "back")} width={product.back.w} height={product.back.h} alt={`${product.name}, seen from the back`} loading="lazy" />
+      <div className="vk-view__frame" data-view={view} data-shot={product.shot}>
+        <img className="vk-view__img" data-on={view === "front" ? "" : undefined} src={pic(product, "front")} width={product.front.w} height={product.front.h} alt={`${product.name}, seen from the front`} fetchPriority="high" style={product.focus ? { objectPosition: product.focus } : undefined} />
+        {product.back && <img className="vk-view__img" data-on={view === "back" ? "" : undefined} src={pic(product, "back")} width={product.back.w} height={product.back.h} alt={product.close?.alt ?? `${product.name}, seen from the back`} loading="lazy" />}
         <canvas ref={canvas} hidden={view !== "turn"} role="img" aria-label={`${product.name} as a 3D model. Drag to turn it.`} />
       </div>
-      <div className="vk-view__tabs" role="group" aria-label="Views">
-        {tabs.map((t) => (
-          <button key={t.id} type="button" aria-pressed={view === t.id} onClick={() => setView(t.id)}>
-            {t.id !== "turn" ? <img src={pic(product, t.id as "front" | "back")} alt="" width={64} height={64} />
-              : <span className="vk-view__spin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 3.5v4.6h-4.6" /></svg></span>}
-            <span>{t.label}</span>
-          </button>
-        ))}
-      </div>
+      {tabs.length > 1 && (
+        <div className="vk-view__tabs" role="group" aria-label="Views">
+          {tabs.map((t) => (
+            <button key={t.id} type="button" aria-pressed={view === t.id} onClick={() => setView(t.id)}>
+              {t.id !== "turn" ? <img src={pic(product, t.id as "front" | "back")} alt="" width={64} height={64} />
+                : <span className="vk-view__spin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 3.5v4.6h-4.6" /></svg></span>}
+              <span>{t.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

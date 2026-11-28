@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import { pic, pigmentOf, type Category, type Product } from "@/lib/catalogue";
 import { url } from "@/lib/base";
+import { egp, percentOff } from "@/lib/pricing";
+import { Price } from "./Price";
 import { logo, type LogoName, type Part } from "@/lib/logo";
 
 // The brand's four colours, as the kit names them. Ink is the warm black of the upright thread.
@@ -30,12 +32,6 @@ export function Logo({ name, tone = "light", label, className, style }: { name: 
   );
 }
 
-/** The page's one ornament, as a woodblock print has its folk motif: the woven K, small, between two
- *  printed rules. Decoration only. */
-export function Motif({ className }: { className?: string }) {
-  return <span className={`vk-motif ${className ?? ""}`} aria-hidden="true"><Logo name="symbolSmall" /></span>;
-}
-
 export function Arrow() {
   return (
     <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -44,21 +40,24 @@ export function Arrow() {
 
 /** A piece as it is shown everywhere it can be picked: a framed print. A pigment band names it, its
  *  own photograph sits on a flat block of the same pigment with the Ink keyblock a hair off-register,
- *  and its fit and sizes read under it. Pieces are samples until the range is produced. */
-export function PieceCard({ product, category, eager, showCategory = true }: { product: Product; category: Category; eager?: boolean; showCategory?: boolean }) {
+ *  and its fit and sizes read under it. Prices are in Egyptian pounds. */
+export function PieceCard({ product, category, eager, showCategory = true, footKind = false }: { product: Product; category: Category; eager?: boolean; showCategory?: boolean; footKind?: boolean }) {
   const pigment = pigmentOf(product);
   const first = product.sizes[0], last = product.sizes[product.sizes.length - 1];
-  // the link reads once, in order: name, kind, fit, sizes (the visible parts would repeat the name)
+  const off = percentOff(product.price, product.was);
+  // the link reads once, in order: name, kind, price, fit, sizes (the visible parts would repeat the name)
+  const said = `${product.name}, ${category.singular}. ${egp(product.price)}${off ? `, was ${egp(product.was!)}, ${off}% off` : ""}. ${product.fit}. ${category.sizing.label === "Waist" ? "Waist" : "Sizes"} ${first} to ${last}.`;
   return (
-    <a className="vk-card" href={url(`/product/${product.slug}/`)} data-pigment={pigment} aria-label={`${product.name}, ${category.singular}. ${product.fit}. ${category.sizing.label === "Waist" ? "Waist" : "Sizes"} ${first} to ${last}, sample.`}>
+    <a className="vk-card" href={url(`/product/${product.slug}/`)} data-pigment={pigment} aria-label={said}>
       <span className="vk-card__band"><span className="vk-card__name">{product.name}</span>{showCategory && <span className="vk-card__cat">{category.name}</span>}</span>
-      <span className="vk-card__print">
+      <span className="vk-card__print" data-shot={product.shot}>
         <span className="vk-card__block" aria-hidden="true" />
-        <img src={pic(product, "front")} width={product.front.w} height={product.front.h} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={pic(product, "front")} width={product.front.w} height={product.front.h} alt="" loading={eager ? "eager" : "lazy"} decoding="async" style={product.focus ? { objectPosition: product.focus } : undefined} />
+        {off > 0 && <span className="vk-card__sale" aria-hidden="true">−{off}%</span>}
       </span>
       <span className="vk-card__foot">
-        <span className="vk-card__fit">{product.fit}</span>
-        <span className="vk-card__sizes">{first}–{last} · sample</span>
+        <Price price={product.price} was={product.was} stamp={false} />
+        <span className="vk-card__fit">{footKind ? category.name : product.fit}</span>
       </span>
     </a>
   );

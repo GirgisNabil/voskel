@@ -1,17 +1,18 @@
-import { categories, featured, findProduct, pic, pigmentOf, products } from "@/lib/catalogue";
+import { categories, featured, findProduct, newIn, pic, pigmentOf, products } from "@/lib/catalogue";
 import { Arrow, Logo, PieceCard } from "@/components/Bits";
 import { Footer, Nav } from "@/components/Chrome";
 import Look from "@/components/dressup/FittingRoom";
 import Rail from "@/components/Rail";
 import { url } from "@/lib/base";
+import { egp, percentOff } from "@/lib/pricing";
+import { Price } from "@/components/Price";
 
 export default function Home() {
   const lead = findProduct(featured.slug)!;
-  // beside the featured piece: the first piece of each other category
-  const others = categories.filter((c) => c.id !== lead.category.id).map((c) => c.products[0]).filter(Boolean).slice(0, 2);
-  // New in: the newest pieces, one category after another so the row mixes jeans, hoodies and tees
-  const queues = categories.map((c) => [...c.products].reverse().map((p) => ({ c, p })));
-  const newest = Array.from({ length: Math.max(...queues.map((q) => q.length)) }, (_, i) => queues.flatMap((q) => (q[i] ? [q[i]] : []))).flat().slice(0, 9);
+  // beside the featured piece: the other sale pieces, so the first screen carries the sale; New in shows the rest
+  const others = newIn.map((h) => h.product).filter((p) => p.slug !== featured.slug && p.was).slice(0, 2);
+  // New in: the new samples, in the catalogue's chosen order
+  const newest = newIn.filter(({ product }) => product.slug !== featured.slug && !others.includes(product)).map(({ category: c, product: p }) => ({ c, p }));
   return (
     <>
       <Nav />
@@ -22,18 +23,19 @@ export default function Home() {
             <div className="hero-text vk-hero__grid">
               <div className="vk-hero__words">
                 <h1 id="hero-h">Casual streetwear, made to be noticed.</h1>
-                <p className="vk-hero__lead">KAFI makes casual clothes and streetwear. Start with the first {products.length} sample pieces, each cut loose and printed bold.</p>
+                <p className="vk-hero__lead">KAFI makes casual clothes and streetwear. Drop 01 is {products.length} pieces, from chunky knits and raglan tees to wide-leg sweats and zip tracksuits.</p>
                 <div className="vk-hero__actions">
                   <a className="btn btn--primary" href={url("/shop/")}>Shop all pieces</a>
                   <a className="btn btn--secondary" href={url("/#build")}>Build a look</a>
                 </div>
               </div>
-              <a className="vk-print" href={url(`/product/${featured.slug}/`)} data-pigment={pigmentOf(featured)} data-print aria-label={`${featured.name}, ${featured.fit}`}>
+              <a className="vk-print" href={url(`/product/${featured.slug}/`)} data-pigment={pigmentOf(featured)} data-shot={featured.shot} data-print aria-label={`${featured.name}, ${featured.fit}`}>
                 <span className="vk-print__sun" data-layer aria-hidden="true" />
                 <span className="vk-print__arch" data-layer aria-hidden="true" />
                 <span className="vk-print__key" data-layer aria-hidden="true" />
-                <img className="vk-print__piece" data-layer src={pic(featured, "front")} width={featured.front.w} height={featured.front.h} alt="" fetchPriority="high" />
-                <span className="vk-seal" data-layer><b>{lead.category.singular}</b>sample<br />{featured.sizes[0]}–{featured.sizes[featured.sizes.length - 1]}</span>
+                <img className="vk-print__piece" data-layer src={pic(featured, "front")} width={featured.front.w} height={featured.front.h} alt="" fetchPriority="high" style={featured.focus ? { objectPosition: featured.focus } : undefined} />
+                {featured.was && <span className="vk-print__sale" data-layer aria-hidden="true">−{percentOff(featured.price, featured.was)}%</span>}
+                <span className="vk-seal" data-layer><b>{lead.category.singular}</b>{egp(featured.price)}{featured.was && <s><span className="vk-sr">, was </span>{egp(featured.was)}</s>}</span>
               </a>
               <ul className="vk-hero__side" aria-label="More pieces">
                 {others.map((p) => {
@@ -41,8 +43,8 @@ export default function Home() {
                   return (
                     <li key={p.slug}>
                       <a className="vk-mini" href={url(`/product/${p.slug}/`)} data-pigment={pigmentOf(p)}>
-                        <span className="vk-mini__pic"><span className="vk-mini__block" aria-hidden="true" /><img src={pic(p, "front")} alt="" width={p.front.w} height={p.front.h} /></span>
-                        <span><span className="vk-mini__name">{p.name}</span><span className="vk-mini__fit">{hit.category.name} · sample</span></span>
+                        <span className="vk-mini__pic" data-shot={p.shot}><span className="vk-mini__block" aria-hidden="true" /><img src={pic(p, "front")} alt="" width={p.front.w} height={p.front.h} style={p.focus ? { objectPosition: p.focus } : undefined} /></span>
+                        <span><span className="vk-mini__name">{p.name}</span><span className="vk-mini__fit">{hit.category.name}</span><Price price={p.price} was={p.was} size="sm" stamp={false} /></span>
                       </a>
                     </li>
                   );
@@ -75,12 +77,13 @@ export default function Home() {
             <p className="mo-wh__text">
               KAFI is casual and streetwear for every day, cut loose and roomy, with prints you can spot across the street. <strong>Each drop is a new print</strong> of the same idea: clothes you notice, made to be worn.
             </p>
+            <a className="vk-golink vk-about__go" href={url("/shop/")}>See all {products.length} pieces in Drop 01 <Arrow /></a>
             {/* the brand's own print: the woven K cut as a keyblock, on its arch, under a Mustard sun, stamped */}
             <div className="vk-mark" aria-hidden="true">
               <span className="vk-mark__sun" />
               <span className="vk-mark__arch"><Logo name="symbol" tone="dark" /></span>
               <span className="vk-mark__key" />
-              <span className="vk-seal vk-mark__seal"><b>Drop 01</b>samples</span>
+              <span className="vk-seal vk-mark__seal"><b>Drop 01</b>{products.length} pieces</span>
             </div>
           </div>
         </section>

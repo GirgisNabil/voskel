@@ -8,14 +8,13 @@ import { url } from "@/lib/base";
 // ground the page gives it (the canvas is transparent; only the garments and their shadow are drawn).
 // Each garment is a model built from that product's own front and back photographs
 // (models3d/mesh/inflate.py), so what turns on the stage is the real piece.
-/** `from` wears another piece's model (a colourway of it); `tint` multiplies its photograph's colour, as the colourway's pictures were made. */
-export type Piece = { slug: string; kind: "bottom" | "top" | "outer"; height: number; from?: string; tint?: string };
+export type Piece = { slug: string; kind: "bottom" | "top" | "outer"; height: number };
 
 const WAIST = 1.0; // where a bottom's waistband sits, in metres above the floor
 const cache = new Map<string, Promise<THREE.Group>>();
 const loader = new GLTFLoader();
 
-function load(slug: string, tint?: string): Promise<THREE.Group> {
+function load(slug: string): Promise<THREE.Group> {
   if (!cache.has(slug))
     cache.set(slug, loader.loadAsync(url(`/models/${slug}.glb`)).then((g) => {
       g.scene.traverse((n) => {
@@ -34,12 +33,7 @@ function load(slug: string, tint?: string): Promise<THREE.Group> {
   // each worn copy gets its own materials, so one can fade out while another fades in
   return cache.get(slug)!.then((s) => {
     const copy = s.clone(true);
-    copy.traverse((n) => {
-      const m = n as THREE.Mesh; if (!m.isMesh) return;
-      const mat = (m.material as THREE.MeshStandardMaterial).clone();
-      if (tint) { const t = new THREE.Color(tint); mat.color.multiply(t); mat.emissive.copy(t); }
-      m.material = mat;
-    });
+    copy.traverse((n) => { const m = n as THREE.Mesh; if (m.isMesh) m.material = (m.material as THREE.Material).clone(); });
     return copy;
   });
 }
@@ -123,7 +117,7 @@ export class Stage {
     await Promise.all(pieces.filter((p) => !this.worn.has(p.slug)).map(async (piece) => {
       const entry: { piece: Piece; node: THREE.Group | null } = { piece, node: null };
       this.worn.set(piece.slug, entry);
-      const node = await load(piece.from ?? piece.slug, piece.tint);
+      const node = await load(piece.slug);
       if (this.dead || this.worn.get(piece.slug) !== entry) return;
       // models are one unit tall; a top is cut fuller than the waistband it falls over, so it never cuts into it
       node.scale.set(piece.height, piece.height, piece.height * (piece.kind === "bottom" ? 0.82 : 1.18));

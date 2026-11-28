@@ -8,9 +8,9 @@ import { url } from "@/lib/base";
 export const metadata: Metadata = {
   metadataBase: new URL("https://girgisnabil.github.io"),
   title: "KAFI: casual and streetwear clothing",
-  description: "KAFI makes casual and streetwear. See the first sample pieces, pick your size, or try pieces on together in 3D.",
+  description: "KAFI makes casual and streetwear. Shop Drop 01 in Egyptian pounds: knits, raglan tees, sweats and tracksuits. Buy 2, get 1 free.",
   applicationName: "KAFI",
-  openGraph: { type: "website", siteName: "KAFI", title: "KAFI: casual and streetwear", description: "Everyday clothes, made to be noticed. The first sample pieces from KAFI.",
+  openGraph: { type: "website", siteName: "KAFI", title: "KAFI: casual and streetwear", description: "Casual streetwear, made to be noticed. Drop 01 from KAFI.",
     images: [{ url: url("/share.jpg"), width: 1200, height: 630, alt: "The KAFI logo beside a cream hoodie worn over dark wide-leg jeans" }] },
   twitter: { card: "summary_large_image", images: [url("/share.jpg")] },
   icons: {
