@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { Flip } from "gsap/Flip";
-import { categories, listNames, pic, type Product } from "@/lib/catalogue";
+import { categories, findProduct, listNames, pic, type Product } from "@/lib/catalogue";
 import { bridge } from "@/lib/bridge";
 import { useBag } from "@/components/Bag";
 import type { Stage } from "@/three";
@@ -123,6 +123,13 @@ export default function Look({ children }: { children?: ReactNode }) {
       e.preventDefault(); e.stopPropagation(); go(true);
     };
     window.addEventListener("keydown", key); document.addEventListener("click", click, true);
+    // arriving from a product page ("/?with=<slug>#build"): the look starts wearing that piece, shown, not hidden under a layer
+    const hit = findProduct(new URLSearchParams(location.search).get("with") ?? "");
+    if (hit) setWorn((w) => {
+      const n = { ...w, [hit.category.id]: hit.product };
+      if (hit.product.model.kind === "top") for (const [k, p] of Object.entries(n)) if (p.model.kind === "outer") delete n[k];
+      return n;
+    });
     if (location.hash === "#build") go(true);
     return () => { window.removeEventListener("keydown", key); document.removeEventListener("click", click, true); };
   }, [go]);
@@ -193,7 +200,7 @@ export default function Look({ children }: { children?: ReactNode }) {
         <>
           <div key="intro" className="vk-fit__intro">
             <h2 ref={heading} tabIndex={-1}>Build a look</h2>
-            <p data-fit-in>Tap a piece to put it on or take it off. Drag the outfit to turn it.</p>
+            <p data-fit-in>{step === "dress" ? "Tap a piece to put it on or take it off. Drag the outfit to turn it." : "Pick a size for each piece, then add the whole look to your bag."}</p>
             <button className="vk-golink vk-fit__back" type="button" data-fit-in onClick={() => go(false)}>
               <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6.5 2.5 2 7l4.5 4.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               Close the builder
@@ -226,11 +233,13 @@ export default function Look({ children }: { children?: ReactNode }) {
             ) : (
               <div className="vk-fit__sizes">
                 <h3>Pick your sizes</h3>
-                {wornList.map(({ product }) => (
-                  <fieldset className="vk-sizes" key={product.slug}>
+                {wornList.map(({ category, product }) => {
+                  const miss = error && !sizes[product.slug], note = `${uid}-${product.slug}-note`;
+                  return (
+                  <fieldset className="vk-sizes" key={product.slug} data-missing={miss ? "" : undefined} aria-describedby={note} aria-invalid={miss || undefined}>
                     <legend>
                       <span className="vk-thumb"><img src={pic(product, "thumb")} alt="" width={480} height={480} /></span>
-                      <span><strong>{product.name}</strong><br />{product.fit}</span>
+                      <span><strong>{product.name}</strong><br />{category.sizing.label} · {product.fit}</span>
                     </legend>
                     <div className="vk-sizes__row" style={{ ["--n" as string]: product.sizes.length }}>
                       {product.sizes.map((s) => (
@@ -240,8 +249,10 @@ export default function Look({ children }: { children?: ReactNode }) {
                         </label>
                       ))}
                     </div>
+                    <p className="vk-sizes__note" id={note}>{miss ? <span className="vk-error">Pick a size for the {product.name}.</span> : category.sizing.note}</p>
                   </fieldset>
-                ))}
+                  );
+                })}
               </div>
             )}
 
@@ -255,7 +266,7 @@ export default function Look({ children }: { children?: ReactNode }) {
                       {outer && under ? ` The ${under.category.singular} sits under the ${outer.category.singular}.` : ""}
                     </p>
                   </div>
-                  <button className="btn btn--primary" type="button" disabled={!wornList.length} onClick={() => setStep("sizes")}>Add the look to bag</button>
+                  <button className="btn btn--primary" type="button" disabled={!wornList.length} onClick={() => setStep("sizes")}>Pick sizes</button>
                 </>
               ) : (
                 <>

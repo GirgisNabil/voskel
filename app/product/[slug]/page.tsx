@@ -20,7 +20,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { category, product } = hit;
   // wear it with: two pieces from each other category, so a range of any size still gives a short list
   const others = categories.filter((c) => c.id !== category.id).flatMap((c) => c.products.slice(0, 2));
-  const numeric = /^\d/.test(product.sizes[0]);
   return (
     <div className="vk-page">
       <Nav />
@@ -34,7 +33,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <h1 id="product-h" data-rise>{product.name}</h1>
                 <p className="vk-product__fit" data-load-fade>{product.fit}</p>
                 <p className="vk-product__detail" data-load-fade>{product.detail}</p>
-                <AddToBag slug={product.slug} name={product.name} sizes={product.sizes} sizeLabel={numeric ? "Waist size" : "Size"} />
+                <AddToBag slug={product.slug} name={product.name} sizes={product.sizes} sizeLabel={category.sizing.label} sizeNote={category.sizing.note} />
                 {others.length > 0 && (
                   <div className="vk-with">
                     <h2>Wear it with</h2>
@@ -48,7 +47,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                         </li>
                       ))}
                     </ul>
-                    <a className="vk-golink" href={url("/#build")}>Build a look with them <Arrow /></a>
+                    <a className="vk-golink" href={url(`/?with=${product.slug}#build`)}>Build a look with the {product.name} <Arrow /></a>
                   </div>
                 )}
               </div>

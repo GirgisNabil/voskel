@@ -1,7 +1,7 @@
 import { categories } from "@/lib/catalogue";
 import { BagButton } from "./Bag";
 import { url } from "@/lib/base";
-import { Logo, Motif } from "./Bits";
+import { Logo } from "./Bits";
 
 const links = [
   { href: "/shop/", label: "Shop all", id: "shop" },
@@ -37,7 +37,6 @@ export function Footer() {
     <footer className="footer closing vk-close" id="contact" aria-labelledby="close-h">
       <div className="wrap">
         <div className="vk-close__call">
-          <Motif />
           <h2 id="close-h">New pieces drop as we make them.</h2>
           <div className="vk-close__act">
             <p>KAFI is casual and streetwear. Pick a piece and your size, or build a whole look and take it all.</p>

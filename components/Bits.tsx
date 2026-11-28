@@ -45,18 +45,20 @@ export function Arrow() {
 /** A piece as it is shown everywhere it can be picked: a framed print. A pigment band names it, its
  *  own photograph sits on a flat block of the same pigment with the Ink keyblock a hair off-register,
  *  and its fit and sizes read under it. Pieces are samples until the range is produced. */
-export function PieceCard({ product, category, eager }: { product: Product; category: Category; eager?: boolean }) {
+export function PieceCard({ product, category, eager, showCategory = true }: { product: Product; category: Category; eager?: boolean; showCategory?: boolean }) {
   const pigment = pigmentOf(product);
+  const first = product.sizes[0], last = product.sizes[product.sizes.length - 1];
+  // the link reads once, in order: name, kind, fit, sizes (the visible parts would repeat the name)
   return (
-    <a className="vk-card" href={url(`/product/${product.slug}/`)} data-pigment={pigment}>
-      <span className="vk-card__band"><span className="vk-card__name">{product.name}</span><span className="vk-card__cat">{category.name}</span></span>
+    <a className="vk-card" href={url(`/product/${product.slug}/`)} data-pigment={pigment} aria-label={`${product.name}, ${category.singular}. ${product.fit}. ${category.sizing.label === "Waist" ? "Waist" : "Sizes"} ${first} to ${last}, sample.`}>
+      <span className="vk-card__band"><span className="vk-card__name">{product.name}</span>{showCategory && <span className="vk-card__cat">{category.name}</span>}</span>
       <span className="vk-card__print">
         <span className="vk-card__block" aria-hidden="true" />
-        <img src={pic(product, "front")} width={product.front.w} height={product.front.h} alt={`${product.name}, front`} loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={pic(product, "front")} width={product.front.w} height={product.front.h} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
       </span>
       <span className="vk-card__foot">
         <span className="vk-card__fit">{product.fit}</span>
-        <span className="vk-card__sizes">{product.sizes[0]}–{product.sizes[product.sizes.length - 1]} · sample</span>
+        <span className="vk-card__sizes">{first}–{last} · sample</span>
       </span>
     </a>
   );

@@ -70,7 +70,7 @@ export default function Home() {
           </Look>
         </section>
 
-        <section className="section statement" id="about" data-moment="word-highlight" aria-label="About KAFI">
+        <section className="section statement" id="about" data-moment="word-highlight" data-moment-opts='{"from":1,"to":0.8}' aria-label="About KAFI">
           <div className="wrap vk-about">
             <p className="mo-wh__text">
               KAFI is casual and streetwear for every day, cut loose and roomy, with prints you can spot across the street. <strong>Each drop is a new print</strong> of the same idea: clothes you notice, made to be worn.

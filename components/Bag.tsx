@@ -2,7 +2,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { categories, findProduct, pic } from "@/lib/catalogue";
 import { url } from "@/lib/base";
-import { Logo } from "./Bits";
 
 type Item = { slug: string; size: string; qty: number };
 type BagApi = { items: Item[]; count: number; add: (slug: string, size: string) => void; setQty: (i: number, qty: number) => void; open: () => void };
@@ -28,13 +27,45 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const setQty = useCallback((i: number, qty: number) => setItems((xs) => qty < 1 ? xs.filter((_, j) => j !== i) : xs.map((x, j) => (j === i ? { ...x, qty } : x))), []);
   // a line taken out with the minus button can be put back, in its place, until the bag closes or changes again
   const [removed, setRemoved] = useState<{ item: Item; at: number } | null>(null);
-  const undo = () => { if (!removed) return; const { item, at } = removed; setItems((xs) => [...xs.slice(0, at), item, ...xs.slice(at)]); setRemoved(null); };
+  const undoBtn = useRef<HTMLButtonElement>(null), refocus = useRef<string | null>(null);
+  const undo = () => { if (!removed) return; const { item, at } = removed; refocus.current = `${item.slug}-${item.size}`; setItems((xs) => [...xs.slice(0, at), item, ...xs.slice(at)]); setRemoved(null); };
+  // focus never drops to the page inside the open drawer: to "Put it back" after a removal, back to the line after an undo
+  useEffect(() => { if (removed) undoBtn.current?.focus(); }, [removed]);
+  useEffect(() => {
+    if (!refocus.current) return;
+    dialog.current?.querySelector<HTMLButtonElement>(`[data-line="${refocus.current}"] .vk-qty button`)?.focus();
+    refocus.current = null;
+  }, [items]);
   const open = useCallback(() => { dialog.current?.showModal(); window.dispatchEvent(new CustomEvent("vk:bag", { detail: true })); }, []);
   const close = () => dialog.current?.close();
   const count = items.reduce((n, i) => n + i.qty, 0);
   // one piece from each category the bag doesn't hold yet, so a range of any size gives three to try
   const suggest = categories.filter((c) => !items.some((i) => findProduct(i.slug)?.category.id === c.id)).map((c) => c.products[0]).filter(Boolean).slice(0, 3);
   const gone = removed && findProduct(removed.item.slug)?.product;
+  const rows = items.map((item, i) => {
+    const hit = findProduct(item.slug)!;
+    return (
+      <li className="vk-bag__item" key={`${item.slug}-${item.size}`} data-line={`${item.slug}-${item.size}`}>
+        <span className="vk-thumb"><img src={pic(hit.product, "thumb")} alt="" width={480} height={480} /></span>
+        <div>
+          <p className="vk-bag__name"><a href={url(`/product/${item.slug}/`)}>{hit.product.name}</a></p>
+          <p className="vk-bag__meta">Size {item.size}</p>
+        </div>
+        <div className="vk-qty">
+          <button type="button" onClick={() => { setRemoved(item.qty === 1 ? { item, at: i } : null); setQty(i, item.qty - 1); }} aria-label={item.qty === 1 ? `Remove ${hit.product.name}, size ${item.size}` : `One fewer ${hit.product.name}, size ${item.size}`}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
+          <output aria-label="Quantity">{item.qty}</output>
+          <button type="button" onClick={() => { setRemoved(null); setQty(i, item.qty + 1); }} aria-label={`One more ${hit.product.name}, size ${item.size}`}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h10M7 2v10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
+        </div>
+      </li>
+    );
+  });
+  // the line taken out leaves its offer to put it back in its own place in the list
+  if (gone) rows.splice(Math.min(removed!.at, rows.length), 0, (
+    <li className="vk-bag__gone" key="gone">
+      <span>Took out the {gone.name}, size {removed!.item.size}.</span>
+      <button ref={undoBtn} className="vk-golink" type="button" onClick={undo}>Put it back</button>
+    </li>
+  ));
   const api = useMemo(() => ({ items, count, add, setQty, open }), [items, count, add, setQty, open]);
 
   return (
@@ -45,42 +76,36 @@ export function BagProvider({ children }: { children: ReactNode }) {
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <div className="vk-bag__inner">
           <div className="vk-bag__head">
-            <h2 id="bag-h"><Logo name="symbol" className="vk-bag__mark" />Your bag</h2>
+            <h2 id="bag-h">Your bag</h2>
             <button className="vk-bag__close" type="button" onClick={close} aria-label="Close bag">
               <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" strokeLinecap="round" /></svg>
             </button>
           </div>
-          {items.length === 0 ? (
-            <div className="vk-bag__empty">
-              <p>Nothing in the bag yet.</p>
-              <ul>
-                <li><a className="vk-golink" href={url("/shop/")}>Shop the first drop</a></li>
-                <li><a className="vk-golink" href={url("/#build")}>Build a look</a></li>
+          <div className="vk-bag__body">
+            {(items.length > 0 || gone) && (
+              <ul className="vk-bag__list">
+                {rows}
               </ul>
-            </div>
-          ) : (
-            <ul className="vk-bag__list">
-              {items.map((item, i) => {
-                const hit = findProduct(item.slug)!;
-                return (
-                  <li className="vk-bag__item" key={`${item.slug}-${item.size}`}>
-                    <span className="vk-thumb"><img src={pic(hit.product, "thumb")} alt="" width={480} height={480} /></span>
-                    <div>
-                      <p className="vk-bag__name"><a href={url(`/product/${item.slug}/`)}>{hit.product.name}</a></p>
-                      <p className="vk-bag__meta">Size {item.size}</p>
-                    </div>
-                    <div className="vk-qty">
-                      <button type="button" onClick={() => { setRemoved(item.qty === 1 ? { item, at: i } : null); setQty(i, item.qty - 1); }} aria-label={item.qty === 1 ? `Remove ${hit.product.name}, size ${item.size}` : `One fewer ${hit.product.name}, size ${item.size}`}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
-                      <output aria-label="Quantity">{item.qty}</output>
-                      <button type="button" onClick={() => { setRemoved(null); setQty(i, item.qty + 1); }} aria-label={`One more ${hit.product.name}, size ${item.size}`}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h10M7 2v10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          <div className="vk-bag__undo" role="status">
-            {gone && <>Took out the {gone.name}, size {removed!.item.size}. <button className="vk-golink" type="button" onClick={undo}>Put it back</button></>}
+            )}
+            {items.length === 0 && (
+              <div className="vk-bag__empty">
+                <p>Nothing in the bag yet.</p>
+                <ul>
+                  <li><a className="vk-golink" href={url("/shop/")}>Shop the first drop</a></li>
+                  <li><a className="vk-golink" href={url("/#build")}>Build a look</a></li>
+                </ul>
+              </div>
+            )}
+            {items.length > 0 && suggest.length > 0 && (
+              <div className="vk-bag__more">
+                <h3>Wear it with</h3>
+                <ul>
+                  {suggest.map((p) => (
+                    <li key={p.slug}><a href={url(`/product/${p.slug}/`)}><span className="vk-thumb"><img src={pic(p, "thumb")} alt="" width={480} height={480} loading="lazy" /></span><span>{p.name}</span></a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           {items.length > 0 && (
             <div className="vk-bag__foot">
@@ -89,16 +114,6 @@ export function BagProvider({ children }: { children: ReactNode }) {
                 <p className="vk-bag__stamp-h">Your bag waits here for launch.</p>
                 <p>Prices and checkout are not set yet. What you pick stays saved in this browser.</p>
               </div>
-              {suggest.length > 0 && (
-                <div className="vk-bag__more">
-                  <h3>Wear it with</h3>
-                  <ul>
-                    {suggest.map((p) => (
-                      <li key={p.slug}><a href={url(`/product/${p.slug}/`)}><span className="vk-thumb"><img src={pic(p, "thumb")} alt="" width={480} height={480} loading="lazy" /></span><span>{p.name}</span></a></li>
-                    ))}
-                  </ul>
-                </div>
-              )}
               <a className="vk-golink" href={url("/shop/")}>Keep looking</a>
             </div>
           )}
