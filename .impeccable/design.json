@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T00:00:00Z",
+  "generatedAt": "2026-11-29T00:00:00Z",
   "title": "Design System: KAFI",
   "extensions": {
     "colorMeta": {
@@ -18,31 +18,36 @@
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "The home hero headline: Big Shoulders 900 in capitals." },
-      "display-phone": { "displayName": "Display (phone)", "purpose": "Hero headline below 900px, max 9ch." },
-      "page-title": { "displayName": "Page title", "purpose": "The Shop page head, over a 6px double rule." },
+      "display-phone": { "displayName": "Display (phone)", "purpose": "Hero headline below 900px: 44px, max 9ch; the phone's section heads step down from it." },
+      "page-title": { "displayName": "Page title", "purpose": "The Shop page head, 'Shop all', compact beside its intro; 56px on phones." },
       "product-title": { "displayName": "Product title", "purpose": "A piece's name on its product page, Young Serif 400." },
-      "closing-title": { "displayName": "Closing title", "purpose": "'New pieces drop as we make them.' on the Ink close, max 13ch." },
-      "closing-title-phone": { "displayName": "Closing title (phone)", "purpose": "The closing h2 below 900px." },
-      "headline": { "displayName": "Headline", "purpose": "Section heads and the builder's title before it opens; 44px on phones." },
+      "closing-title": { "displayName": "Closing title", "purpose": "'New pieces drop as we make them.' on the Ink close, in columns 1 to 7 on desktop." },
+      "closing-title-phone": { "displayName": "Closing title (phone)", "purpose": "The closing h2 below 900px: 40px." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads and the builder's title before it opens; 38px on phones." },
+      "headline-phone": { "displayName": "Headline (phone)", "purpose": "Section h2s and the closed builder's title below 900px, one step under the 44px hero h1." },
+      "shelf-title": { "displayName": "Shelf title", "purpose": "Each Shop shelf's category name, with no count." },
+      "menu-link": { "displayName": "Menu link", "purpose": "Links in the open phone menu, 64px rows between 2px Ink rules." },
       "builder-title": { "displayName": "Builder title", "purpose": "'Build a look' when the builder is open; 36px on phones." },
       "street-title": { "displayName": "Street title", "purpose": "Builder category and 'Pick your sizes' heads. Siblings in the street cut: bag head 36px, product 'Wear it with' 34px, launch note 26px, bag 'Wear it with' 22px." },
       "statement": { "displayName": "Statement", "purpose": "The about paragraph; key words in Clay." },
-      "title": { "displayName": "Title", "purpose": "Piece names in Young Serif: card name 24px. Siblings: mini name 23px (18px on phones), bag item name 19px." },
+      "title": { "displayName": "Title", "purpose": "Piece names in Young Serif: card name 24px. Siblings: mini name 23px, bag item name 19px with a 2px Clay underline." },
       "button": { "displayName": "Button", "purpose": "Every button, Big Shoulders 800 in capitals; 19px in the phone hero, 18px for the phone bar's Bag." },
-      "chip-label": { "displayName": "Chip label", "purpose": "The Shop page's category chips." },
-      "tag": { "displayName": "Tag", "purpose": "Stamped Ink tags: card category and the builder tile's 'On'." },
+      "chip-label": { "displayName": "Chip label", "purpose": "The Shop page's sticky shelf chips." },
+      "tag": { "displayName": "Tag", "purpose": "Stamped Ink tags: the card category (home New in only) and the builder tile's 'On'." },
       "seal": { "displayName": "Seal", "purpose": "The seal's 'sample' and size line; 14px on phones." },
-      "seal-word": { "displayName": "Seal word", "purpose": "The seal's category word; 24px on phones." },
-      "lead": { "displayName": "Lead", "purpose": "Hero lead, Shop intro, builder note, closing paragraph; 17px on phones." },
+      "seal-word": { "displayName": "Seal word", "purpose": "The seal's category word; 24px on phones, 20px on the phone hero's 86px seal." },
+      "lead": { "displayName": "Lead", "purpose": "Hero lead, Shop intro (17px), builder note, closing paragraph; 17px on phones, the hero lead 16px." },
       "body": { "displayName": "Body", "purpose": "Product detail, the open builder's intro, empty bag, max 44ch." },
-      "body-small": { "displayName": "Body small", "purpose": "Notes, bag meta, legends, errors, size labels, the undo line." },
+      "body-small": { "displayName": "Body small", "purpose": "Notes, bag meta, legends, errors, size labels, the 'Took out' line; the New in page count at 600." },
+      "fit-note": { "displayName": "Fit note", "purpose": "The one honest fit line under every size run (.vk-sizes__note), Stone, max 46ch." },
       "label": { "displayName": "Label", "purpose": "Text links, footer and 'Wear it with' links, Work Sans 600." },
-      "label-small": { "displayName": "Label small", "purpose": "The card's fit line; card foot, crumb, legal and the launch note's small print at 15px." }
+      "label-small": { "displayName": "Label small", "purpose": "The card's fit line (one line, ellipsis); card sizes line, crumb, legal and the launch note's small print at 15px." }
     },
     "shadows": [
-      { "name": "seal-ring", "value": "0 0 0 4px var(--k-oat), 0 0 0 8px var(--k-ink)", "purpose": "The printed ring round the solid Ink seal." },
+      { "name": "seal-ring", "value": "0 0 0 4px var(--k-oat), 0 0 0 8px var(--k-ink)", "purpose": "The printed ring round the solid Ink seal; 3px and 6px on the phone hero's 86px seal." },
       { "name": "tile-pressed", "value": "0 0 0 3px var(--k-oat), 0 0 0 5px var(--k-ink)", "purpose": "A builder tile that is on." },
-      { "name": "cell-divider", "value": "inset 2px 0 0 var(--k-ink)", "purpose": "Between size cells." },
+      { "name": "cell-divider", "value": "inset 2px 0 0 var(--k-ink)", "purpose": "Between the cells of a product page's size strip." },
+      { "name": "missing-ring", "value": "inset 0 0 0 1px var(--k-clay)", "purpose": "With a Clay border: each cell of a builder size run still missing its size, after a try to add." },
       { "name": "launch-note-block", "value": "6px 6px 0 var(--k-mustard)", "purpose": "The Mustard block under the bag's launch note; a hard offset, no blur." },
       { "name": "keyblock-offset", "value": "translate(var(--k-reg), calc(var(--k-reg) * -1))", "purpose": "The Ink keyline (--k-key, 4px) off register by 7px over arches, the product frame and the stage; cards use 4px at translate(6px, -5px), hero minis 3px at translate(5px, -4px); hover returns it to translate(0, 0)." },
       { "name": "primary-register", "value": "translate(5px, 5px)", "purpose": "The Clay block under the primary button; 3px on hover, 0 when pressed." }
@@ -54,7 +59,8 @@
       { "name": "photo", "value": "400ms to 500ms", "purpose": "Garment photo lift and scale on hover." },
       { "name": "bag-in", "value": "320ms", "purpose": "Drawer slides in 40px; backdrop fades 240ms ease-out." },
       { "name": "gsap-default", "value": "expo.out, 0.8s", "purpose": "Site-wide GSAP default; one ticker with Lenis (lerp 0.11)." },
-      { "name": "pulled-print", "value": "power3.out timeline, delay 0.15s", "purpose": "Hero entrance: sun 0s, arch 0.15s, keyblock 0.45s with back.out(1.4), piece 0.55s, side prints 0.8s staggered 0.09s, seal 1.05s from scale 1.35 and -24deg. Reduced motion shows the finished print." }
+      { "name": "pulled-print", "value": "power3.out timeline, delay 0.15s", "purpose": "Hero entrance: sun 0s, arch 0.15s, keyblock 0.45s with back.out(1.4), piece 0.55s, side prints 0.8s staggered 0.09s, seal 1.05s from scale 1.35 and -24deg. Reduced motion shows the finished print." },
+      { "name": "about-highlight", "value": "word-highlight, from 1 to 0.8", "purpose": "The About statement's words turn as it scrolls: first word as its top enters, last when its bottom reaches 80% of the screen's height (the kit default is 0.85 to 0.45)." }
     ],
     "breakpoints": [
       { "name": "kit-sm", "value": "639px" },
@@ -62,9 +68,10 @@
       { "name": "nav-compact", "value": "1023px" },
       { "name": "desktop", "value": "900px" }
     ],
-    "paper": { "value": "url(\"paper/oat-paper.webp\") 0 0 / 360px 360px", "purpose": "Shell-fleck tooth laid over Oat on body, nav, bag, buy bar and inner page frames (--k-paper)." },
-    "pigments": { "attribute": "data-pigment", "values": ["clay", "sage", "mustard"], "variable": "--pig", "perPiece": { "pullover-hoodie": "clay", "loose-jean": "sage", "box-tee": "mustard" }, "purpose": "Each piece's own fixed pigment, the `pigment` field in lib/catalogue.ts, used everywhere it shows (card, hero print arch, hero minis, product page). pigmentOf(product) takes pigments in turn only for a piece added without one." },
-    "fonts": { "street": { "family": "Big Shoulders Display", "weights": [800, 900], "variable": "--font-street", "source": "Google Fonts", "use": "Every headline and stamped label (900, uppercase, 0.01em, one shared rule at the top of kafi.css); buttons, chips, tags and the seal line at 800." }, "display": { "family": "Young Serif", "weights": [400], "variable": "--font-display", "use": "Piece names (card, mini, product h1, bag item) and the About statement only." }, "text": { "family": "Work Sans", "weights": [400, 500, 600, 700], "variable": "--font-text", "use": "Reading text, labels and links." } }
+    "paper": { "value": "url(\"paper/oat-paper.webp\") 0 0 / 360px 360px", "purpose": "Shell-fleck tooth laid over Oat on body, nav, bag, buy bar, inner page frames, the sticky shelf chips, the phone Add to bag bar and the open phone menu (--k-paper)." },
+    "pigments": { "attribute": "data-pigment", "values": ["clay", "sage", "mustard"], "variable": "--pig", "perPiece": { "loose-jean": "sage", "pullover-hoodie": "clay", "box-tee": "mustard", "black-jean": "clay", "olive-jean": "mustard", "khaki-jean": "sage", "mid-wash-jean": "clay", "grey-jean": "sage", "light-wash-jean": "clay", "stone-hoodie": "sage", "sage-hoodie": "mustard", "mustard-hoodie": "clay", "rust-hoodie": "sage", "forest-hoodie": "mustard", "ash-hoodie": "sage", "sky-tee": "clay", "mustard-tee": "sage", "stone-tee": "clay", "clay-tee": "mustard", "black-tee": "clay", "sage-tee": "mustard" }, "purpose": "Each piece's own fixed pigment, the `pigment` field in lib/catalogue.ts, used everywhere it shows (card, hero print arch, hero minis, product page). Order and pigments are chosen so every New in page of three shows all three, a shelf never puts one pigment side by side, and no piece is printed on its own colour. pigmentOf(product) takes pigments in turn only for a piece added without one." },
+    "fonts": { "street": { "family": "Big Shoulders Display", "weights": [800, 900], "variable": "--font-street", "source": "Google Fonts", "use": "Every headline and stamped label (900, uppercase, 0.01em, one shared rule at the top of kafi.css); buttons, chips, tags and the seal line at 800." }, "display": { "family": "Young Serif", "weights": [400], "variable": "--font-display", "use": "Piece names (card, mini, product h1, bag item) and the About statement only." }, "text": { "family": "Work Sans", "weights": [400, 500, 600, 700], "variable": "--font-text", "use": "Reading text, labels and links." } },
+    "range": { "pieces": 21, "photographed": ["loose-jean", "pullover-hoodie", "box-tee"], "standIns": "18 colourways of the three samples, recoloured from their photographs; in 3D each wears its base model (`model.from`), tinted by `model.tint` in three/stage.ts (the Mid Wash and Light Wash Jean carry no tint, so they turn as the dark indigo).", "sizing": "Each category has `sizing: { label, note }`: the size run's legend ('Waist' or 'Size') and the fit note under every run." }
   },
   "components": [
     {
@@ -87,31 +94,39 @@
       "name": "Size Run",
       "kind": "input",
       "refersTo": "size-cell",
-      "description": "One strip of fixed cells inside a 2px Ink border, like a run printed on a size label.",
-      "html": "<div class=\"ds-sizes\"><label><input type=\"radio\" name=\"ds-s\"><span>S</span></label><label><input type=\"radio\" name=\"ds-s\" checked><span>M</span></label><label><input type=\"radio\" name=\"ds-s\"><span>L</span></label><label><input type=\"radio\" name=\"ds-s\"><span>XL</span></label></div>",
-      "css": ".ds-sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 256px; border: 2px solid #1b1a18; border-radius: 8px; overflow: clip; background: #f3eee4; } .ds-sizes label { position: relative; } .ds-sizes label + label { box-shadow: inset 2px 0 0 #1b1a18; } .ds-sizes input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .ds-sizes span { display: grid; place-items: center; height: 52px; color: #1b1a18; font: 600 16px/1 \"Work Sans\", system-ui, sans-serif; transition: background-color 120ms; } .ds-sizes input:hover + span { background: #e9e2d5; } .ds-sizes input:checked + span { background: #1b1a18; color: #f3eee4; } .ds-sizes input:focus-visible + span { outline: 3px solid #c2613c; outline-offset: -5px; }"
+      "description": "On a product page, one strip of fixed cells inside a 2px Ink border, like a run printed on a size label; its legend reads 'Waist' or 'Size', and one honest fit line sits under it. (In the builder the cells are separate 52px cells that wrap, and a run missing its size gets a Clay ring on each cell.)",
+      "html": "<fieldset class=\"ds-sizes\"><legend>Size</legend><div class=\"ds-sizes__row\"><label><input type=\"radio\" name=\"ds-s\"><span>S</span></label><label><input type=\"radio\" name=\"ds-s\" checked><span>M</span></label><label><input type=\"radio\" name=\"ds-s\"><span>L</span></label><label><input type=\"radio\" name=\"ds-s\"><span>XL</span></label></div><p class=\"ds-sizes__note\">Cut boxy and wide in the body. Take your usual size, or one down for a closer fit.</p></fieldset>",
+      "css": ".ds-sizes { border: 0; padding: 0; margin: 0; min-width: 0; } .ds-sizes legend { padding: 0; margin-bottom: 12px; color: #1b1a18; font: 600 16px/1 \"Work Sans\", system-ui, sans-serif; } .ds-sizes__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 256px; border: 2px solid #1b1a18; border-radius: 8px; overflow: clip; background: #f3eee4; } .ds-sizes label { position: relative; } .ds-sizes label + label { box-shadow: inset 2px 0 0 #1b1a18; } .ds-sizes input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .ds-sizes span { display: grid; place-items: center; height: 52px; color: #1b1a18; font: 600 16px/1 \"Work Sans\", system-ui, sans-serif; transition: background-color 120ms; } .ds-sizes input:hover + span { background: #e9e2d5; } .ds-sizes input:checked + span { background: #1b1a18; color: #f3eee4; } .ds-sizes input:focus-visible + span { outline: 3px solid #c2613c; outline-offset: -5px; } .ds-sizes__note { margin: 10px 0 0; max-width: 46ch; color: #6b655c; font: 400 15px/1.45 \"Work Sans\", system-ui, sans-serif; }"
     },
     {
       "name": "Category Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Oat pill with a 3px Ink border and street capitals; fills Ink on hover.",
-      "html": "<a class=\"ds-chip\" href=\"#\">Hoodies</a>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 3px solid #1b1a18; border-radius: 999px; background: #f3eee4; color: #1b1a18; text-decoration: none; font: 800 19px/1 \"Big Shoulders Display\", Impact, \"Arial Narrow\", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; } .ds-chip:hover { background: #1b1a18; color: #f3eee4; } .ds-chip:focus-visible { outline: 3px solid #1b1a18; outline-offset: 3px; }"
+      "description": "Oat pill with a 3px Ink border and street capitals; fills Ink on hover, and stays filled (aria-current=\"location\") for the Shop shelf in view.",
+      "html": "<nav class=\"ds-chips\" aria-label=\"Categories\"><a class=\"ds-chip\" href=\"#\" aria-current=\"location\">Jeans</a><a class=\"ds-chip\" href=\"#\">Hoodies</a><a class=\"ds-chip\" href=\"#\">Tees</a></nav>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0; background: #f3eee4; border-bottom: 6px double #1b1a18; } .ds-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 3px solid #1b1a18; border-radius: 999px; background: #f3eee4; color: #1b1a18; text-decoration: none; font: 800 19px/1 \"Big Shoulders Display\", Impact, \"Arial Narrow\", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; } .ds-chip:hover, .ds-chip[aria-current] { background: #1b1a18; color: #f3eee4; } .ds-chip:focus-visible { outline: 3px solid #1b1a18; outline-offset: 3px; }"
+    },
+    {
+      "name": "New In Arrows",
+      "kind": "custom",
+      "refersTo": "rail-arrow",
+      "description": "The New in pager on desktop: the page count on the left margin, two printed round arrow buttons on the right; hover fills Ink, disabled fades to 35%.",
+      "html": "<div class=\"ds-step\"><p aria-live=\"polite\">1–3 of 9</p><button type=\"button\" aria-label=\"Previous piece\" disabled><svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M13 7H2M6.5 2.5 2 7l4.5 4.5\"/></svg></button><button type=\"button\" aria-label=\"Next piece\"><svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M1 7h11M7.5 2.5 12 7l-4.5 4.5\"/></svg></button></div>",
+      "css": ".ds-step { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; color: #1b1a18; } .ds-step p { margin: 0 auto 0 0; font: 600 16px/1 \"Work Sans\", system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-step button { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1b1a18; background: #f3eee4; color: #1b1a18; display: grid; place-items: center; cursor: pointer; transition: background-color 140ms cubic-bezier(.16,1,.3,1), transform 120ms cubic-bezier(.16,1,.3,1); } .ds-step button:hover:not([disabled]) { background: #1b1a18; color: #f3eee4; } .ds-step button:active:not([disabled]) { transform: scale(.94); } .ds-step button[disabled] { opacity: .35; cursor: default; } .ds-step svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ds-step button:focus-visible { outline: 3px solid #1b1a18; outline-offset: 3px; }"
     },
     {
       "name": "Framed Print Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "A piece as a framed print: a band in the piece's own pigment with its name and an Ink category tag, an arched pigment block with the 4px Ink keyline off register, fit and sizes below.",
-      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card__band\"><span class=\"ds-card__name\">Pullover Hoodie</span><span class=\"ds-card__cat\">Hoodies</span></span><span class=\"ds-card__print\"><span class=\"ds-card__block\"></span></span><span class=\"ds-card__foot\"><span class=\"ds-card__fit\">Roomy fit, dropped shoulder</span><span>S–XXL · sample</span></span></a>",
-      "css": ".ds-card { display: flex; flex-direction: column; width: 280px; border: 3px solid #1b1a18; border-radius: 12px; overflow: hidden; background: #f3eee4; color: #1b1a18; text-decoration: none; transition: transform 200ms cubic-bezier(.16,1,.3,1); } .ds-card__band { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 10px; background: #c2613c; border-bottom: 3px solid #1b1a18; } .ds-card__name { font: 400 24px/1.1 \"Young Serif\", Georgia, serif; } .ds-card__cat { padding: 5px 10px 4px; border-radius: 6px; background: #1b1a18; color: #f3eee4; font: 800 16px/1 \"Big Shoulders Display\", Impact, \"Arial Narrow\", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; } .ds-card__print { position: relative; display: block; height: 220px; margin: 18px 18px 6px; } .ds-card__block { position: absolute; inset: 0; border-radius: 999px 999px 14px 14px; background: #c2613c; } .ds-card__print::after { content: \"\"; position: absolute; inset: 0; border: 4px solid #1b1a18; border-radius: 999px 999px 14px 14px; transform: translate(6px, -5px); transition: transform 260ms cubic-bezier(.16,1,.3,1); } .ds-card__foot { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px 16px; font: 400 15px/1.3 \"Work Sans\", system-ui, sans-serif; } .ds-card__fit { font-weight: 600; } .ds-card__foot span:last-child { color: #6b655c; } .ds-card:hover { transform: translateY(-2px); } .ds-card:hover .ds-card__print::after { transform: translate(0, 0); } .ds-card:focus-visible { outline: 3px solid #1b1a18; outline-offset: 3px; }"
+      "description": "A piece as a framed print: a band in the piece's own pigment with its name (and, on the home page, an Ink category tag), an arched pigment block with the 4px Ink keyline off register, and a foot of two fixed lines: fit, then sizes. The link carries one aria-label (name, kind, fit, sizes); the image alt is empty.",
+      "html": "<a class=\"ds-card\" href=\"#\" aria-label=\"Pullover Hoodie, hoodie. Roomy fit, dropped shoulder. Sizes S to XXL, sample.\"><span class=\"ds-card__band\"><span class=\"ds-card__name\">Pullover Hoodie</span><span class=\"ds-card__cat\">Hoodies</span></span><span class=\"ds-card__print\"><span class=\"ds-card__block\"></span></span><span class=\"ds-card__foot\"><span class=\"ds-card__fit\">Roomy fit, dropped shoulder</span><span class=\"ds-card__sizes\">S–XXL · sample</span></span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; width: 280px; border: 3px solid #1b1a18; border-radius: 12px; overflow: hidden; background: #f3eee4; color: #1b1a18; text-decoration: none; transition: transform 200ms cubic-bezier(.16,1,.3,1); } .ds-card__band { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 10px; background: #c2613c; border-bottom: 3px solid #1b1a18; } .ds-card__name { font: 400 24px/1.1 \"Young Serif\", Georgia, serif; } .ds-card__cat { padding: 5px 10px 4px; border-radius: 6px; background: #1b1a18; color: #f3eee4; font: 800 16px/1 \"Big Shoulders Display\", Impact, \"Arial Narrow\", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; } .ds-card__print { position: relative; display: block; height: 220px; margin: 18px 18px 6px; } .ds-card__block { position: absolute; inset: 0; border-radius: 999px 999px 14px 14px; background: #c2613c; } .ds-card__print::after { content: \"\"; position: absolute; inset: 0; border: 4px solid #1b1a18; border-radius: 999px 999px 14px 14px; transform: translate(6px, -5px); transition: transform 260ms cubic-bezier(.16,1,.3,1); } .ds-card__foot { display: flex; flex-direction: column; gap: 2px; padding: 12px 18px 16px; font: 400 15px/1.3 \"Work Sans\", system-ui, sans-serif; } .ds-card__fit { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-card__sizes { color: #6b655c; } .ds-card:hover { transform: translateY(-2px); } .ds-card:hover .ds-card__print::after { transform: translate(0, 0); } .ds-card:focus-visible { outline: 3px solid #1b1a18; outline-offset: 3px; }"
     },
     {
       "name": "Navigation",
       "kind": "nav",
       "refersTo": "nav",
-      "description": "Fixed Oat bar on paper with a double printed rule; current link underlined in Clay; Bag (n) stays in the bar on phones and tablets.",
+      "description": "Fixed Oat bar on paper with a double printed rule; current link underlined in Clay; Bag (n) keeps one width and stays in the bar on phones and tablets. Below 1024px the menu opens as a printed sheet: paper, 2px Ink rules between items, links in Big Shoulders 900 at 34px, the toggle with a 3px Ink border.",
       "html": "<nav class=\"ds-nav\"><b class=\"ds-nav__logo\">KAFI</b><a href=\"#\" aria-current=\"page\">Shop all</a><a href=\"#\">New in</a><a href=\"#\">Build a look</a><a href=\"#\">About</a></nav>",
       "css": ".ds-nav { position: relative; display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 24px; background: #f3eee4; color: #1b1a18; border-bottom: 2px solid #1b1a18; font: 600 16px/1 \"Work Sans\", system-ui, sans-serif; } .ds-nav::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: #1b1a18; } .ds-nav__logo { font: 400 22px/1 \"Young Serif\", Georgia, serif; margin-right: auto; } .ds-nav a { color: inherit; text-decoration: none; padding-block: 6px; } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { text-decoration: underline 3px #c2613c; text-underline-offset: 8px; } .ds-nav a:focus-visible { outline: 3px solid #1b1a18; outline-offset: 3px; }"
     },
@@ -119,7 +134,7 @@
       "name": "Stamped Seal",
       "kind": "custom",
       "refersTo": "seal",
-      "description": "A solid Ink stamp on the corner of a print naming the category and size range, in Oat street capitals with a printed ring; 96px on phones.",
+      "description": "A solid Ink stamp on the corner of a print naming the category and size range, in Oat street capitals with a printed ring; 96px on phones, and 86px at the top right of the phone hero's print (ring 3px and 6px).",
       "html": "<span class=\"ds-seal\"><b>Hoodie</b>sample<br>S–XXL</span>",
       "css": ".ds-seal { width: 120px; height: 120px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: #1b1a18; color: #f3eee4; box-shadow: 0 0 0 4px #f3eee4, 0 0 0 8px #1b1a18; font: 800 16px/1.1 \"Big Shoulders Display\", Impact, \"Arial Narrow\", sans-serif; text-transform: uppercase; letter-spacing: 0.06em; } .ds-seal b { display: block; font: 900 30px/0.95 \"Big Shoulders Display\", Impact, \"Arial Narrow\", sans-serif; letter-spacing: 0.01em; }"
     },
@@ -158,24 +173,25 @@
   ],
   "narrative": {
     "northStar": "The Folk Woodblock Print",
-    "overview": "Every KAFI piece is shown the way a folk woodblock print is pulled: a flat pigment block laid down first, the garment's own photograph on it, and the Ink keyblock line printed over the top a hair off register, all on Oat paper with a faint shell-fleck tooth. The clothes lead every screen. Colour is a short run of printing inks, never a gradient; depth comes from blocks overlapping, never from blur.\n\nThe form comes from the catalog source `posters-covers-sleeves-dong-ho-shell-ground` (Dong Ho folk prints on shell-ground paper), which the owner chose in Impeccable's picker on 2026-11-28. It is the source of the form only; this system is not seeded from a catalog `world:` line. It replaces the earlier \"Topstitch\" look (stitching, slab type, patches, denim) entirely. The palette, logo and drawn wordmark are the binding KAFI brand kit.\n\nLater the same day the print was pushed street: every headline, button and stamped label is cut in Big Shoulders Display, heavy, condensed and in capitals, like a poster block; the keyblock line got heavier (4px) and the frames thicker (3px). Young Serif stays only for the names of pieces and the About statement.\n\nDensity is calm and poster-like: one large print per hero, framed card prints in a grid, generous Oat space between. Motion is one GSAP clock with Lenis: short eased layer arrivals, no looping decoration, and reduced motion shows the finished print.",
+    "overview": "Every KAFI piece is shown the way a folk woodblock print is pulled: a flat pigment block laid down first, the garment's own photograph on it, and the Ink keyblock line printed over the top a hair off register, all on Oat paper with a faint shell-fleck tooth. The clothes lead every screen. Colour is a short run of printing inks, never a gradient; depth comes from blocks overlapping, never from blur.\n\nThe form comes from the catalog source `posters-covers-sleeves-dong-ho-shell-ground` (Dong Ho folk prints on shell-ground paper), which the owner chose in Impeccable's picker on 2026-11-28. It is the source of the form only; this system is not seeded from a catalog `world:` line. It replaces the earlier \"Topstitch\" look (stitching, slab type, patches, denim) entirely. The palette, logo and drawn wordmark are the binding KAFI brand kit.\n\nLater the same day the print was pushed street: every headline, button and stamped label is cut in Big Shoulders Display, heavy, condensed and in capitals, like a poster block; the keyblock line got heavier (4px) and the frames thicker (3px). Young Serif stays only for the names of pieces and the About statement.\n\nOn 2026-11-29 the range grew to 21: the three photographed samples and 18 stand-in colourways of them, recoloured from their photographs, so every list, shelf and pager is built and checked at a real size. Each page then shows one split, on one shared column line.\n\nDensity is calm and poster-like: one large print per hero, framed card prints in a grid, generous Oat space between. Motion is one GSAP clock with Lenis: short eased layer arrivals, no looping decoration, and reduced motion shows the finished print.",
     "keyCharacteristics": [
       "Oat paper ground with a 360px tiling shell-fleck raster (`public/paper/oat-paper.webp`).",
       "Flat pigment blocks (Clay, Sage, Mustard) behind garments; each piece has its own pigment and keeps it everywhere.",
       "An Ink keyblock line (4px) offset by `--k-reg` (7px) right and up; on hover it slides into register.",
       "Arched print panels, solid Ink stamped seals, framed cards with pigment header bands, 3px frames, double printed rules.",
       "Three faces: Big Shoulders Display (900, capitals) for headlines and stamped labels, 800 for buttons; Young Serif for piece names; Work Sans for reading text.",
-      "The woven K is the one folk motif."
+      "The woven K is the one folk motif: the nav logo, plus at most one more per screen."
     ],
     "rules": [
       { "name": "The Garments and Pigments Rule", "body": "The only colour on a page is the garments' own photographs and the KAFI pigments. No other hue, no gradient, no tint over a photograph.", "section": "colors" },
-      { "name": "The Large Type Only Rule", "body": "No small text on Clay or Sage. Text printed straight on a Clay or Sage block is display size (24px or more, Ink: 4.2:1 on Clay, 4.6:1 on Sage). Anything smaller sits on an Oat chip, an Ink tag or the seal.", "section": "colors" },
-      { "name": "The Mustard Rule", "body": "Mustard is for blocks and marks: the sun, the Box Tee's pigment, the offset block under the bag's launch note, the selection, the footer hover underline. Text on it is Ink (6.9:1). Never body text, never a whole section.", "section": "colors" },
-      { "name": "The Own Pigment Rule", "body": "Each piece has its own fixed pigment, the `pigment` field in `lib/catalogue.ts` (Pullover Hoodie `clay`, Loose Jean `sage`, Box Tee `mustard`), and is printed on it everywhere it shows: its card band and block, the hero print's arch (through `data-pigment` and `--pig`), the hero minis and its product page frame. `pigmentOf(product)` falls back to taking pigments in turn (clay, sage, mustard, by its place in the range) only for a piece added without one.", "section": "colors" },
+      { "name": "The Large Type Only Rule", "body": "No small text on Clay or Sage. Text printed straight on a Clay or Sage block is display size (24px or more, Ink: 4.2:1 on Clay, 4.6:1 on Sage). Anything smaller sits on an Oat chip, an Ink tag or the seal. The same holds for Clay as a text colour: only the About statement's emphasis (28px and up) is set in it.", "section": "colors" },
+      { "name": "The Mustard Rule", "body": "Mustard is for blocks and marks: the sun, a piece's pigment (the Box Tee's and some colourways'), the offset block under the bag's launch note, the selection, the footer hover underline. Text on it is Ink (6.9:1). Never body text, never a whole section.", "section": "colors" },
+      { "name": "The Own Pigment Rule", "body": "Each piece has its own fixed pigment, the `pigment` field in `lib/catalogue.ts` (Pullover Hoodie `clay`, Loose Jean `sage`, Box Tee `mustard`, and one for each stand-in colourway), and is printed on it everywhere it shows: its card band and block, the hero print's arch (through `data-pigment` and `--pig`), the hero minis and its product page frame. The order and pigments of the range are chosen together, so every New in page of three shows all three pigments, a shelf never puts the same pigment side by side, and no piece is printed on its own colour (no Sage Hoodie on Sage, no Mustard Tee on Mustard). `pigmentOf(product)` falls back to taking pigments in turn (clay, sage, mustard, by its place in the range) only for a piece added without one.", "section": "colors" },
       { "name": "The One Weight Rule", "body": "Young Serif is set at 400 only, never bolded, and only for piece names (card, mini print, product h1, bag item) and the About statement; emphasis inside it is colour (Clay), not weight. Every headline is the heavy street cut instead: Big Shoulders Display 900 in capitals, from the one shared rule. Buttons, chips, tags and the seal's small line use the 800 cut. The street cut is never set in lowercase or lighter than 800.", "section": "typography" },
-      { "name": "The Floor Rule", "body": "Nothing KAFI sets is below 14px; only the phone seal's line and the phone mini fit line go that small.", "section": "typography" },
-      { "name": "The Open Range Rule", "body": "The range is open, so nothing depends on counts. Pages, nav, footer, grids, pigments and the builder are built from `lib/catalogue.ts`; adding a category or piece is adding an entry. Grids auto-fill, each piece carries its own pigment (a piece added without one takes the next in turn), copy never states a fixed number of pieces.", "section": "layout" },
-      { "name": "The Builder Is Not the Hero Rule", "body": "The 3D builder is never the hero. It is a section further down the home page on the Sage field, its WebGL loaded only when it comes within 600px of view; the hero is always a garment printed large. It is called \"Build a look\" everywhere: nav, footer, its section head, the hero's secondary button and the product page's \"Build a look with them\".", "section": "layout" },
+      { "name": "The Floor Rule", "body": "Nothing KAFI sets is below 14px; only the phone seal's line and the phone view tab labels go that small.", "section": "typography" },
+      { "name": "The One Split Rule", "body": "A page has one split. Every desktop two-column layout puts its right column on column 8 of the 12-column grid (x 841 at 1440): About's brand mark, and the closing call's paragraph and button. The closing call's two columns start at the top; About's statement and mark are centred against each other (`align-items: center`).", "section": "layout" },
+      { "name": "The Open Range Rule", "body": "The range is open, so nothing depends on counts. Pages, nav, footer, grids, pigments, the New in pager and the builder are built from `lib/catalogue.ts`; adding a category or piece is adding an entry. Grids auto-fill, each piece carries its own pigment (a piece added without one takes the next in turn), and a number in copy (\"Shop all 21\", \"21 sample pieces\") is counted from the catalogue, never typed.", "section": "layout" },
+      { "name": "The Builder Is Not the Hero Rule", "body": "The 3D builder is never the hero. It is a section further down the home page on the Sage field, its WebGL loaded only when it comes within 600px of view; the hero is always a garment printed large. It is called \"Build a look\" everywhere: nav, footer, its section head, the hero's secondary button and the product page's \"Build a look with the {name}\".", "section": "layout" },
       { "name": "The Off Register Rule", "body": "The keyblock prints off register by `--k-reg`: `translate(7px, -7px)` for the 4px keyline (`--k-key`) over arches, the product frame and the stage. Cards use the same 4px line at `translate(6px, -5px)`; the hero minis a 3px line at `translate(5px, -4px)`. On hover it slides to `translate(0, 0)`, into register. The About print's keyline is Clay and stays off register.", "section": "elevation" },
       { "name": "The Printed Twice Rule", "body": "The primary button is printed twice: the Ink button over a Clay block of the same shape offset 5px right and down. Hover closes the gap to 3px, pressing closes it fully. The bag's launch note is printed the same way, an Oat label over a Mustard block 6px right and down. These are the only offset blocks outside a print.", "section": "elevation" }
     ],
@@ -185,7 +201,7 @@
       "**Do** keep Mustard to blocks and marks.",
       "**Do** print the keyblock off register by `--k-reg` (7px) with a 4px Ink line, and let hover bring it into register.",
       "**Do** set every headline and stamped label in the street cut (Big Shoulders Display, capitals) through the shared rule in `kafi.css`, and keep Young Serif for piece names and the About statement.",
-      "**Do** show the woven K once per screen, at 32px or more, drawn from `lib/logo.ts` (never retyped); the dark version on Ink, one-colour Oat on Sage, gaps between threads kept.",
+      "**Do** keep the woven K to the nav logo plus at most one more per screen (About's brand mark, the footer's stacked logo), at 32px or more, drawn from `lib/logo.ts` (never retyped); the dark version on Ink, one-colour Oat on Sage, gaps between threads kept.",
       "**Do** build every list, grid and label from `lib/catalogue.ts`, so a new category or piece needs no redesign.",
       "**Do** keep the 3D builder as a secondary section that loads near view, with a still poster first, and call it \"Build a look\".",
       "**Do** lay the paper raster over Oat on every paper surface: `url(\"paper/oat-paper.webp\") 0 0 / 360px 360px`."
@@ -194,10 +210,10 @@
       "**Don't** set small text on Clay or Sage.",
       "**Don't** use Mustard for body text or large fields.",
       "**Don't** make the 3D builder the hero or load it with the first screen.",
-      "**Don't** write a count of pieces or categories into copy or layout.",
+      "**Don't** type a count of pieces or categories into copy or layout; a number shown is counted from the catalogue.",
       "**Don't** add blurred shadows, gradients or tints; depth is overlap and register.",
       "**Don't** bold Young Serif, set a headline in it, or add a fourth face; don't set the street cut in lowercase.",
-      "**Don't** repeat the woven K on a screen or show it under 32px.",
+      "**Don't** add a woven K to a screen that already has one besides the nav logo (no K in the bag head, no motif over a heading), or show it under 32px.",
       "**Don't** end the bag on a dead button; until launch it ends on the printed note and a next step."
     ]
   }

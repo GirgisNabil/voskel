@@ -39,3 +39,22 @@ The contract above stands. This records what changed under it later the same day
 - Home: About shows the brand-mark print (Mustard sun, Ink arch with the woven K, Clay keyline, "Drop 01 / samples" seal) instead of the rack of back views. The builder section has no "Shop all pieces" button. Each section after the hero is one screen at desktop and on phones. The close is two columns on desktop; footer links are one wrapping row.
 - Bag: no disabled checkout. It ends on a printed "Your bag waits here for launch." note, "Wear it with" pieces not in the bag, and "Keep looking"; minus at quantity 1 offers "Put it back". On phones and tablets Bag (n) stays in the bar beside the menu button.
 - Product page: the view tabs sit in the first screen at 1440×900, and "Turn it" has a turning-arrow icon. Shop: a smaller page head.
+
+## Note, 2026-11-29: range of 21 and critique pass 2
+
+The contract above stands. This records what changed under it after the second critique (`.impeccable/critique/2026-11-28T21-33-18Z__app-page-tsx.md`) and the finish gate. Where a detail below differs from the contract or the earlier note, the detail wins; DESIGN.md has the full values.
+
+- Range of 21: `lib/catalogue.ts` adds 18 stand-in colourways of the three photographed samples, recoloured from their photographs (proof on hand is still the three samples' own photographs). In 3D each wears its base model, tinted (`model.from`, `model.tint`, read by `three/stage.ts`). Order and pigments are chosen so every New in page of three shows all three pigments, a shelf never puts the same pigment side by side, and no piece is printed on its own colour. Each category carries `sizing: { label, note }`.
+- First viewport: the side minis are the first piece of each other category. On phones the print is 41svh, the h1 44px, and the seal (86px) sits at the print's top right over the sun, off the garment.
+- New in (`components/Rail.tsx`): the 9 newest pieces, interleaved by category. Desktop shows three cards at a time inside the margins, a "1–3 of 9" count on the left and two printed round arrows on the right that slide the row one card per click, carousel style (clipped at the margins, no scroll-snap); phones keep one swipeable row. The link reads "Shop all 21", counted from the catalogue.
+- Fit: every size run, on the product page and in the builder, has one honest fit line under it (`.vk-sizes__note`, 15px Stone).
+- Builder: "Build a look with the {name}" on a product page goes to `/?with=<slug>#build` and the builder starts wearing that piece (a top takes the outer layer off so it shows). Its button is "Pick sizes"; the size step has its own intro; runs are separate wrapping 52px cells with "Waist" or "Size" legends; a run missing its size gets a Clay ring on each cell and its own line, and the summary error stays beside the button.
+- Product page on phones: the view tabs on one row; Add to bag is a sticky bar at the foot of the screen (`.vk-addto` is `display: contents`); "See your bag" is a secondary button.
+- About: the emphasis is Clay (large type only); the highlight finishes earlier (`data-moment-opts` from 1, to 0.8).
+- One split per page: every desktop split's right column starts on column 8 (x 841 at 1440): About's brand mark and the closing call's paragraph and button. The close's columns are top-aligned; the motif above the closing h2 is gone.
+- Shop: a compact head (h1 left, intro right), sticky category chips (`components/ShopChips.tsx`) with the shelf in view pressed (`aria-current="location"`) over a 6px double Ink rule, one shelf per category with no counts in the headings, and no category tag on Shop cards.
+- Cards: the foot is two fixed lines (fit, sizes); the link has one aria-label (name, kind, fit, sizes); the image alt is empty.
+- Phone menu: a printed sheet (paper, 2px Ink rules between items, links in Big Shoulders 900 at 34px, a 3px Ink border on the toggle).
+- Bag: no woven K in the head. The body scrolls (lines, then "Wear it with", one piece from each category not in the bag); the foot holds the launch note and "Keep looking". A removed line leaves "Took out the X, size Y. Put it back" in its own place, focus moving to Put it back and, after an undo, back to the line. Item names carry a 2px Clay underline; the Bag count has a fixed width.
+- Phone headings: section h2s 38px under the 44px hero h1; the closing h2 40px.
+- The woven K: the nav logo plus at most one more woven K per screen (this replaces "once per screen").
