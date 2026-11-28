@@ -10,7 +10,7 @@ export type Product = {
   /** The chapter on the home page: what follows the category name in its title, two lines, and what the back photograph shows (its alt text). */
   close: { title: string; alt: string; text: string; view?: "front" | "back" };
   /** The 3D model at public/models/<slug>.glb: where it is worn and how tall it is in metres. */
-  model: { kind: "bottom" | "top" | "outer"; height: number };
+  model: { kind: "bottom" | "top" | "outer"; height: number; from?: string; tint?: string };
   /** The piece the home page leads with. */
   featured?: boolean;
   /** The flat pigment this piece is always printed on, everywhere it shows: its own colour, not its place in a list. */
@@ -55,6 +55,31 @@ export const categories: Category[] = [
     }],
   },
 ];
+
+// Stand-in colourways of the three photographed samples, recoloured from their photographs, so the shop shows a
+// range of 21. Replace each with its own photographs (and model) as it is produced. Their 3D look reuses the base
+// model, tinted; a tint can only darken, so the light and mid wash jeans turn as the dark indigo in 3D.
+const way = (base: Product, slug: string, name: string, pigment: Pigment, colour: string, tint?: string): Product => ({
+  ...base, slug, name, pigment, featured: false,
+  detail: base.detail.replace(/^(A |Dark indigo )?(cream |white |dark indigo )?/i, (m) => (m.startsWith("A") ? `A ${colour.toLowerCase()} ` : `${colour} `)),
+  close: { ...base.close, alt: base.close.alt.replace(base.name, name) },
+  model: { ...base.model, from: base.slug, tint },
+});
+{
+  const [jean] = categories[0].products, [hood] = categories[1].products, [tee] = categories[2].products;
+  categories[0].products.push(
+    way(jean, "light-wash-jean", "Light Wash Jean", "clay", "Light wash"), way(jean, "black-jean", "Black Jean", "mustard", "Black", "#3a3a3a"),
+    way(jean, "grey-jean", "Grey Jean", "sage", "Grey", "#9a9a9a"), way(jean, "mid-wash-jean", "Mid Wash Jean", "mustard", "Mid wash"),
+    way(jean, "olive-jean", "Olive Jean", "clay", "Olive", "#7d8a5a"), way(jean, "khaki-jean", "Khaki Jean", "sage", "Khaki", "#b0a88f"));
+  categories[1].products.push(
+    way(hood, "sage-hoodie", "Sage Hoodie", "mustard", "Sage", "#9db4a4"), way(hood, "rust-hoodie", "Rust Hoodie", "sage", "Rust", "#d9805a"),
+    way(hood, "ash-hoodie", "Ash Hoodie", "mustard", "Ash grey", "#8a8a8a"), way(hood, "mustard-hoodie", "Mustard Hoodie", "sage", "Mustard", "#e8b84f"),
+    way(hood, "stone-hoodie", "Stone Hoodie", "clay", "Stone", "#b9b0a2"), way(hood, "forest-hoodie", "Forest Hoodie", "mustard", "Forest green", "#4f6b58"));
+  categories[2].products.push(
+    way(tee, "black-tee", "Black Tee", "clay", "Black", "#3a3835"), way(tee, "clay-tee", "Clay Tee", "sage", "Clay", "#e09a78"),
+    way(tee, "sage-tee", "Sage Tee", "clay", "Sage", "#a9c0b1"), way(tee, "mustard-tee", "Mustard Tee", "sage", "Mustard", "#f0c76a"),
+    way(tee, "stone-tee", "Stone Tee", "clay", "Stone", "#d6cec0"), way(tee, "sky-tee", "Sky Tee", "mustard", "Sky blue", "#a9c4dc"));
+}
 
 export const products = categories.flatMap((c) => c.products);
 export const pic = (p: Product, view: "front" | "back" | "thumb") => url(`/pieces/${p.slug}${view === "thumb" ? "" : `-${view}`}.webp`);

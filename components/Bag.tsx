@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { findProduct, pic, products } from "@/lib/catalogue";
+import { categories, findProduct, pic } from "@/lib/catalogue";
 import { url } from "@/lib/base";
 import { Logo } from "./Bits";
 
@@ -32,7 +32,8 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const open = useCallback(() => { dialog.current?.showModal(); window.dispatchEvent(new CustomEvent("vk:bag", { detail: true })); }, []);
   const close = () => dialog.current?.close();
   const count = items.reduce((n, i) => n + i.qty, 0);
-  const suggest = products.filter((p) => !items.some((i) => i.slug === p.slug)).slice(0, 3);
+  // one piece from each category the bag doesn't hold yet, so a range of any size gives three to try
+  const suggest = categories.filter((c) => !items.some((i) => findProduct(i.slug)?.category.id === c.id)).map((c) => c.products[0]).filter(Boolean).slice(0, 3);
   const gone = removed && findProduct(removed.item.slug)?.product;
   const api = useMemo(() => ({ items, count, add, setQty, open }), [items, count, add, setQty, open]);
 

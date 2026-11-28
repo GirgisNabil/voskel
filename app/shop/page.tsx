@@ -25,12 +25,14 @@ export default function Shop() {
                 {shown.map((c) => <a key={c.id} href={url(`/shop/#${c.id}`)}>{c.name}</a>)}
               </nav>
             </div>
-            <ul className="vk-cards">
-              {shown.flatMap((c) => c.products.map((p, i) => {
-                const k = n++;
-                return <li key={p.slug} id={i === 0 ? c.id : undefined}><PieceCard product={p} category={c} eager={k < 3} /></li>;
-              }))}
-            </ul>
+            {shown.map((c) => (
+              <section className="vk-shelf" key={c.id} id={c.id} aria-labelledby={`${c.id}-h`}>
+                <h2 id={`${c.id}-h`}>{c.name} <span>{c.products.length}</span></h2>
+                <ul className="vk-cards">
+                  {c.products.map((p) => { const k = n++; return <li key={p.slug}><PieceCard product={p} category={c} eager={k < 4} /></li>; })}
+                </ul>
+              </section>
+            ))}
           </div>
         </section>
       </main>

@@ -453,3 +453,32 @@ main > section.statement > .wrap.vk-about { display: grid; align-content: center
   .vk-close__foot { gap: 12px; padding-top: 18px; }
   .vk-close__logo { width: 56px; }
 }
+
+/* ---------- a range of any size ---------- */
+/* New in: the newest pieces in a row that runs past the edge; arrows step it a card at a time */
+.vk-rail { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.vk-new .vk-rail { flex: 1 1 0; }
+.vk-new .vk-rail .vk-rail__list { display: flex; flex: 1 1 0; min-height: 0; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut) 8px; scroll-padding-inline: var(--gut); }
+.vk-rail__list::-webkit-scrollbar { display: none; }
+.vk-new .vk-rail .vk-rail__list > li { flex: 0 0 calc((100% - 3 * clamp(18px, 2.4vw, 32px)) / 3.35); height: 100%; scroll-snap-align: start; }
+.vk-rail__step { display: flex; justify-content: flex-end; gap: 10px; }
+.vk-rail__step button { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--k-ink); background: var(--k-oat); color: var(--k-ink); display: grid; place-items: center; cursor: pointer;
+  transition: background-color 140ms var(--k-ease), transform 120ms var(--k-ease); }
+.vk-rail__step button:hover:not([disabled]) { background: var(--k-ink); color: var(--k-oat); }
+.vk-rail__step button:active:not([disabled]) { transform: scale(.94); }
+.vk-rail__step button[disabled] { opacity: .35; cursor: default; }
+.vk-rail__step svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 899px) {
+  .vk-new .vk-rail .vk-rail__list > li { flex-basis: 78%; }
+  .vk-rail__step { display: none; }
+}
+/* shop: one shelf per category, its name and count over a grid of four */
+.vk-shelf { scroll-margin-top: calc(var(--nav) + 24px); }
+.vk-shelf + .vk-shelf { margin-top: clamp(40px, 5vw, 64px); }
+.vk-shelf h2 { margin-bottom: 18px; font: 900 clamp(36px, 3.4vw, 52px)/0.95 var(--font-street); text-transform: uppercase; letter-spacing: 0.01em; }
+.vk-shelf h2 span { margin-left: 6px; color: var(--k-stone); font-weight: 800; }
+.vk-shop .vk-shelf .vk-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.vk-shop .vk-shelf .vk-card__name { font-size: 21px; }
+/* the builder's rows hold a whole category: smaller tiles on desktop so two and a bit show, and the row reads as scrollable */
+@media (min-width: 900px) { .vk-cat ul { grid-auto-columns: 128px; } .vk-tile__pic { height: clamp(72px, 9svh, 104px); } }

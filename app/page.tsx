@@ -2,12 +2,16 @@ import { categories, featured, findProduct, pic, pigmentOf, products } from "@/l
 import { Arrow, Logo, PieceCard } from "@/components/Bits";
 import { Footer, Nav } from "@/components/Chrome";
 import Look from "@/components/dressup/FittingRoom";
+import Rail from "@/components/Rail";
 import { url } from "@/lib/base";
 
 export default function Home() {
   const lead = findProduct(featured.slug)!;
-  const others = products.filter((p) => p.slug !== featured.slug).slice(0, 2);
-  const all = categories.flatMap((c) => c.products.map((p) => ({ c, p })));
+  // beside the featured piece: the first piece of each other category
+  const others = categories.filter((c) => c.id !== lead.category.id).map((c) => c.products[0]).filter(Boolean).slice(0, 2);
+  // New in: the newest pieces, one category after another so the row mixes jeans, hoodies and tees
+  const queues = categories.map((c) => [...c.products].reverse().map((p) => ({ c, p })));
+  const newest = Array.from({ length: Math.max(...queues.map((q) => q.length)) }, (_, i) => queues.flatMap((q) => (q[i] ? [q[i]] : []))).flat().slice(0, 9);
   return (
     <>
       <Nav />
@@ -52,11 +56,11 @@ export default function Home() {
           <div className="wrap">
             <div className="vk-head">
               <h2 id="new-h">New in the shop</h2>
-              <a className="vk-golink" href={url("/shop/")}>Shop all <Arrow /></a>
+              <a className="vk-golink" href={url("/shop/")}>Shop all {products.length} <Arrow /></a>
             </div>
-            <ul className="vk-cards fill">
-              {all.map(({ c, p }) => <li key={p.slug}><PieceCard product={p} category={c} /></li>)}
-            </ul>
+            <Rail label="New pieces">
+              {newest.map(({ c, p }) => <li key={p.slug}><PieceCard product={p} category={c} /></li>)}
+            </Rail>
           </div>
         </section>
 

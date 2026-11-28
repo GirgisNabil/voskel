@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { findProduct, pic, pigmentOf, products } from "@/lib/catalogue";
+import { categories, findProduct, pic, pigmentOf, products } from "@/lib/catalogue";
 import { Arrow } from "@/components/Bits";
 import { Footer, Nav } from "@/components/Chrome";
 import AddToBag from "@/components/AddToBag";
@@ -18,7 +18,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const hit = findProduct((await params).slug);
   if (!hit) notFound();
   const { category, product } = hit;
-  const others = products.filter((p) => p.slug !== product.slug);
+  // wear it with: two pieces from each other category, so a range of any size still gives a short list
+  const others = categories.filter((c) => c.id !== category.id).flatMap((c) => c.products.slice(0, 2));
   const numeric = /^\d/.test(product.sizes[0]);
   return (
     <div className="vk-page">
