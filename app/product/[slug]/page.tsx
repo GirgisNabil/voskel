@@ -18,7 +18,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const hit = findProduct((await params).slug);
   if (!hit) notFound();
   const { category, product } = hit;
-  const index = products.findIndex((p) => p.slug === product.slug);
   const others = products.filter((p) => p.slug !== product.slug);
   const numeric = /^\d/.test(product.sizes[0]);
   return (
@@ -28,7 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="hero vk-product vk-auto" aria-labelledby="product-h">
           <div className="wrap">
             <div className="vk-product__grid">
-              <div className="vk-product__print" data-pigment={pigmentOf(index)}><ProductView product={product} /><span className="vk-seal"><b>{category.singular}</b>sample<br />{product.sizes[0]}–{product.sizes[product.sizes.length - 1]}</span></div>
+              <div className="vk-product__print" data-pigment={pigmentOf(product)}><ProductView product={product} /><span className="vk-seal"><b>{category.singular}</b>sample<br />{product.sizes[0]}–{product.sizes[product.sizes.length - 1]}</span></div>
               <div className="vk-product__info">
                 <p className="vk-product__crumb"><a href={url(`/shop/#${category.id}`)}>{category.name}</a> · sample piece</p>
                 <h1 id="product-h" data-rise>{product.name}</h1>
@@ -48,7 +47,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                         </li>
                       ))}
                     </ul>
-                    <a className="vk-golink" href={url("/#build")}>Try them on together <Arrow /></a>
+                    <a className="vk-golink" href={url("/#build")}>Build a look with them <Arrow /></a>
                   </div>
                 )}
               </div>

@@ -18,13 +18,13 @@ export default function Home() {
             <div className="hero-text vk-hero__grid">
               <div className="vk-hero__words">
                 <h1 id="hero-h">Casual streetwear, made to be noticed.</h1>
-                <p className="vk-hero__lead">KAFI makes casual clothes and streetwear. These are our first {products.length} sample pieces, and new ones drop as we make them.</p>
+                <p className="vk-hero__lead">KAFI makes casual clothes and streetwear. Start with the first {products.length} sample pieces, each cut loose and printed bold.</p>
                 <div className="vk-hero__actions">
                   <a className="btn btn--primary" href={url("/shop/")}>Shop all pieces</a>
-                  <a className="btn btn--secondary" href={url("/#new")}>See what&rsquo;s new</a>
+                  <a className="btn btn--secondary" href={url("/#build")}>Build a look</a>
                 </div>
               </div>
-              <a className="vk-print" href={url(`/product/${featured.slug}/`)} data-print aria-label={`${featured.name}, ${featured.fit}`}>
+              <a className="vk-print" href={url(`/product/${featured.slug}/`)} data-pigment={pigmentOf(featured)} data-print aria-label={`${featured.name}, ${featured.fit}`}>
                 <span className="vk-print__sun" data-layer aria-hidden="true" />
                 <span className="vk-print__arch" data-layer aria-hidden="true" />
                 <span className="vk-print__key" data-layer aria-hidden="true" />
@@ -32,23 +32,17 @@ export default function Home() {
                 <span className="vk-seal" data-layer><b>{lead.category.singular}</b>sample<br />{featured.sizes[0]}–{featured.sizes[featured.sizes.length - 1]}</span>
               </a>
               <ul className="vk-hero__side" aria-label="More pieces">
-                {others.map((p, i) => {
+                {others.map((p) => {
                   const hit = findProduct(p.slug)!;
                   return (
                     <li key={p.slug}>
-                      <a className="vk-mini" href={url(`/product/${p.slug}/`)} data-pigment={pigmentOf(i + 1)}>
+                      <a className="vk-mini" href={url(`/product/${p.slug}/`)} data-pigment={pigmentOf(p)}>
                         <span className="vk-mini__pic"><span className="vk-mini__block" aria-hidden="true" /><img src={pic(p, "front")} alt="" width={p.front.w} height={p.front.h} /></span>
                         <span><span className="vk-mini__name">{p.name}</span><span className="vk-mini__fit">{hit.category.name} · sample</span></span>
                       </a>
                     </li>
                   );
                 })}
-                <li>
-                  <a className="vk-mini vk-mini--soon" href={url("/#about")}>
-                    <span className="vk-mini__pic"><Logo name="symbol" tone="dark" /></span>
-                    <span><span className="vk-mini__name">More soon</span><span className="vk-mini__fit">New pieces as we make them</span></span>
-                  </a>
-                </li>
               </ul>
             </div>
           </div>
@@ -61,27 +55,28 @@ export default function Home() {
               <a className="vk-golink" href={url("/shop/")}>Shop all <Arrow /></a>
             </div>
             <ul className="vk-cards fill">
-              {all.map(({ c, p }, i) => <li key={p.slug}><PieceCard product={p} category={c} index={i} /></li>)}
+              {all.map(({ c, p }) => <li key={p.slug}><PieceCard product={p} category={c} /></li>)}
             </ul>
           </div>
         </section>
 
         <section className="section vk-try" aria-labelledby="try-h">
           <Look>
-            <h2 id="try-h" className="vk-try__title" data-try-title>Try pieces on together</h2>
+            <h2 id="try-h" className="vk-try__title" data-try-title>Build a look</h2>
           </Look>
         </section>
 
         <section className="section statement" id="about" data-moment="word-highlight" aria-label="About KAFI">
           <div className="wrap vk-about">
             <p className="mo-wh__text">
-              KAFI is casual and streetwear for every day. We start with a few pieces and add more as we make them, so <strong>each drop is a new print</strong> of the same idea: clothes you notice, made to be worn.
+              KAFI is casual and streetwear for every day, cut loose and roomy, with prints you can spot across the street. <strong>Each drop is a new print</strong> of the same idea: clothes you notice, made to be worn.
             </p>
-            <div className="vk-rack" aria-hidden="true">
-              {all.filter(({ p }) => p.close.view !== "front").slice(0, 2).map(({ p }, i) => (
-                <span className="vk-rack__print" key={p.slug} data-pigment={pigmentOf(i + 1)}><span className="vk-rack__block" /><img src={pic(p, "back")} alt="" width={p.back.w} height={p.back.h} loading="lazy" decoding="async" /></span>
-              ))}
-              <span className="vk-rack__print vk-rack__print--soon"><Logo name="symbol" tone="dark" /><b>More soon</b></span>
+            {/* the brand's own print: the woven K cut as a keyblock, on its arch, under a Mustard sun, stamped */}
+            <div className="vk-mark" aria-hidden="true">
+              <span className="vk-mark__sun" />
+              <span className="vk-mark__arch"><Logo name="symbol" tone="dark" /></span>
+              <span className="vk-mark__key" />
+              <span className="vk-seal vk-mark__seal"><b>Drop 01</b>samples</span>
             </div>
           </div>
         </section>

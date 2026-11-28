@@ -45,8 +45,8 @@ export function Arrow() {
 /** A piece as it is shown everywhere it can be picked: a framed print. A pigment band names it, its
  *  own photograph sits on a flat block of the same pigment with the Ink keyblock a hair off-register,
  *  and its fit and sizes read under it. Pieces are samples until the range is produced. */
-export function PieceCard({ product, category, index = 0, eager }: { product: Product; category: Category; index?: number; eager?: boolean }) {
-  const pigment = pigmentOf(index);
+export function PieceCard({ product, category, eager }: { product: Product; category: Category; eager?: boolean }) {
+  const pigment = pigmentOf(product);
   return (
     <a className="vk-card" href={url(`/product/${product.slug}/`)} data-pigment={pigment}>
       <span className="vk-card__band"><span className="vk-card__name">{product.name}</span><span className="vk-card__cat">{category.name}</span></span>

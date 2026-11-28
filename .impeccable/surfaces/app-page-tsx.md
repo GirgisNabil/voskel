@@ -27,3 +27,15 @@ FIRST VIEWPORT: Desktop: headline "Casual streetwear, made to be noticed." (the 
 FORM: folk woodblock print on shell-ground paper (catalog world posters-covers-sleeves-dong-ho-shell-ground, chosen by the owner in the picker over Daylight Room, Drop Board and Print Shop); seed:4b787b51bee8d2e7 (bolder re-roll). Signature interaction: the hero print is pulled layer by layer on load (sun, arch, keyblock landing off register and settling, piece, stamped seal); on hover a print's keyblock slides into register. Motion grammar: one GSAP clock with Lenis, short eased layer arrivals, no bounce, reduced motion shows the finished print.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Note, 2026-11-28: street push and critique fixes
+
+The contract above stands. This records what changed under it later the same day, after the critique (`.impeccable/critique/2026-11-28T20-46-06Z__app-page-tsx.md`). Where a detail below differs from the contract, the detail wins; DESIGN.md has the full values.
+
+- Street push: every headline and stamped label is cut in Big Shoulders Display 900 in capitals (`--font-street`); buttons are its 800 cut at 21px; chips, the card category tag, the builder tile's "On" tag and the seal use it too. Young Serif now names pieces and sets the About statement only. The keyblock line is 4px (not 3px); cards, chips, secondary buttons, view tabs and inner page frames have 3px borders; the stamped tags are Ink with 6px corners; the seal is solid Ink with Oat letters and a printed ring, 120px (96px on phones).
+- Pigment: each piece owns its pigment in `lib/catalogue.ts` (hoodie clay, jean sage, tee mustard) and keeps it on its card, the hero print, the hero minis and its product page.
+- Naming: the builder is "Build a look" everywhere (nav, footer, section head, the hero's second button, "Build a look with them"); its own button is "Start a look"; "Buy this look" is now "Add the look to bag". The size error names the missing pieces and sits beside the button.
+- First viewport: two small prints down the right; the "More soon" block is gone. The lead no longer promises drops; "New pieces drop as we make them." is said once, as the closing h2. On phones the print is 34svh and both buttons share one row, so the hero fits the first screen.
+- Home: About shows the brand-mark print (Mustard sun, Ink arch with the woven K, Clay keyline, "Drop 01 / samples" seal) instead of the rack of back views. The builder section has no "Shop all pieces" button. Each section after the hero is one screen at desktop and on phones. The close is two columns on desktop; footer links are one wrapping row.
+- Bag: no disabled checkout. It ends on a printed "Your bag waits here for launch." note, "Wear it with" pieces not in the bag, and "Keep looking"; minus at quantity 1 offers "Put it back". On phones and tablets Bag (n) stays in the bar beside the menu button.
+- Product page: the view tabs sit in the first screen at 1440×900, and "Turn it" has a turning-arrow icon. Shop: a smaller page head.

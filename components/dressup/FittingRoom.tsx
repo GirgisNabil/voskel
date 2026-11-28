@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { Flip } from "gsap/Flip";
-import { categories, pic, type Product } from "@/lib/catalogue";
+import { categories, listNames, pic, type Product } from "@/lib/catalogue";
 import { bridge } from "@/lib/bridge";
 import { useBag } from "@/components/Bag";
 import type { Stage } from "@/three";
@@ -23,7 +23,7 @@ const hasWebGL = () => { try { const c = document.createElement("canvas"); retur
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sameLook = (w: Record<string, Product>) => Object.keys(w).length === Object.keys(starter).length && Object.entries(starter).every(([k, p]) => w[k]?.slug === p.slug);
 
-/** The "Try pieces on together" section, lower on the home page (never the hero). The outfit stands on a
+/** The "Build a look" section, lower on the home page (never the hero). The outfit stands on a
  *  Sage arch: a still of it first, the live 3D look over it once the section nears the screen. "Build a
  *  look" keeps the outfit where it is and swaps the section's words and actions for the picker and buy block. */
 const CLIP = "inset(-20% -5% 0% -5%)"; // the section title rises from, and drops behind, its own baseline
@@ -155,6 +155,7 @@ export default function Look({ children }: { children?: ReactNode }) {
     openBag();
   };
   const count = `${wornList.length} ${wornList.length === 1 ? "piece" : "pieces"}`;
+  const missing = wornList.filter(({ product }) => !sizes[product.slug]).map(({ product }) => `the ${product.name}`);
   const describe = wornList.length ? `${wornList.map((w) => `The ${w.product.name}`).join(" and ").replace(/ and The /g, " and the ")}, worn together` : "No pieces picked yet";
   const poster = state === "loading" || (state === "flat" && sameLook(worn));
 
@@ -182,11 +183,10 @@ export default function Look({ children }: { children?: ReactNode }) {
       {!open ? (
         <>
           <div key="note" className="vk-try__note" data-hero-part>
-            <p>Put the sample pieces on one outfit in 3D, turn it round, and buy the whole look. Built from photographs of our own pieces.</p>
+            <p>Put the sample pieces on one outfit in 3D, turn it round, and add the whole look to your bag. Built from photographs of our own pieces.</p>
           </div>
           <div key="actions" className="vk-try__actions" data-hero-part>
-            <button className="btn btn--primary" type="button" data-dress-cta onClick={() => go(true)}>Build a look</button>
-            <a className="btn btn--secondary" href={url("/shop/")}>Shop all pieces</a>
+            <button className="btn btn--primary" type="button" data-dress-cta onClick={() => go(true)}>Start a look</button>
           </div>
         </>
       ) : (
@@ -235,14 +235,13 @@ export default function Look({ children }: { children?: ReactNode }) {
                     <div className="vk-sizes__row" style={{ ["--n" as string]: product.sizes.length }}>
                       {product.sizes.map((s) => (
                         <label className="vk-size" key={s}>
-                          <input type="radio" name={`${uid}-${product.slug}`} checked={sizes[product.slug] === s} onChange={() => { setSizes((z) => ({ ...z, [product.slug]: s })); setError(false); }} />
+                          <input type="radio" name={`${uid}-${product.slug}`} checked={sizes[product.slug] === s} onChange={() => setSizes((z) => ({ ...z, [product.slug]: s }))} />
                           <span>{s}</span>
                         </label>
                       ))}
                     </div>
                   </fieldset>
                 ))}
-                {error && <p className="vk-error" role="alert">Pick a size for every piece, then add the look to your bag.</p>}
               </div>
             )}
 
@@ -256,10 +255,11 @@ export default function Look({ children }: { children?: ReactNode }) {
                       {outer && under ? ` The ${under.category.singular} sits under the ${outer.category.singular}.` : ""}
                     </p>
                   </div>
-                  <button className="btn btn--primary" type="button" disabled={!wornList.length} onClick={() => setStep("sizes")}>Buy this look</button>
+                  <button className="btn btn--primary" type="button" disabled={!wornList.length} onClick={() => setStep("sizes")}>Add the look to bag</button>
                 </>
               ) : (
                 <>
+                  {error && missing.length > 0 && <p className="vk-error" role="alert">Pick a size for {listNames(missing)}.</p>}
                   <button className="btn btn--primary" type="button" onClick={buy}>Add {count} to bag</button>
                   <button className="vk-golink" type="button" onClick={() => setStep("dress")}>Change the look</button>
                 </>

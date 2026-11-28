@@ -20,7 +20,7 @@ export default function Shop() {
           <div className="wrap">
             <div className="vk-pagehead">
               <h1 id="shop-h" data-rise>Shop all</h1>
-              <p data-load-fade>Casual and streetwear from KAFI. {products.length} sample {products.length === 1 ? "piece" : "pieces"} so far; new ones drop as we make them.</p>
+              <p data-load-fade>Casual and streetwear from KAFI: {products.length} sample {products.length === 1 ? "piece" : "pieces"}, each in its full size run.</p>
               <nav className="vk-chips" aria-label="Categories" data-load-fade>
                 {shown.map((c) => <a key={c.id} href={url(`/shop/#${c.id}`)}>{c.name}</a>)}
               </nav>
@@ -28,7 +28,7 @@ export default function Shop() {
             <ul className="vk-cards">
               {shown.flatMap((c) => c.products.map((p, i) => {
                 const k = n++;
-                return <li key={p.slug} id={i === 0 ? c.id : undefined}><PieceCard product={p} category={c} index={k} eager={k < 3} /></li>;
+                return <li key={p.slug} id={i === 0 ? c.id : undefined}><PieceCard product={p} category={c} eager={k < 3} /></li>;
               }))}
             </ul>
           </div>

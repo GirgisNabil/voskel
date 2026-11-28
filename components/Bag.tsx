@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { findProduct, pic } from "@/lib/catalogue";
+import { findProduct, pic, products } from "@/lib/catalogue";
 import { url } from "@/lib/base";
 import { Logo } from "./Bits";
 
@@ -26,16 +26,21 @@ export function BagProvider({ children }: { children: ReactNode }) {
     return i < 0 ? [...xs, { slug, size, qty: 1 }] : xs.map((x, j) => (j === i ? { ...x, qty: x.qty + 1 } : x));
   }), []);
   const setQty = useCallback((i: number, qty: number) => setItems((xs) => qty < 1 ? xs.filter((_, j) => j !== i) : xs.map((x, j) => (j === i ? { ...x, qty } : x))), []);
+  // a line taken out with the minus button can be put back, in its place, until the bag closes or changes again
+  const [removed, setRemoved] = useState<{ item: Item; at: number } | null>(null);
+  const undo = () => { if (!removed) return; const { item, at } = removed; setItems((xs) => [...xs.slice(0, at), item, ...xs.slice(at)]); setRemoved(null); };
   const open = useCallback(() => { dialog.current?.showModal(); window.dispatchEvent(new CustomEvent("vk:bag", { detail: true })); }, []);
   const close = () => dialog.current?.close();
   const count = items.reduce((n, i) => n + i.qty, 0);
+  const suggest = products.filter((p) => !items.some((i) => i.slug === p.slug)).slice(0, 3);
+  const gone = removed && findProduct(removed.item.slug)?.product;
   const api = useMemo(() => ({ items, count, add, setQty, open }), [items, count, add, setQty, open]);
 
   return (
     <Ctx.Provider value={api}>
       {children}
       <dialog ref={dialog} className="vk-bag" aria-labelledby="bag-h" data-lenis-prevent
-        onClose={() => window.dispatchEvent(new CustomEvent("vk:bag", { detail: false }))}
+        onClose={() => { setRemoved(null); window.dispatchEvent(new CustomEvent("vk:bag", { detail: false })); }}
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <div className="vk-bag__inner">
           <div className="vk-bag__head">
@@ -64,19 +69,38 @@ export function BagProvider({ children }: { children: ReactNode }) {
                       <p className="vk-bag__meta">Size {item.size}</p>
                     </div>
                     <div className="vk-qty">
-                      <button type="button" onClick={() => setQty(i, item.qty - 1)} aria-label={item.qty === 1 ? `Remove ${hit.product.name}, size ${item.size}` : `One fewer ${hit.product.name}, size ${item.size}`}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
+                      <button type="button" onClick={() => { setRemoved(item.qty === 1 ? { item, at: i } : null); setQty(i, item.qty - 1); }} aria-label={item.qty === 1 ? `Remove ${hit.product.name}, size ${item.size}` : `One fewer ${hit.product.name}, size ${item.size}`}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
                       <output aria-label="Quantity">{item.qty}</output>
-                      <button type="button" onClick={() => setQty(i, item.qty + 1)} aria-label={`One more ${hit.product.name}, size ${item.size}`}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h10M7 2v10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
+                      <button type="button" onClick={() => { setRemoved(null); setQty(i, item.qty + 1); }} aria-label={`One more ${hit.product.name}, size ${item.size}`}><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h10M7 2v10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
                     </div>
                   </li>
                 );
               })}
             </ul>
           )}
-          <div className="vk-bag__foot">
-            <p>Checkout is not connected yet, and prices are not set. Your bag is saved in this browser.</p>
-            <button className="btn btn--primary" type="button" disabled>Checkout opens at launch</button>
+          <div className="vk-bag__undo" role="status">
+            {gone && <>Took out the {gone.name}, size {removed!.item.size}. <button className="vk-golink" type="button" onClick={undo}>Put it back</button></>}
           </div>
+          {items.length > 0 && (
+            <div className="vk-bag__foot">
+              {/* no checkout yet: the bag ends on a printed note, not a dead button */}
+              <div className="vk-bag__stamp">
+                <p className="vk-bag__stamp-h">Your bag waits here for launch.</p>
+                <p>Prices and checkout are not set yet. What you pick stays saved in this browser.</p>
+              </div>
+              {suggest.length > 0 && (
+                <div className="vk-bag__more">
+                  <h3>Wear it with</h3>
+                  <ul>
+                    {suggest.map((p) => (
+                      <li key={p.slug}><a href={url(`/product/${p.slug}/`)}><span className="vk-thumb"><img src={pic(p, "thumb")} alt="" width={480} height={480} loading="lazy" /></span><span>{p.name}</span></a></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <a className="vk-golink" href={url("/shop/")}>Keep looking</a>
+            </div>
+          )}
         </div>
       </dialog>
     </Ctx.Provider>

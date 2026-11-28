@@ -38,7 +38,8 @@ export default function ProductView({ product }: { product: Product }) {
       <div className="vk-view__tabs" role="group" aria-label="Views">
         {tabs.map((t) => (
           <button key={t.id} type="button" aria-pressed={view === t.id} onClick={() => setView(t.id)}>
-            {t.id !== "turn" && <img src={pic(product, t.id as "front" | "back")} alt="" width={64} height={64} />}
+            {t.id !== "turn" ? <img src={pic(product, t.id as "front" | "back")} alt="" width={64} height={64} />
+              : <span className="vk-view__spin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 3.5v4.6h-4.6" /></svg></span>}
             <span>{t.label}</span>
           </button>
         ))}
