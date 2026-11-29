@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { findProduct, wearWith, pic, pigmentOf, products } from "@/lib/catalogue";
-import { Arrow } from "@/components/Bits";
+import { Arrow, PrintCard } from "@/components/Bits";
 import { Footer, Nav } from "@/components/Chrome";
 import AddToBag from "@/components/AddToBag";
 import ProductView from "@/components/ProductView";
@@ -41,15 +41,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {others.length > 0 && (
                   <div className="vk-with">
                     <h2>Wear it with</h2>
-                    <ul>
-                      {others.map((p) => (
-                        <li key={p.slug}>
-                          <a href={url(`/product/${p.slug}/`)}>
-                            <span className="vk-thumb"><img src={pic(p, "thumb")} alt="" width={480} height={480} loading="lazy" /></span>
-                            <span>{p.name}<br /><Price price={p.price} was={p.was} size="sm" stamp={false} /></span>
-                          </a>
-                        </li>
-                      ))}
+                    {/* the pieces to wear with it, printed like the wall: more of the drop, not a list of names */}
+                    <ul className="vk-with__wall">
+                      {others.map((p) => { const c = findProduct(p.slug)!.category; return <li key={p.slug}><PrintCard product={p} category={c} /></li>; })}
                     </ul>
                     {product.model && <a className="vk-golink" href={url(`/?with=${product.slug}#build`)}>Build a look with the {product.name} <Arrow /></a>}
                   </div>

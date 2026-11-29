@@ -7,9 +7,8 @@ import OfferSheet from "./OfferSheet";
 
 const links = [
   { href: "/shop/", label: "Shop all", id: "shop" },
-  { href: "/#new", label: "New in", id: "new" },
+  { href: "/#drop", label: "Drop 01", id: "drop" },
   { href: "/#build", label: "Build a look", id: "build" },
-  { href: "/#about", label: "About", id: "about" },
 ];
 
 export function Nav({ current }: { current?: string }) {
@@ -44,15 +43,8 @@ export function Nav({ current }: { current?: string }) {
 
 export function Footer() {
   return (
-    <footer className="footer closing vk-close" id="contact" aria-labelledby="close-h">
+    <footer className="footer closing vk-close" id="contact" aria-label="KAFI">
       <div className="wrap">
-        <div className="vk-close__call">
-          <h2 id="close-h">New pieces drop as we make them.</h2>
-          <div className="vk-close__act">
-            <p>KAFI is casual and streetwear. Pick a piece and your size, or build a whole look and take it all.</p>
-            <a className="btn btn--primary" href={url("/shop/")}>Shop all pieces</a>
-          </div>
-        </div>
         <div className="vk-close__foot">
           <a className="vk-close__logo" href={url("/")}><Logo name="stacked" tone="dark" label="KAFI, home" /></a>
           <nav className="vk-close__links" aria-label="Footer">
@@ -60,10 +52,9 @@ export function Footer() {
               <li><a href={url("/shop/")}>Shop all</a></li>
               {categories.map((c) => <li key={c.id}><a href={url(`/shop/#${c.id}`)}>{c.name}</a></li>)}
               <li><a href={url("/#build")}>Build a look</a></li>
-              <li><a href={url("/#about")}>About KAFI</a></li>
             </ul>
           </nav>
-          <p className="vk-close__legal">&copy; 2026 KAFI, a casual and streetwear brand. Priced in Egyptian pounds; ordering opens at launch.</p>
+          <p className="vk-close__legal">&copy; 2026 KAFI · casual and streetwear, made to be noticed. Prices in Egyptian pounds; ordering opens at launch.</p>
         </div>
       </div>
     </footer>

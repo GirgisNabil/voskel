@@ -33,8 +33,8 @@ export function OfferTile() {
           ))}
         </span>
         <span className="vk-offertile__how">
-          Mix anything, sale pieces too; the cheapest go free.
-          {ex.length === 3 && <> {ex.map((p) => p.name).join(" + ")}: <b>{egp(d.total)}</b> <s><span className="vk-sr">instead of </span>{egp(d.subtotal)}</s>.</>}
+          <span className="vk-offertile__rule">Mix anything, sale pieces too; the cheapest go free.</span>
+          {ex.length === 3 && <span className="vk-offertile__eg"> {ex.map((p) => p.name).join(" + ")}: <b>{egp(d.total)}</b> <s><span className="vk-sr">instead of </span>{egp(d.subtotal)}</s>.</span>}
           {" "}<span className="vk-golink">How it works</span>
         </span>
       </span>

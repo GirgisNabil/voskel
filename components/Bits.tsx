@@ -38,26 +38,23 @@ export function Arrow() {
   );
 }
 
-/** A piece as it is shown everywhere it can be picked: a framed print. A pigment band names it, its
- *  own photograph sits on a flat block of the same pigment with the Ink keyblock a hair off-register,
- *  and its fit and sizes read under it. Prices are in Egyptian pounds. */
-export function PieceCard({ product, category, eager, showCategory = true, footKind = false }: { product: Product; category: Category; eager?: boolean; showCategory?: boolean; footKind?: boolean }) {
-  const pigment = pigmentOf(product);
-  const first = product.sizes[0], last = product.sizes[product.sizes.length - 1];
+/** A piece on the drop wall: its photograph printed in its pigment arch with the Ink keyline off register, a sale
+ *  stamp when it is on sale, and under it only its name and price. `big` prints it double size. */
+export function PrintCard({ product, category, big, eager }: { product: Product; category: Category; big?: boolean; eager?: boolean }) {
   const off = percentOff(product.price, product.was);
-  // the link reads once, in order: name, kind, price, fit, sizes (the visible parts would repeat the name)
-  const said = `${product.name}, ${category.singular}. ${egp(product.price)}${off ? `, was ${egp(product.was!)}, ${off}% off` : ""}. ${product.fit}. ${category.sizing.label === "Waist" ? "Waist" : "Sizes"} ${first} to ${last}.`;
+  const said = `${product.name}, ${category.singular}. ${egp(product.price)}${off ? `, was ${egp(product.was!)}, ${off}% off` : ""}.`;
   return (
-    <a className="vk-card" href={url(`/product/${product.slug}/`)} data-pigment={pigment} aria-label={said}>
-      <span className="vk-card__band"><span className="vk-card__name">{product.name}</span>{showCategory && <span className="vk-card__cat">{category.name}</span>}</span>
-      <span className="vk-card__print" data-shot={product.shot}>
-        <span className="vk-card__block" aria-hidden="true" />
-        <img src={pic(product, "front")} width={product.front.w} height={product.front.h} alt="" loading={eager ? "eager" : "lazy"} decoding="async" style={product.focus ? { objectPosition: product.focus } : undefined} />
-        {off > 0 && <span className="vk-card__sale" aria-hidden="true">−{off}%</span>}
+    <a className="vk-pc" href={url(`/product/${product.slug}/`)} data-pigment={pigmentOf(product)} data-shot={product.shot} data-big={big ? "" : undefined} aria-label={said}>
+      <span className="vk-pc__art">
+        <span className="vk-pc__block" aria-hidden="true" />
+        <img src={pic(product, "front")} width={product.front.w} height={product.front.h} alt="" loading={eager ? "eager" : "lazy"} decoding="async"
+          style={product.focus ? { objectPosition: product.focus } : undefined} />
+        <span className="vk-pc__key" aria-hidden="true" />
+        {off > 0 && <span className="vk-pc__sale" aria-hidden="true">−{off}%</span>}
       </span>
-      <span className="vk-card__foot">
-        <Price price={product.price} was={product.was} stamp={false} />
-        <span className="vk-card__fit">{footKind ? category.name : product.fit}</span>
+      <span className="vk-pc__meta">
+        <span className="vk-pc__name">{product.name}</span>
+        <Price price={product.price} was={product.was} size={big ? "md" : "sm"} stamp={false} />
       </span>
     </a>
   );

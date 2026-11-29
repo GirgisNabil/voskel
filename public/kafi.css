@@ -870,3 +870,113 @@ main > section#new.vk-new > .wrap { height: auto; }
 }
 @media (max-width: 899px) { .vk-new .vk-head { margin-bottom: 16px; } .vk-new .vk-card__band { min-height: 0; } }
 @media (min-width: 900px) { .vk-new .vk-card__print { margin-top: 12px; } .vk-new .vk-card__foot { padding-top: 8px; padding-bottom: 10px; } }
+
+/* ---------- the drop wall: the home page and the shop are the products ---------- */
+main > section.vk-drop { height: auto; min-height: 100svh; padding: calc(var(--nav) + 28px) 0 72px; }
+main > section.vk-drop > .wrap { height: auto; }
+main > section.vk-shop.vk-auto { padding-top: calc(var(--nav) + 28px); }
+.vk-shop > .wrap { border: 0; padding: 0; background: none; }
+.vk-drop__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 8px; border: 0; padding: 0; }
+.vk-drop__head h1 { font: 900 clamp(56px, 7.4vw, 116px)/0.86 var(--font-street); text-transform: uppercase; letter-spacing: 0.005em; }
+.vk-drop__head p { font: 800 18px/1.2 var(--font-street); text-transform: uppercase; letter-spacing: 0.08em; color: var(--k-stone); }
+/* the chips: sticky under the nav, filtering the wall in place */
+.vk-wall__chips { position: sticky; top: var(--nav); z-index: 5; display: flex; gap: 8px; margin: 0 0 22px; padding: 14px 0 12px; background: var(--k-paper), var(--k-oat);
+  border-bottom: 6px double var(--k-ink); overflow-x: auto; scrollbar-width: none; }
+.vk-wall__chips::-webkit-scrollbar { display: none; }
+.vk-wall__chips button { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 3px solid var(--k-ink); border-radius: 999px; background: var(--k-oat); color: var(--k-ink);
+  cursor: pointer; font: 800 19px/1 var(--font-street); text-transform: uppercase; letter-spacing: 0.05em; transition: background-color 140ms var(--k-ease); }
+.vk-wall__chips button:hover { background: var(--k-oat-deep); }
+.vk-wall__chips button[aria-pressed="true"] { background: var(--k-ink); color: var(--k-oat); }
+/* the wall: four across, the featured piece printed double; dense, so nothing leaves a hole */
+.vk-wall__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; gap: clamp(26px, 2.8vw, 40px) clamp(16px, 2vw, 28px); }
+.vk-wall__grid > li { min-width: 0; }
+.vk-wall__grid > li[data-big] { grid-column: span 2; grid-row: span 2; }
+.vk-wall__grid > .vk-wall__offer[data-wide] { grid-column: 1 / -1; }
+@media (min-width: 900px) and (max-width: 1199px) { .vk-wall__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* a piece on the wall: its arch, the keyline off register, the name and price under it */
+.vk-pc { display: flex; flex-direction: column; gap: 12px; height: 100%; color: var(--k-ink); text-decoration: none; }
+.vk-pc__art { position: relative; display: block; aspect-ratio: 4 / 5; }
+.vk-pc[data-big] .vk-pc__art { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; }
+.vk-pc__block, .vk-pc__key { position: absolute; inset: 0; border-radius: 999px 999px 14px 14px; }
+.vk-pc__block { background: var(--pig); }
+.vk-pc__key { border: var(--k-key) solid var(--k-ink); transform: translate(6px, -5px); transition: transform 260ms var(--k-ease); pointer-events: none; }
+.vk-pc__art img { position: absolute; transition: transform 500ms var(--k-ease); }
+.vk-pc[data-shot="cutout"] .vk-pc__art img { left: 8%; top: 12%; width: 84%; height: 82%; object-fit: contain; }
+.vk-pc[data-shot="worn"] .vk-pc__art img { left: 6%; top: 5%; width: 88%; height: 91%; object-fit: cover; object-position: 50% 20%; border-radius: 999px 999px 10px 10px; }
+.vk-pc__sale { position: absolute; z-index: 2; left: 0; top: 14%; padding: 5px 9px 4px; border-radius: 6px; border: 2px solid var(--k-ink); background: var(--k-mustard); color: var(--k-ink);
+  font: 800 18px/1 var(--font-street); letter-spacing: 0.04em; }
+.vk-pc[data-big] .vk-pc__sale { font-size: 26px; padding: 7px 12px 6px; }
+.vk-pc__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.vk-pc__name { font: 400 20px/1.15 var(--font-display); }
+.vk-pc[data-big] .vk-pc__name { font-size: clamp(26px, 2.4vw, 36px); }
+@media (hover: hover) and (pointer: fine) {
+  .vk-pc:hover .vk-pc__key { transform: translate(0, 0); }
+  .vk-pc:hover .vk-pc__art img { transform: scale(1.03); }
+  .vk-pc:hover .vk-pc__name { text-decoration: underline 2px var(--k-clay); text-underline-offset: 5px; }
+}
+.vk-pc:active .vk-pc__art { transform: scale(.99); }
+/* the offers as one cell of the wall (home) or one full row (shop) */
+.vk-wall__offer .vk-offertile { height: 100%; }
+.vk-wall__offer:not([data-wide]) .vk-offertile__face { height: calc(100% - 8px); grid-template-columns: 1fr; align-content: center; padding: 22px; }
+.vk-wall__offer:not([data-wide]) .vk-offertile__deals { flex-direction: column; gap: 10px; }
+.vk-wall__offer:not([data-wide]) .vk-offertile__deal { font-size: clamp(28px, 2.4vw, 38px); }
+.vk-wall__offer:not([data-wide]) .vk-offertile__deal + .vk-offertile__deal { padding: 10px 0 0; border-left: 0; border-top: 3px dashed var(--k-ink); }
+
+/* phones: two across, the featured piece the full width; tighter type */
+@media (max-width: 899px) {
+  main > section.vk-drop { padding: calc(var(--nav) + 18px) 0 48px; }
+  .vk-drop__head h1 { font-size: 52px; }
+  .vk-drop__head p { font-size: 15px; }
+  .vk-wall__chips { margin: 0 calc(var(--gut) * -1) 16px; padding: 10px var(--gut); }
+  .vk-wall__chips button { min-height: 40px; padding: 0 14px; font-size: 17px; }
+  .vk-wall__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .vk-wall__grid > li[data-big] { grid-column: 1 / -1; grid-row: auto; }
+  .vk-pc { gap: 8px; }
+  .vk-pc[data-big] .vk-pc__art { aspect-ratio: 4 / 5; flex: none; }
+  .vk-pc__meta { flex-direction: column; align-items: flex-start; }
+  .vk-pc__name { font-size: 16px; }
+  .vk-pc[data-big] .vk-pc__name { font-size: 24px; }
+  .vk-pc__key { transform: translate(4px, -4px); }
+  .vk-pc__sale { font-size: 15px; padding: 4px 7px 3px; }
+  .vk-wall__offer:not([data-wide]) .vk-offertile__face { padding: 14px; }
+  .vk-wall__offer:not([data-wide]) .vk-offertile__deal { font-size: 22px; }
+  .vk-wall__offer .vk-offertile__how { font-size: 14px; }
+}
+
+/* the close is a slim footer now: the logo, the links, one line */
+footer.closing.vk-close { min-height: 0; height: auto; padding-block: 44px 36px; }
+footer.closing.vk-close > .wrap { min-height: 0; }
+.vk-close__foot { border-top: 0; padding-top: 0; }
+/* the offer as one cell: the two deals and how it works; the worked example lives in the sheet */
+.vk-wall__offer:not([data-wide]) .vk-offertile__eg { display: none; }
+@media (max-width: 899px) {
+  .vk-wall__offer:not([data-wide]) .vk-offertile__deal { white-space: normal; font-size: 21px; line-height: 1; }
+}
+/* product page: Wear it with as a small wall of prints, two across */
+.vk-with { justify-items: stretch; }
+.vk-with__wall { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+.vk-with__wall .vk-pc__name { font-size: 18px; }
+@media (max-width: 899px) { .vk-with__wall { gap: 20px 12px; } .vk-with__wall .vk-pc__name { font-size: 16px; } }
+/* the phone bag: the deal row already stamps what's free, so the sums fold to the total, the saving and the link */
+@media (max-width: 479px) {
+  .vk-bag__sum > div:not(.vk-bag__total) { display: none; }
+  .vk-bag__total { margin-top: 0; }
+  .vk-bag__foot .vk-bag__nudge { font-size: 14px; }
+  .vk-bag__end .vk-bag__note { font-size: 14px; }
+  .vk-bag__body .vk-bag__more { display: none; }
+}
+/* the old Wear it with list rules don't reach the wall's prints */
+.vk-with ul.vk-with__wall { display: grid; flex-wrap: nowrap; }
+.vk-with .vk-with__wall li a.vk-pc { display: flex; flex-direction: column; align-items: stretch; min-height: 0; gap: 10px; font-size: inherit; font-weight: inherit; }
+.vk-with .vk-with__wall .vk-pc__art { width: 100%; }
+/* gate fixes on the wall */
+.vk-drop__head h1 span { display: block; margin-top: 10px; font: 800 18px/1.2 var(--font-street); letter-spacing: 0.08em; color: var(--k-stone); }
+.vk-pc__sale { left: 5%; }
+@media (max-width: 899px) {
+  .vk-wall__chips button { min-height: 44px; }
+  .vk-drop__head h1 span { font-size: 15px; margin-top: 6px; }
+  .vk-wall__offer:not([data-wide]) .vk-offertile__rule { display: none; }
+}
+/* focus on the Ink footer: an Oat ring */
+footer.closing.vk-close :focus-visible { outline: 3px solid var(--k-oat); outline-offset: 3px; }

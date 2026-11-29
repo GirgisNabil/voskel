@@ -195,9 +195,6 @@ export default function Look({ children }: { children?: ReactNode }) {
 
       {!open ? (
         <>
-          <div key="note" className="vk-try__note" data-hero-part>
-            <p>Put the pieces on one outfit in 3D, turn it round, and add the whole look to your bag. Built from photographs of our own pieces.</p>
-          </div>
           <div key="actions" className="vk-try__actions" data-hero-part>
             <button className="btn btn--primary" type="button" data-dress-cta onClick={() => go(true)}>Start a look</button>
           </div>
