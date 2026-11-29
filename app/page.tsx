@@ -2,6 +2,7 @@ import { categories, featured, findProduct, newIn, products } from "@/lib/catalo
 import { Footer, Nav } from "@/components/Chrome";
 import DropWall from "@/components/DropWall";
 import Look from "@/components/dressup/FittingRoom";
+import { url } from "@/lib/base";
 
 export default function Home() {
   // the wall: the new samples first (the featured one printed double size), then the pieces from before them
@@ -15,8 +16,9 @@ export default function Home() {
         {/* the home page is the drop: every piece on one printed wall, the words cut to a title */}
         <section className="vk-drop" id="drop" data-hero aria-labelledby="drop-h">
           <div className="wrap">
-            <div className="vk-drop__head">
+            <div className="hero-text vk-drop__head">
               <h1 id="drop-h">Drop 01 <span>casual streetwear · {products.length} pieces</span></h1>
+              <a className="btn btn--primary" href={url("/#build")}>Build a look</a>
             </div>
             <DropWall items={items} cats={cats} big={featured.slug} />
           </div>

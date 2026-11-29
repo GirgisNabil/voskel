@@ -54,8 +54,8 @@ export function Footer() {
               <li><a href={url("/#build")}>Build a look</a></li>
             </ul>
           </nav>
-          <p className="vk-close__legal">&copy; 2026 KAFI · casual and streetwear, made to be noticed. Prices in Egyptian pounds; ordering opens at launch.</p>
         </div>
+        <p className="vk-close__legal">&copy; 2026 KAFI · casual and streetwear, made to be noticed. Prices in Egyptian pounds; ordering opens at launch.</p>
       </div>
     </footer>
   );

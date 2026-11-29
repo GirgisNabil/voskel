@@ -38,7 +38,8 @@ export function Arrow() {
   );
 }
 
-/** A piece on the drop wall: its photograph printed in its pigment arch with the Ink keyline off register, a sale
+/** A piece on the drop wall: its photograph printed in its pigment arch with the Ink keyline off register (both drawn as
+ *  the picture's own layers, ::before and ::after), a sale
  *  stamp when it is on sale, and under it only its name and price. `big` prints it double size. */
 export function PrintCard({ product, category, big, eager }: { product: Product; category: Category; big?: boolean; eager?: boolean }) {
   const off = percentOff(product.price, product.was);
@@ -46,10 +47,8 @@ export function PrintCard({ product, category, big, eager }: { product: Product;
   return (
     <a className="vk-pc" href={url(`/product/${product.slug}/`)} data-pigment={pigmentOf(product)} data-shot={product.shot} data-big={big ? "" : undefined} aria-label={said}>
       <span className="vk-pc__art">
-        <span className="vk-pc__block" aria-hidden="true" />
         <img src={pic(product, "front")} width={product.front.w} height={product.front.h} alt="" loading={eager ? "eager" : "lazy"} decoding="async"
           style={product.focus ? { objectPosition: product.focus } : undefined} />
-        <span className="vk-pc__key" aria-hidden="true" />
         {off > 0 && <span className="vk-pc__sale" aria-hidden="true">−{off}%</span>}
       </span>
       <span className="vk-pc__meta">

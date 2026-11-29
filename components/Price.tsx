@@ -25,7 +25,6 @@ export function OfferTile() {
   const d = deal(ex.map((p) => ({ key: p.slug, price: p.price })));
   return (
     <button className="vk-offertile" type="button" popoverTarget="vk-offers-sheet">
-      <span className="vk-offertile__block" aria-hidden="true" />
       <span className="vk-offertile__face">
         <span className="vk-offertile__deals">
           {offers.map((o) => (
